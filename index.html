@@ -570,13 +570,13 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:13px 0}
     padding-top:calc(18px + env(safe-area-inset-top,0px)); border-top:0; border-right:1px solid var(--line)}
   .tabbar .brand{display:flex; align-items:center; gap:10px; padding:4px 10px 22px; font-family:var(--font-d); font-weight:900; font-size:19px; color:var(--ink)}
   .tabbar .brand .logo-mark{width:38px; height:38px; margin:0; border-radius:9px; box-shadow:0 3px 0 var(--green-edge)}
-  .tab{flex-direction:row; gap:14px; padding:11px 14px; font-size:16px; font-family:var(--font-d); justify-content:flex-start; color:var(--ink2)}
+  .tab{flex-direction:row; gap:16px; padding:12px 14px; font-size:18.5px; font-family:var(--font-d); justify-content:flex-start; color:var(--ink2)}
   .tabbar{align-items:stretch; padding-left:0; padding-right:0}
   .tabbar .brand{padding-left:24px; padding-right:16px}
-  .tab{width:100%; border-radius:0; padding:12px 24px}
+  .tab{width:100%; border-radius:0; padding:14px 24px}
   .tab:hover{background:var(--surface-2); color:var(--ink)}
   .tab[aria-selected="true"]{background:var(--surface-2)}
-  .tab svg{width:26px; height:26px}
+  .tab svg{width:32px; height:32px; flex:none}
   .toast{bottom:32px}
   .sheet-bg{align-items:center}
   .sheet{border-radius:20px; max-height:84%; animation:zoom .24s cubic-bezier(.2,.9,.3,1)}
@@ -2769,7 +2769,7 @@ window.AM_STRINGS = {
  "Forfeited on account closure": "መለያ ሲዘጋ የተወረሰ",
  "Forfeited — fair-play violation": "ተወርሷል — የፍትሃዊ ጨዋታ ጥሰት",
  "Forty moves each with no capture": "ለእያንዳንዱ አርባ እንቅስቃሴ ያለ ምንም መብላት",
- "Four opponents, free and unranked": "አራት ተጋጣሚዎች፣ ነፃ እና ያለ ውድድር",
+ "Four opponents, free and unranked": "አራት ተጋጣሚዎች፣ ነፃ እና ደረጃ ያልተሰጣቸው",
  "Free trial from the Game Center.": "ከጌም ሴንተር የተገኘ ነፃ የሙከራ ጊዜ።",
  "Free, forever": "ነፃ፣ ለዘላለም",
  "Free, unranked, no tokens": "ነፃ፣ ያለ ውድድር፣ ያለ ቶከን",
@@ -3176,7 +3176,7 @@ window.AM_STRINGS = {
  "Someone cheated against me. What can I do?": "አንድ ሰው በእኔ ላይ አጭበርብሯል። ምን ማድረግ እችላለሁ?",
  "Something else": "ሌላ ነገር",
  "Something went wrong on our side. Try again.": "በእኛ በኩል ችግር ተፈጥሯል። እንደገና ይሞክሩ።",
- "Something went wrong.": "ችግር ተፈጥሯል።",
+ "Something went wrong.": "ችግር አጋጥሟል።",
  "Sound effects": "የድምፅ ውጤቶች",
  "Spent: {n} birr": "የወጣው፦ {n} ብር",
  "Staked in a ranked match": "በውድድር ጨዋታ የተያዘ ውርርድ",
@@ -3487,7 +3487,7 @@ window.AM_STRINGS = {
  "Your opponent was removed for a fair-play violation": "ተጋጣሚዎ በፍትሃዊ ጨዋታ ጥሰት ተወግዷል",
  "Your phone number is permanently barred. It can never again register, sign in or receive a code on King Safari.": "ስልክ ቁጥርዎ በቋሚነት ታግዷል። ዳግመኛ በኪንግ ሳፋሪ መመዝገብ፣ መግባት ወይም ኮድ መቀበል አይችልም።",
  "Your place": "የእርስዎ ቦታ",
- "Your profile": "መገለጫዎ",
+ "Your profile": "ፕሮፋይልዎ",
  "Your progress": "እድገትዎ",
  "Your ratings, lessons and match history end here. Signing up again starts from zero.": "ነጥቦችዎ፣ ትምህርቶችዎና የጨዋታ ታሪክዎ እዚህ ያበቃሉ። እንደገና መመዝገብ ከዜሮ ይጀምራል።",
  "Your session ended. Sign in again.": "ክፍለ ጊዜዎ አብቅቷል። እንደገና ይግቡ።",
@@ -3680,8 +3680,8 @@ window.AM_STRINGS = {
  "Yes, with a junior account: lessons, the four bots and pass-and-play, in English or Amharic. Tokens, ranked tables and cash-outs open on your 18th birthday. If you are under 16, a parent or guardian must agree first: we text them a code.": "አዎ፣ በታዳጊ መለያ፦ ትምህርቶች፣ አራቱ ቦቶች እና በአንድ መሣሪያ ሁለት ሰው፣ በእንግሊዝኛ ወይም በአማርኛ። ቶከኖች፣ የውድድር ጠረጴዛዎች እና ገንዘብ ማውጣት በ18ኛ ዓመት ልደትዎ ይከፈታሉ። ዕድሜዎ ከ16 በታች ከሆነ መጀመሪያ ወላጅ ወይም አሳዳጊ መስማማት አለባቸው፦ ኮድ በኤስኤምኤስ እንልክላቸዋለን።",
  "You are under {n}, so a parent or guardian must agree before you play. We send them a code by SMS, and they give it to you if they agree.": "ዕድሜዎ ከ{n} በታች ስለሆነ ከመጫወትዎ በፊት ወላጅ ወይም አሳዳጊ መስማማት አለባቸው። ኮድ በኤስኤምኤስ እንልክላቸዋለን፣ ከተስማሙም ይሰጡዎታል።",
  "You have been playing for {n} minutes. A short break helps you think better in your next game.": "ለ{n} ደቂቃ ተጫውተዋል። አጭር እረፍት በሚቀጥለው ጨዋታዎ በተሻለ እንዲያስቡ ይረዳዎታል።",
- "Your checkers progress": "የዳማ እድገትዎ",
- "Your chess progress": "የቼዝ እድገትዎ",
+ "Your checkers progress": "የቼከርስ ጨዋታ ሂደትዎ",
+ "Your chess progress": "የቼዝ ጨዋታ ሂደትዎ",
  "Your junior account is ready. Start with a lesson!": "የታዳጊ መለያዎ ዝግጁ ነው። በትምህርት ይጀምሩ!",
  "Your parent or guardian can ask us to close the account at any time.": "ወላጅዎ ወይም አሳዳጊዎ በማንኛውም ጊዜ መለያውን እንድንዘጋ ሊጠይቁን ይችላሉ።",
  "Your {who} ({phone}) agreed on {date}. They can ask us to close this account at any time.": "{who}ዎ ({phone}) በ{date} ተስማምተዋል። በማንኛውም ጊዜ ይህን መለያ እንድንዘጋ ሊጠይቁን ይችላሉ።",
