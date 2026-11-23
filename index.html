@@ -128,6 +128,87 @@ p{margin:0 0 10px}
 .tab svg{width:24px; height:24px}
 .tab[aria-selected="true"]{color:var(--ink)}
 .tab[aria-selected="true"] svg{color:var(--green)}
+/* colourful nav icons: softened when idle, full colour and lifted when selected */
+.tab .tab-ic{overflow:visible; filter:saturate(.85) opacity(.82); transition:filter .18s, transform .18s}
+.tab:hover .tab-ic{filter:none}
+.tab[aria-selected="true"] .tab-ic{filter:drop-shadow(0 2px 2px rgba(0,0,0,.28)); transform:translateY(-1px) scale(1.1)}
+@media (prefers-reduced-motion:reduce){ .tab .tab-ic{transition:none} .tab[aria-selected="true"] .tab-ic{transform:none} }
+
+/* ============ "more ways to play": side drawer, desktop flyout, and the slimmer home ============ */
+.menu-btn{flex:none}
+.cta-sub{margin:6px 0 0 !important; text-align:center; font-size:13px; color:var(--ink2); font-weight:700}
+.play-stack>.cta-sub{margin-top:6px}
+.more-link{display:flex; align-items:center; gap:12px; width:100%; margin-top:14px !important; padding:12px 14px; border:1px dashed var(--line);
+  border-radius:var(--r-card); background:transparent; color:var(--ink); text-align:left; font-weight:800; transition:background .12s}
+.more-link:hover{background:var(--surface-2)}
+.more-link>svg:first-child{width:22px; height:22px; color:var(--green-ink); flex:none}
+.more-link span{font-family:var(--font-d); font-size:15.5px}
+.more-link small{flex:1; min-width:0; font-size:12.5px; color:var(--ink3); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.more-link>svg:last-child{width:18px; height:18px; color:var(--ink3); flex:none}
+@media (max-width:420px){ .more-link small{display:none} .more-link span{flex:1} }
+
+.pm-bg{position:fixed; inset:0; z-index:70; background:rgba(0,0,0,0); transition:background .2s}
+.pm-bg.open{background:var(--scrim)}
+.pm-drawer{position:absolute; top:0; bottom:0; left:0; width:min(340px, 88vw); background:var(--side); border-right:1px solid var(--line);
+  display:flex; flex-direction:column; transform:translateX(-102%); transition:transform .22s cubic-bezier(.2,.9,.3,1);
+  padding:calc(14px + env(safe-area-inset-top,0px)) 0 calc(14px + env(safe-area-inset-bottom,0px)); box-shadow:12px 0 40px -18px rgba(0,0,0,.6)}
+.pm-bg.open .pm-drawer{transform:none}
+.pm-top{display:flex; align-items:center; justify-content:space-between; padding:0 14px 10px 18px}
+.pm-top .brand{display:flex; align-items:center; gap:10px; font-family:var(--font-d); font-weight:900; font-size:18px; color:var(--ink)}
+.pm-top .logo-mark{width:34px; height:34px; margin:0; border-radius:9px; box-shadow:0 3px 0 var(--green-edge)}
+.pm-list{overflow-y:auto; padding:0 12px; display:grid; gap:8px; align-content:start}
+.pm-h{font-family:var(--font-d); font-weight:800; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); padding:10px 6px 0}
+.pm-item{box-shadow:none}
+.pm-item .ic{width:46px; height:46px}
+.pm-item .ic svg{width:34px; height:34px}
+.pm-item .ic .tab-ic{filter:none; overflow:visible}
+.pm-item:hover .ic .tab-ic{transform:scale(1.08)}
+.pm-item .ic .tab-ic{transition:transform .15s}
+.pm-item .duo-ic{display:flex; align-items:center; justify-content:center}
+.pm-item .duo-ic svg{width:28px; height:28px; margin:0 -6px}
+.pm-item .tx b{font-size:16px}
+.pm-item .tx span{font-size:12.5px}
+.pm-item:focus-visible{outline:3px solid var(--green); outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){ .pm-drawer, .pm-bg{transition:none} }
+
+/* ============ first-time tour ============ */
+.tour{position:fixed; inset:0; z-index:95; animation:fade .2s}
+.tour.out{opacity:0; transition:opacity .18s}
+.tour-hole{position:fixed; border-radius:14px; pointer-events:none;
+  box-shadow:0 0 0 3px var(--green), 0 0 0 4px rgba(255,255,255,.35), 0 0 0 200vmax rgba(0,0,0,.68);
+  transition:left .25s, top .25s, width .25s, height .25s}
+.tour-hole.none{box-shadow:0 0 0 200vmax rgba(0,0,0,.68)}
+.tour-card{position:fixed; background:var(--surface); color:var(--ink); border-radius:16px; padding:16px 18px 12px; text-align:center;
+  box-shadow:0 22px 60px -16px rgba(0,0,0,.7); transition:left .25s, top .25s}
+.tour-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.tour-step{font-size:12px; font-weight:800; color:var(--ink3); letter-spacing:.02em}
+.tour-skip{background:none; border:0; padding:4px 2px; color:var(--ink2); font-weight:800; font-size:13px; text-decoration:underline; text-underline-offset:2px; cursor:pointer}
+.tour-card h3{font-family:var(--font-d); font-size:19px; font-weight:900; margin:6px 0 6px; line-height:1.2}
+.tour-card p{margin:0; font-size:14.5px; line-height:1.5; color:var(--ink2)}
+.tour-dots{display:flex; gap:5px; margin:12px 0 0; justify-content:center}
+.tour-dots i{width:7px; height:7px; border-radius:50%; background:var(--surface-3)}
+.tour-dots i.on{background:var(--green); width:18px; border-radius:4px}
+.tour-actions{display:flex; gap:8px; justify-content:center; margin-top:14px; flex-wrap:wrap}
+.tour-actions .tbtn{flex:1 1 0; min-width:96px; max-width:220px}
+.tour-actions .tbtn.go:only-child{flex:0 1 220px}
+.tbtn{border:0; border-radius:10px; padding:10px 14px; font-weight:800; font-size:14.5px; background:var(--btn); color:var(--ink); box-shadow:0 3px 0 var(--btn-edge); cursor:pointer}
+.tbtn.go{background:var(--green); color:#fff; box-shadow:0 3px 0 var(--green-edge)}
+.tbtn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--btn-edge)}
+.tbtn:focus-visible, .tour-skip:focus-visible, .tour-done:focus-visible{outline:3px solid var(--green-hi); outline-offset:2px}
+.tour-done{display:block; margin:10px auto 0; background:none; border:0; color:var(--ink2); font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+@media (prefers-reduced-motion:reduce){ .tour-hole, .tour-card{transition:none} }
+
+/* the flyout exists only on the desktop sidebar: hover or keyboard focus on Play opens it beside the bar */
+.tab-wrap{display:contents}
+.flyout{display:none}
+@media (min-width:1040px){
+  .tab-wrap{display:block; position:relative}
+  .flyout{position:absolute; left:100%; top:-8px; width:330px; padding:8px 10px 12px; background:var(--side); border:1px solid var(--line);
+    border-radius:0 14px 14px 0; box-shadow:18px 10px 40px -20px rgba(0,0,0,.6); display:grid; gap:6px; z-index:45;
+    visibility:hidden; opacity:0; transform:translateX(-6px); transition:opacity .14s, transform .14s, visibility 0s .14s}
+  .tab-wrap:hover .flyout, .tab-wrap:focus-within .flyout{visibility:visible; opacity:1; transform:none; transition:opacity .14s, transform .14s, visibility 0s}
+  .flyout .pm-h{padding:6px 6px 0}
+}
 
 /* ============ buttons ============ */
 .btn{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:14px 18px;
@@ -467,7 +548,8 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:13px 0}
 .bot-hero .av{width:92px; height:92px; font-size:72px; border-radius:14px}
 .bubble{position:relative; background:var(--surface-2); border-radius:12px; padding:12px 14px; font-weight:700; font-size:14.5px; margin-top:8px}
 .bubble:before{content:""; position:absolute; left:-7px; top:16px; border:7px solid transparent; border-left:0; border-right-color:var(--surface-2)}
-.bot-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+.bot-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+@media (min-width:640px){ .bot-grid{grid-template-columns:repeat(6,1fr)} }
 .bot-grid button{border:0; background:var(--surface); border-radius:12px; padding:10px 4px 9px; box-shadow:var(--shadow); color:var(--ink);
   display:flex; flex-direction:column; align-items:center; gap:4px}
 .bot-grid button .av{width:52px; height:52px; font-size:40px}
@@ -490,7 +572,10 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:13px 0}
 .stake span{font-size:12px; color:var(--ink2); font-weight:700}
 .stake[aria-pressed="true"]{background:var(--surface); box-shadow:0 0 0 3px var(--green)}
 .stake[disabled]{opacity:.4; cursor:not-allowed}
-.searching{display:grid; place-items:center; gap:14px; padding:26px 0}
+.searching{display:grid; place-items:center; gap:14px; padding:26px 0; text-align:center}
+.searching>*{max-width:100%}
+.searching .tiny{max-width:420px; margin-left:auto; margin-right:auto; line-height:1.5}
+.searching .note{width:100%; text-align:center}
 .radar{width:120px; height:120px; border-radius:50%; position:relative; display:grid; place-items:center; background:var(--surface-2)}
 .radar:before, .radar:after{content:""; position:absolute; inset:0; border-radius:50%; border:3px solid var(--green); opacity:0; animation:ping 1.8s ease-out infinite}
 .radar:after{animation-delay:.9s}
@@ -1311,10 +1396,26 @@ function search(s, depth, alpha, beta){
   }
   return best;
 }
-/* level 1 = playful, 2 = thinks a little, 3 = sharp, 4 = strong */
+/* level -1 = brand new, 0 = beginner, 1 = playful, 2 = thinks a little, 3 = sharp, 4 = strong */
 function botMove(s, level){
   const ms = legal(s, s.turn);
   if (!ms.length) return null;
+  if (level <= 0){
+    // beginners mostly move at random; the tortoise sometimes spots a free capture or a one-move idea
+    const loose = level < 0 ? 0.85 : 0.6;
+    if (Math.random() < loose){
+      const caps = ms.filter(m => m.cap);
+      if (level === 0 && caps.length && Math.random() < .35) return caps[Math.random()*caps.length|0];
+      return ms[Math.random()*ms.length|0];
+    }
+    const max0 = s.turn === 'w';
+    let b0 = null, v0 = max0 ? -1e9 : 1e9;
+    for (const m of ms){
+      const v = evaluate(apply(s, m)) + (Math.random() - .5) * 160;   // depth 1 with a lot of noise
+      if (max0 ? v > v0 : v < v0){ v0 = v; b0 = m; }
+    }
+    return b0;
+  }
   if (level === 1 && Math.random() < 0.45){
     const caps = ms.filter(m => m.cap);
     return (caps.length && Math.random() < .6) ? caps[Math.random()*caps.length|0] : ms[Math.random()*ms.length|0];
@@ -1497,13 +1598,15 @@ function search(s, depth, alpha, beta){
 function botMove(s, level){
   const moves = legal(s, s.turn);
   if (!moves.length) return null;
+  if (level < 0 && Math.random() < .85) return moves[Math.floor(Math.random() * moves.length)];    // the chick barely looks
+  if (level === 0 && Math.random() < .65) return moves[Math.floor(Math.random() * moves.length)];  // the tortoise plays loosely
   if (level <= 1 && Math.random() < .5) return moves[Math.floor(Math.random() * moves.length)];   // the cub plays loosely
   const depth = [1, 2, 4, 6][Math.min(3, Math.max(0, level - 1))];
   const sign = s.turn === 'w' ? 1 : -1;
   let best = null, bestScore = -1e9;
   for (const m of moves){
     let sc = sign * search(apply(s, m), depth - 1, -1e9, 1e9);
-    sc += Math.random() * (level >= 3 ? 2 : 25);                       // weaker bots wobble
+    sc += Math.random() * (level >= 3 ? 2 : level <= 0 ? 60 : 25);     // weaker bots wobble
     if (sc > bestScore){ bestScore = sc; best = m; }
   }
   return best;
@@ -1569,6 +1672,8 @@ const TIERS = [
   {min:1700, name:'King of the Safari', emoji:'👑'}
 ];
 const BOTS = [
+  {lv:-1, name:'Pip the Chick',     emoji:'🐣', rating:250,  note:'Brand new. Moves almost at random.'},
+  {lv:0, name:'Tumi the Tortoise',  emoji:'🐢', rating:400,  note:'Learning the moves. Often leaves pieces hanging.'},
   {lv:1, name:'Kito the Cub',     emoji:'🐻', rating:600,  note:'Still learning. Forgets pieces.'},
   {lv:2, name:'Zola the Zebra',   emoji:'🦓', rating:900,  note:'Takes what you leave hanging.'},
   {lv:3, name:'Duma the Cheetah', emoji:'🐆', rating:1250, note:'Fast and punishing. Thinks ahead.'},
@@ -2411,6 +2516,8 @@ const CHESS = {
     disconnect:'by disconnection', 'a lost connection that was not restored in time':'by disconnection', disconnect_vs_material:'after a disconnection', 'a lost connection, but the opponent cannot win':'after a disconnection', }[t] || ''),
   checkText: 'Check!',
   bots: [
+    { lv:-1, name:'Pip the Chick',   emoji:'🐣', rating:250,  note:'Brand new. Moves almost at random.' },
+    { lv:0, name:'Tumi the Tortoise', emoji:'🐢', rating:400,  note:'Learning the moves. Often leaves pieces hanging.' },
     { lv:1, name:'Kito the Cub',     emoji:'🐻', rating:600,  note:'Still learning. Forgets pieces.' },
     { lv:2, name:'Zola the Zebra',   emoji:'🦓', rating:900,  note:'Takes what you leave hanging.' },
     { lv:3, name:'Duma the Cheetah', emoji:'🐆', rating:1250, note:'Fast and punishing. Thinks ahead.' },
@@ -2452,6 +2559,8 @@ const CHECKERS = {
     disconnect:'by disconnection', 'a lost connection that was not restored in time':'by disconnection', disconnect_vs_material:'after a disconnection', 'a lost connection, but the opponent cannot win':'after a disconnection', }[t] || ''),
   checkText: 'Jump!',
   bots: [
+    { lv:-1, name:'Pip the Chick',   emoji:'🐣', rating:250,  note:'Brand new. Moves almost at random.' },
+    { lv:0, name:'Tumi the Tortoise', emoji:'🐢', rating:400,  note:'Learning the moves. Often walks into jumps.' },
     { lv:1, name:'Kito the Cub',     emoji:'🐻', rating:600,  note:'Still learning. Misses jumps.' },
     { lv:2, name:'Zola the Zebra',   emoji:'🦓', rating:900,  note:'Takes every jump on offer.' },
     { lv:3, name:'Duma the Cheetah', emoji:'🐆', rating:1250, note:'Sets up double jumps.' },
@@ -2875,7 +2984,7 @@ window.AM_STRINGS = {
  "Language": "ቋንቋ",
  "Leaderboard": "የደረጃ ሰንጠረዥ",
  "Learn": "ተማር",
- "Learn chess or checkers for free, practice against four bots in each, and stake tokens on the ranked tables. One account plays both.": "ቼዝ ወይም ዳማ በነፃ ይማሩ፣ በእያንዳንዳቸው ከአራት ቦቶች ጋር ይለማመዱ፣ በውድድር ጠረጴዛዎችም ቶከን ያስይዙ። አንድ መለያ ሁለቱንም ይጫወታል።",
+ "Learn chess or checkers for free, practice against six bots in each, and stake tokens on the ranked tables. One account plays both.": "ቼዝ ወይም ዳማ በነፃ ይማሩ፣ በእያንዳንዳቸው ከስድስት ቦቶች ጋር ይለማመዱ፣ በውድድር ጠረጴዛዎችም ቶከን ያስይዙ። አንድ መለያ ሁለቱንም ይጫወታል።",
  "Leave": "ውጣ",
  "Leave before your first move?": "ከመጀመሪያ እንቅስቃሴዎ በፊት ይወጣሉ?",
  "Leave for now": "ለአሁን ውጣ",
@@ -3677,7 +3786,7 @@ window.AM_STRINGS = {
  "Write how the parent asked (call, message, ticket) and when.": "ወላጁ እንዴት (በጥሪ፣ በመልእክት፣ በትኬት) እና መቼ እንደጠየቁ ይጻፉ።",
  "Write to us below or call support, and tell us the child’s phone number. We close the account and erase its name, settings and your contact. Your child can also close it in Profile.": "ከታች ይጻፉልን ወይም ለድጋፍ ይደውሉ፣ የልጁንም ስልክ ቁጥር ይንገሩን። መለያውን እንዘጋለን፣ ስሙን፣ ቅንብሮቹን እና የእርስዎን አድራሻ እንሰርዛለን። ልጅዎም በመገለጫ ውስጥ ሊዘጋው ይችላል።",
  "XP": "XP",
- "Yes, with a junior account: lessons, the four bots and pass-and-play, in English or Amharic. Tokens, ranked tables and cash-outs open on your 18th birthday. If you are under 16, a parent or guardian must agree first: we text them a code.": "አዎ፣ በታዳጊ መለያ፦ ትምህርቶች፣ አራቱ ቦቶች እና በአንድ መሣሪያ ሁለት ሰው፣ በእንግሊዝኛ ወይም በአማርኛ። ቶከኖች፣ የውድድር ጠረጴዛዎች እና ገንዘብ ማውጣት በ18ኛ ዓመት ልደትዎ ይከፈታሉ። ዕድሜዎ ከ16 በታች ከሆነ መጀመሪያ ወላጅ ወይም አሳዳጊ መስማማት አለባቸው፦ ኮድ በኤስኤምኤስ እንልክላቸዋለን።",
+ "Yes, with a junior account: lessons, the six bots and pass-and-play, in English or Amharic. Tokens, ranked tables and cash-outs open on your 18th birthday. If you are under 16, a parent or guardian must agree first: we text them a code.": "አዎ፣ በታዳጊ መለያ፦ ትምህርቶች፣ ስድስቱ ቦቶች እና በአንድ መሣሪያ ሁለት ሰው፣ በእንግሊዝኛ ወይም በአማርኛ። ቶከኖች፣ የውድድር ጠረጴዛዎች እና ገንዘብ ማውጣት በ18ኛ ዓመት ልደትዎ ይከፈታሉ። ዕድሜዎ ከ16 በታች ከሆነ መጀመሪያ ወላጅ ወይም አሳዳጊ መስማማት አለባቸው፦ ኮድ በኤስኤምኤስ እንልክላቸዋለን።",
  "You are under {n}, so a parent or guardian must agree before you play. We send them a code by SMS, and they give it to you if they agree.": "ዕድሜዎ ከ{n} በታች ስለሆነ ከመጫወትዎ በፊት ወላጅ ወይም አሳዳጊ መስማማት አለባቸው። ኮድ በኤስኤምኤስ እንልክላቸዋለን፣ ከተስማሙም ይሰጡዎታል።",
  "You have been playing for {n} minutes. A short break helps you think better in your next game.": "ለ{n} ደቂቃ ተጫውተዋል። አጭር እረፍት በሚቀጥለው ጨዋታዎ በተሻለ እንዲያስቡ ይረዳዎታል።",
  "Your checkers progress": "የቼከርስ ጨዋታ ሂደትዎ",
@@ -3761,7 +3870,41 @@ window.AM_STRINGS = {
  "{name} wants to keep playing.": "{name} መጫወት መቀጠል ይፈልጋሉ።",
  "{name} wins this game.": "{name} ይህን ጨዋታ ያሸንፋሉ።",
  "How do I play with a friend?": "ከጓደኛ ጋር እንዴት እጫወታለሁ?",
- "Junior accounts only: tap Play Friends, make a code and let your friend scan the QR code, or send them the link. When they join, the game starts on both phones, wherever you both are. Only friends with a junior account can join, and there is no chat.": "ለታዳጊ መለያዎች ብቻ፦ \"ከጓደኞች ጋር ተጫወት\"ን ይንኩ፣ ኮድ ይፍጠሩ፣ ጓደኛዎ የQR ኮዱን እንዲቃኙ ያድርጉ ወይም ሊንኩን ይላኩላቸው። ሲቀላቀሉ ሁለታችሁም የትም ብትሆኑ ጨዋታው በሁለቱም ስልኮች ላይ ይጀምራል። መቀላቀል የሚችሉት የታዳጊ መለያ ያላቸው ጓደኞች ብቻ ናቸው፣ የጽሑፍ መልእክትም የለም።"
+ "Junior accounts only: tap Play Friends, make a code and let your friend scan the QR code, or send them the link. When they join, the game starts on both phones, wherever you both are. Only friends with a junior account can join, and there is no chat.": "ለታዳጊ መለያዎች ብቻ፦ \"ከጓደኞች ጋር ተጫወት\"ን ይንኩ፣ ኮድ ይፍጠሩ፣ ጓደኛዎ የQR ኮዱን እንዲቃኙ ያድርጉ ወይም ሊንኩን ይላኩላቸው። ሲቀላቀሉ ሁለታችሁም የትም ብትሆኑ ጨዋታው በሁለቱም ስልኮች ላይ ይጀምራል። መቀላቀል የሚችሉት የታዳጊ መለያ ያላቸው ጓደኞች ብቻ ናቸው፣ የጽሑፍ መልእክትም የለም።",
+ /* added in v1.9: side menu, welcome tour, beginner bots (draft Amharic, for the translator to check) */
+ "More ways to play": "ተጨማሪ የመጫወቻ መንገዶች",
+ "Close menu": "ምናሌውን ዝጋ",
+ "Play a real player for tokens": "ከእውነተኛ ተጫዋች ጋር በቶከን ይጫወቱ",
+ "Bots, friends, pass and play, lessons": "ቦቶች፣ ጓደኞች፣ በአንድ መሣሪያ ሁለት ሰው፣ ትምህርቶች",
+ "Six opponents, free and unranked": "ስድስት ተጋጣሚዎች፣ ነፃ እና ደረጃ ያልተሰጣቸው",
+ "Welcome tour": "የመግቢያ ጉብኝት",
+ "Welcome to King Safari!": "ወደ ኪንግ ሳፋሪ እንኳን ደህና መጡ!",
+ "Here is a quick tour of your home page. It takes about 30 seconds.": "የመነሻ ገጽዎን በአጭሩ እናስጎብኝዎ። 30 ሰከንድ ያህል ይወስዳል።",
+ "Pick your game": "ጨዋታዎን ይምረጡ",
+ "Choose chess or checkers here. Your rating and record below follow your choice.": "እዚህ ቼዝ ወይም ዳማ ይምረጡ። ከታች ያሉት ነጥብዎ እና ውጤትዎ በምርጫዎ መሠረት ይቀየራሉ።",
+ "Play a friend": "ከጓደኛ ጋር ይጫወቱ",
+ "Tap here to play a friend. Make a code and send it, or scan theirs. No tokens and no rating.": "ከጓደኛዎ ጋር ለመጫወት እዚህ ይንኩ። ኮድ ፈጥረው ይላኩ፣ ወይም የእነሱን ይቃኙ። ቶከን የለም፣ የደረጃ ነጥብም የለም።",
+ "Your main game": "ዋናው ጨዋታዎ",
+ "Tap here to play a ranked match against a real player. You stake tokens, and the winner takes the pool.": "ከእውነተኛ ተጫዋች ጋር የውድድር ጨዋታ ለመጫወት እዚህ ይንኩ። ቶከን ያስይዛሉ፣ አሸናፊውም ገንዳውን ይወስዳል።",
+ "Open this menu for bots, Play Friends, pass and play on one device, and lessons.": "ለቦቶች፣ ከጓደኞች ጋር ለመጫወት፣ በአንድ መሣሪያ ሁለት ሰው ለመጫወት እና ለትምህርቶች ይህን ምናሌ ይክፈቱ።",
+ "Your rating, results and level show here. Every game you finish earns XP.": "ነጥብዎ፣ ውጤቶችዎ እና ደረጃዎ እዚህ ይታያሉ። የሚጨርሱት እያንዳንዱ ጨዋታ XP ያስገኝልዎታል።",
+ "Find your way around": "መተግበሪያውን ይወቁ",
+ "Use these tabs to open lessons and your profile.": "ትምህርቶችን እና መገለጫዎን ለመክፈት እነዚህን ትሮች ይጠቀሙ።",
+ "Use these tabs to open lessons, your wallet and your profile.": "ትምህርቶችን፣ ቦርሳዎን እና መገለጫዎን ለመክፈት እነዚህን ትሮች ይጠቀሙ።",
+ "You are ready!": "ዝግጁ ነዎት!",
+ "New to the game? Start with the easiest bot or a short lesson.": "ለጨዋታው አዲስ ነዎት? በጣም ቀላል በሆነው ቦት ወይም በአጭር ትምህርት ይጀምሩ።",
+ "Step {n} of {total}": "ክፍል {n} ከ{total}",
+ "Skip tour": "ጉብኝቱን ዝለል",
+ "Play the easiest bot": "በጣም ቀላሉን ቦት ተጫወት",
+ "Start the tour": "ጉብኝቱን ጀምር",
+ "Next": "ቀጣይ",
+ "Finish": "ጨርስ",
+ "Show the welcome tour again": "የመግቢያ ጉብኝቱን እንደገና አሳይ",
+ "Pip the Chick": "ፒፕ ጫጩቷ",
+ "Tumi the Tortoise": "ቱሚ ኤሊው",
+ "Brand new. Moves almost at random.": "ገና አዲስ ነው። በአብዛኛው በዘፈቀደ ይንቀሳቀሳል።",
+ "Learning the moves. Often leaves pieces hanging.": "እንቅስቃሴዎቹን እየተማረ ነው። ብዙ ጊዜ ጠጠሮችን ያለ ጥበቃ ይተዋል።",
+ "Learning the moves. Often walks into jumps.": "እንቅስቃሴዎቹን እየተማረ ነው። ብዙ ጊዜ ለዝላይ ራሱን ያጋልጣል።",
 };
 
 /* Server messages that carry numbers, names or dates. Each regex matches the English the server sends. */
@@ -6527,40 +6670,95 @@ const langSwitch = () => `<div class="lang-switch" role="group" aria-label="Lang
    Every button, tab, switch, link and choice in the app taps (one listener for the whole page, so a new button can never
    be silent). A screen that already plays
    its own tap does not double it: two taps within a moment are one. */
-let AC = null, lastTapAt = 0, acPrimed = false;
-/* Android (Chrome and in-app WebViews) suspends the audio context whenever the screen locks, the app goes to the
-   background, or another app takes the audio (a call, music, a voice note), and only lets it start again during a
-   touch or key press. A context created or resumed outside a touch stays silent, and a sound scheduled while it is
-   still waking up gets cut. So: wake the audio on every touch, retry when the page comes back, rebuild a context that
-   never wakes, and only play a sound once the context is actually running. */
+let AC = null, OUT = null, KEEP = null, lastTapAt = 0, acPrimed = false, resumedAt = 0;
+/* What cuts web audio out, and what this does about it:
+   - Every browser starts audio suspended until a touch or key press (autoplay rules). Android Chrome/WebViews and iOS
+     Safari also suspend it (iOS: "interrupted") when the screen locks, the app is backgrounded, or a call, alarm,
+     Siri or another app takes the audio, and only a touch may start it again. So every touch wakes it and plays a
+     silent sample, the page retries when it comes back, and a context that never wakes is rebuilt.
+   - A sound scheduled while the context is still waking, or right at currentTime, loses its start. Sounds wait until
+     the context runs and are scheduled a little ahead (more just after a resume).
+   - Windows and macOS (and Bluetooth headsets) put an idle output device to sleep and clip the next sound's start;
+     Firefox and Safari also stop feeding a silent context. A silent looping source keeps the output stream open while
+     the page is visible and sound is on, and stops when the page is hidden, so phones can sleep the audio.
+   - Overlapping sounds (a capture during a tap) added straight to the output can clip and crackle on some devices;
+     everything goes through one master gain and a limiter.
+   - Old WebKit (iOS 14 and earlier) has only webkitAudioContext, whose connect() returns nothing, so connections are
+     made one by one. */
 function newAudio(){
-  try{ AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); }
-  catch(e){ try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){ AC = null; } }
-  acPrimed = false;
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C){ AC = null; return null; }
+  try{ AC = new C({ latencyHint: 'interactive' }); }
+  catch(e){ try{ AC = new C(); }catch(_){ AC = null; } }
+  acPrimed = false; KEEP = null; OUT = null;
+  if (AC){
+    try{
+      const master = AC.createGain(); master.gain.value = 0.9;
+      let tail = master;
+      if (AC.createDynamicsCompressor){
+        const lim = AC.createDynamicsCompressor();
+        lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.002; lim.release.value = 0.12;
+        master.connect(lim); tail = lim;
+      }
+      tail.connect(AC.destination); OUT = master;
+    }catch(e){ OUT = null; }
+    AC.onstatechange = () => {
+      if (!AC) return;
+      if (AC.state === 'running'){ resumedAt = performance.now(); soundKeepAlive(true); }
+    };
+  }
   return AC;
 }
 function audio(){
   if (!AC || AC.state === 'closed') newAudio();
-  if (AC && AC.state !== 'running') AC.resume().catch(() => {});
+  if (AC && AC.state !== 'running'){ try{ const p = AC.resume(); if (p && p.catch) p.catch(() => {}); }catch(e){} }
   return AC;
+}
+function primeAudio(ctx){                              // a silent sample started inside a touch unlocks output on iOS and Android
+  try{ const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination);
+    if (src.start) src.start(0); else src.noteOn(0); acPrimed = true; }catch(e){}
+}
+/* keeps the output device awake while the page is visible (see above); off when hidden or muted */
+function soundKeepAlive(on){
+  const want = on && prefs.sound && !document.hidden && AC && AC.state === 'running';
+  if (want && !KEEP){
+    try{
+      const b = AC.createBuffer(1, Math.round(AC.sampleRate / 2), AC.sampleRate);   // half a second of silence, looped
+      const src = AC.createBufferSource(); src.buffer = b; src.loop = true;
+      src.connect(AC.destination); src.start(0); KEEP = src;
+    }catch(e){ KEEP = null; }
+  } else if (!want && KEEP){
+    try{ KEEP.stop(0); KEEP.disconnect(); }catch(e){}
+    KEEP = null;
+  }
 }
 function wakeAudio(){                                  // called during a real touch or key press
   if (!prefs.sound) return;
   const ctx = audio(); if (!ctx) return;
-  if (!acPrimed){                                      // a silent sample started inside the touch unlocks output on Android and iOS
-    try{ const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); src.start(0); acPrimed = true; }catch(e){}
-  }
-  if (ctx.state !== 'running'){                        // still not running after a touch: this context is stuck, build a new one next time
-    const stuck = ctx;
-    setTimeout(() => { if (AC === stuck && stuck.state !== 'running' && !document.hidden){ try{ stuck.close(); }catch(e){} AC = null; } }, 1200);
-  }
+  if (!acPrimed || ctx.state !== 'running') primeAudio(ctx);   // again after an interruption, not only the first time
+  if (ctx.state === 'running'){ soundKeepAlive(true); return; }
+  const stuck = ctx;                                   // still not running a moment after a touch: rebuild it next time
+  setTimeout(() => {
+    if (AC === stuck && stuck.state !== 'running' && stuck.state !== 'closed' && !document.hidden){
+      try{ stuck.close(); }catch(e){}
+      AC = null; OUT = null; KEEP = null;
+    }
+  }, 1500);
 }
 ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'keydown', 'click'].forEach(ev =>
   document.addEventListener(ev, wakeAudio, { capture: true, passive: true }));
-const wakeIfVisible = () => { if (!document.hidden && AC && AC.state !== 'running' && AC.state !== 'closed') AC.resume().catch(() => {}); };
-document.addEventListener('visibilitychange', wakeIfVisible);
-window.addEventListener('pageshow', wakeIfVisible);
-window.addEventListener('focus', wakeIfVisible);
+function onPageVisibility(){
+  if (document.hidden){ soundKeepAlive(false); return; }
+  if (AC && AC.state !== 'running' && AC.state !== 'closed'){ try{ const p = AC.resume(); if (p && p.then) p.then(() => soundKeepAlive(true), () => {}); }catch(e){} }
+  else soundKeepAlive(true);
+}
+document.addEventListener('visibilitychange', onPageVisibility);
+window.addEventListener('pageshow', onPageVisibility);
+window.addEventListener('focus', onPageVisibility);
+window.addEventListener('pagehide', () => soundKeepAlive(false));
+const SOUNDS = { move:[[520,.06]], cap:[[190,.1]], check:[[740,.08],[590,.12]],
+                 win:[[523,.1],[659,.1],[784,.16]], lose:[[330,.14],[247,.2]],
+                 coin:[[880,.06],[1175,.1]], tap:[[420,.03]] };
 function beep(type){
   if (!prefs.sound) return;
   try{
@@ -6568,24 +6766,28 @@ function beep(type){
     if (type === 'tap'){ if (now - lastTapAt < 140) return; lastTapAt = now; }
     const ctx = audio(); if (!ctx) return;
     const play = () => {
-      const seq = { move:[[520,.06]], cap:[[190,.1]], check:[[740,.08],[590,.12]],
-                    win:[[523,.1],[659,.1],[784,.16]], lose:[[330,.14],[247,.2]],
-                    coin:[[880,.06],[1175,.1]], tap:[[420,.03]] }[type] || [[440,.05]];
+      const seq = SOUNDS[type] || [[440,.05]], dest = OUT || ctx.destination;
       const peak = .16;
-      let tt = ctx.currentTime + .012;                 // a hair ahead, so the start of a short sound is never lost
+      // a hair ahead so the start of a short sound is never lost; more right after the audio woke up
+      let tt = ctx.currentTime + (performance.now() - resumedAt < 400 ? .05 : .015);
       for (const [f, d] of seq){
         const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = type === 'cap' ? 'triangle' : 'sine'; o.frequency.value = f;
+        o.type = type === 'cap' ? 'triangle' : 'sine';
+        o.frequency.setValueAtTime(f, tt);
+        g.gain.setValueAtTime(.0001, ctx.currentTime);
         g.gain.setValueAtTime(.0001, tt);
         g.gain.exponentialRampToValueAtTime(peak, tt + .008);
         g.gain.exponentialRampToValueAtTime(.0001, tt + d);
-        o.connect(g).connect(ctx.destination); o.start(tt); o.stop(tt + d + .02);
+        o.connect(g); g.connect(dest);
+        o.start(tt); o.stop(tt + d + .03);
+        o.onended = () => { try{ o.disconnect(); g.disconnect(); }catch(e){} };
         tt += d * .85;
       }
     };
     if (ctx.state === 'running') return play();
     // waking up: play once it is running, unless that takes so long the sound would arrive late
-    ctx.resume().then(() => { if (performance.now() - now < 350 && ctx.state === 'running') play(); }).catch(() => {});
+    const p = ctx.resume();
+    if (p && p.then) p.then(() => { if (performance.now() - now < 450 && ctx.state === 'running'){ resumedAt = performance.now(); play(); } }).catch(() => {});
   }catch(e){}
 }
 (function soundEverywhere(){
@@ -6702,6 +6904,8 @@ const ICONS = {
   copy: SV('<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>'),
   scan: SV('<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/>'),
   wallet: SV('<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 14.5h.01"/>'),
+  menu: SV('<path d="M4 6.5h16M4 12h16M4 17.5h16"/>', 2.3),
+  close: SV('<path d="M6 6l12 12M18 6L6 18"/>', 2.3),
   you: SV('<circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>'),
   back: SV('<path d="M15 5l-7 7 7 7"/>', 2.5),
   chev: SV('<path d="M9 5l7 7-7 7"/>', 2.4),
@@ -6731,18 +6935,265 @@ const ICONS = {
 const kingMark = cls => `<span class="logo-mark${cls ? ' ' + cls : ''}" aria-hidden="true">${CROWN_SVG}</span>`;
 
 /* ---------- router ---------- */
+/* colourful filled icons for the main nav (ICONS above stay flat for use elsewhere) */
+const CI = (id, defs, body) => `<svg class="tab-ic" viewBox="0 0 24 24" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+const LG = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const TAB_ICONS = {
+  /* a golden pawn */
+  play: CI('play', LG('ksPawn', '#FFD66B', '#F08A1C') + LG('ksPawnB', '#E2771A', '#B4520F'),
+    `<circle cx="12" cy="6.2" r="3.4" fill="url(#ksPawn)"/>
+     <path d="M9.7 11.4h4.6c0 3.1.9 5.3 2.7 7H7c1.8-1.7 2.7-3.9 2.7-7z" fill="url(#ksPawn)"/>
+     <rect x="8.3" y="9.4" width="7.4" height="2.2" rx="1.1" fill="url(#ksPawnB)"/>
+     <rect x="5.4" y="18" width="13.2" height="3.4" rx="1.7" fill="url(#ksPawnB)"/>
+     <ellipse cx="10.8" cy="5" rx="1.2" ry=".9" fill="#fff" opacity=".7"/>
+     <path d="M10.9 12.6c-.1 1.9-.5 3.4-1.3 4.6" stroke="#fff" stroke-width="1" stroke-linecap="round" fill="none" opacity=".5"/>`),
+  /* a blue graduation cap with a gold tassel */
+  learn: CI('learn', LG('ksCap', '#6CC2FF', '#3561E0') + LG('ksCapB', '#2C4FC2', '#1E348C'),
+    `<path d="M6.4 11.2v4.6c0 1.8 2.5 3.4 5.6 3.4s5.6-1.6 5.6-3.4v-4.6L12 14z" fill="url(#ksCapB)"/>
+     <path d="M1.6 8.9 12 3.9l10.4 5L12 13.9z" fill="url(#ksCap)"/>
+     <path d="M5.2 8.9 12 5.6" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+     <path d="M12 8.9l8.4 1.3v5" stroke="#FFC23D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+     <circle cx="20.4" cy="16.4" r="1.5" fill="#FFC23D"/>`),
+  /* a teal wallet with coins */
+  wallet: CI('wallet', LG('ksWal', '#3FDDBA', '#0F8F78') + LG('ksCoin', '#FFE27A', '#F2A516') + LG('ksClasp', '#0D7A66', '#095C4D'),
+    `<circle cx="14.6" cy="5.4" r="3.1" fill="url(#ksCoin)"/>
+     <circle cx="9.2" cy="6.2" r="3.5" fill="url(#ksCoin)" stroke="#D88A0E" stroke-width=".8"/>
+     <rect x="2.4" y="7.6" width="19.2" height="13" rx="3.2" fill="url(#ksWal)"/>
+     <path d="M4.6 9.6h10" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+     <rect x="14.2" y="11.4" width="8.4" height="5.4" rx="2.4" fill="url(#ksClasp)"/>
+     <circle cx="17.3" cy="14.1" r="1.3" fill="#FFD25A"/>`),
+  /* a pink-to-purple avatar */
+  you: CI('you', LG('ksAv', '#FF8AC2', '#8B5CF6', 1, 1),
+    `<circle cx="12" cy="12" r="10.2" fill="url(#ksAv)"/>
+     <circle cx="12" cy="9.4" r="3.7" fill="#fff"/>
+     <path d="M5.1 18.8c1.4-3 3.9-4.6 6.9-4.6s5.5 1.6 6.9 4.6A10.2 10.2 0 0 1 12 22.2a10.2 10.2 0 0 1-6.9-3.4z" fill="#fff"/>
+     <path d="M6.2 7.4a7.4 7.4 0 0 1 3-3" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".5"/>`)
+};
+/* every copy of a colourful icon gets its own gradient ids: Firefox will not paint a gradient whose definition
+   sits in a hidden copy (the closed flyout), and duplicate ids would point there */
+let icUid = 0;
+const icCopy = svg => { const n = ++icUid; return svg.replace(/(id="|url\(#)(ks[A-Za-z]+)/g, `$1$2_${n}`); };
+/* colourful icons for the side menu and the sidebar flyouts */
+const MENU_ICONS = {
+  /* two friends, orange behind and green in front */
+  friends: CI('fr', LG('ksFrA', '#FFC067', '#F07A1E') + LG('ksFrB', '#8EE07A', '#3F9E2E'),
+    `<circle cx="15.8" cy="7.4" r="3.1" fill="url(#ksFrA)"/>
+     <path d="M10.6 18.4c.6-3.6 2.6-5.6 5.2-5.6s4.6 2 5.2 5.6z" fill="url(#ksFrA)"/>
+     <circle cx="8.6" cy="8.6" r="3.5" fill="url(#ksFrB)" style="stroke:var(--surface-2)" stroke-width="1.2"/>
+     <path d="M2.4 21c.7-4.1 3-6.4 6.2-6.4s5.5 2.3 6.2 6.4z" fill="url(#ksFrB)" style="stroke:var(--surface-2)" stroke-width="1.2" stroke-linejoin="round"/>
+     <ellipse cx="7.4" cy="7.4" rx="1" ry=".75" fill="#fff" opacity=".6"/>`),
+  /* a friendly robot */
+  bots: CI('bot', LG('ksBot', '#9F8CFF', '#5B3FD6') + LG('ksBotF', '#EAF6FF', '#BFE0FF'),
+    `<path d="M12 2.6v3" stroke="#7E68F0" stroke-width="1.6" stroke-linecap="round"/>
+     <circle cx="12" cy="2.6" r="1.6" fill="#FF5A6E"/>
+     <rect x="2.2" y="10.4" width="2.4" height="5.2" rx="1.2" fill="#5B3FD6"/>
+     <rect x="19.4" y="10.4" width="2.4" height="5.2" rx="1.2" fill="#5B3FD6"/>
+     <rect x="3.8" y="5.4" width="16.4" height="15" rx="4.6" fill="url(#ksBot)"/>
+     <rect x="6.2" y="8.4" width="11.6" height="8.6" rx="3" fill="url(#ksBotF)"/>
+     <circle cx="9.4" cy="12" r="1.6" fill="#2B2A6B"/><circle cx="14.6" cy="12" r="1.6" fill="#2B2A6B"/>
+     <circle cx="9.9" cy="11.4" r=".5" fill="#fff"/><circle cx="15.1" cy="11.4" r=".5" fill="#fff"/>
+     <path d="M10.2 14.9c1.1.7 2.5.7 3.6 0" stroke="#2B2A6B" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+     <path d="M6 7.4a3 3 0 0 1 2.2-1.2" stroke="#fff" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"/>`),
+  /* one phone, two players: a light and a dark pawn on the screen, with a hand-over arrow */
+  local: CI('pp', LG('ksPhone', '#4D5B7C', '#262F45') + LG('ksScr', '#7FE0FF', '#3AA6E8') + LG('ksPw', '#FFFFFF', '#E3DCCB') + LG('ksPd', '#5A5A63', '#26262B'),
+    `<rect x="4.6" y="1.8" width="14.8" height="20.4" rx="3.2" fill="url(#ksPhone)"/>
+     <rect x="6.2" y="4.2" width="11.6" height="14.6" rx="1.6" fill="url(#ksScr)"/>
+     <rect x="10.4" y="19.8" width="3.2" height="1" rx=".5" fill="#8C97B3"/>
+     <circle cx="9.3" cy="11.2" r="1.5" fill="url(#ksPw)"/><path d="M8.3 12.6h2c0 1.3.4 2.3 1.1 3H7.2c.7-.7 1.1-1.7 1.1-3z" fill="url(#ksPw)"/>
+     <rect x="6.9" y="15.4" width="4.8" height="1.3" rx=".65" fill="url(#ksPw)"/>
+     <circle cx="14.7" cy="11.2" r="1.5" fill="url(#ksPd)"/><path d="M13.7 12.6h2c0 1.3.4 2.3 1.1 3h-4.2c.7-.7 1.1-1.7 1.1-3z" fill="url(#ksPd)"/>
+     <rect x="12.3" y="15.4" width="4.8" height="1.3" rx=".65" fill="url(#ksPd)"/>
+     <path d="M8.6 7.6c1.9-1.5 4.9-1.5 6.8 0" stroke="#FFC23D" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+     <path d="M15.6 5.9l.1 1.9-1.9.1" stroke="#FFC23D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`),
+  /* an open book with a gold star */
+  lessons: CI('ls', LG('ksBkL', '#FF8A7A', '#E0413A') + LG('ksBkR', '#FF9F6B', '#E85C2A') + LG('ksPg', '#FFFFFF', '#EDE6D6'),
+    `<path d="M1.8 6.6c3.4-.9 6.8-.4 10.2 1.6v13.4c-3.4-2-6.8-2.5-10.2-1.6z" fill="url(#ksBkL)"/>
+     <path d="M22.2 6.6c-3.4-.9-6.8-.4-10.2 1.6v13.4c3.4-2 6.8-2.5 10.2-1.6z" fill="url(#ksBkR)"/>
+     <path d="M3.3 6.2c2.9-.5 5.8.1 8.7 1.9v12c-2.9-1.7-5.8-2.3-8.7-1.8z" fill="url(#ksPg)"/>
+     <path d="M20.7 6.2c-2.9-.5-5.8.1-8.7 1.9v12c2.9-1.7 5.8-2.3 8.7-1.8z" fill="url(#ksPg)"/>
+     <path d="M5.2 10.4c1.6-.2 3.2.1 4.8.9M5.2 13.2c1.6-.2 3.2.1 4.8.9M14 11.3c1.6-.8 3.2-1.1 4.8-.9" stroke="#C9BFA8" stroke-width=".9" stroke-linecap="round" fill="none"/>
+     <path d="M16.4 1.6l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.2 1.2.4-2.5-1.8-1.7 2.5-.3z" fill="#FFC23D" stroke="#E79A0C" stroke-width=".5" stroke-linejoin="round"/>`)
+};
 const TABS = [
-  {id:'play',   label:'Play',    icon:ICONS.play},
-  {id:'learn',  label:'Learn',   icon:ICONS.learn},
-  {id:'wallet', label:'Wallet',  icon:ICONS.wallet},
-  {id:'you',    label:'Profile', icon:ICONS.you}
+  {id:'play',   label:'Play',    icon:TAB_ICONS.play},
+  {id:'learn',  label:'Learn',   icon:TAB_ICONS.learn},
+  {id:'wallet', label:'Wallet',  icon:TAB_ICONS.wallet},
+  {id:'you',    label:'Profile', icon:TAB_ICONS.you}
 ];
 /* junior accounts (under 18) have no wallet */
 const isJunior = () => !!(P && P.junior);
+/* bots are found by level (levels run -1…4), never by position in the list */
+const EASIEST_BOT = -1;
+const botOf = (game, lv) => { const list = GAMES[game || 'chess'].bots; return list.find(b => b.lv === lv) || list.find(b => b.lv === 1) || list[0]; };
+
+/* ---------- "more ways to play": the side menu (a drawer on any screen, and a hover flyout on the desktop sidebar,
+   as chess.com does). The home page shows only the one main action: ranked play for adults, Play Friends for juniors. ---------- */
+function playMenuItems(section){
+  if (!P) return '';
+  const g = gameId0(), st = ST(g);
+  const row = (attrs, ic, title, sub) => `<button class="mode pm-item" role="menuitem" ${attrs}>
+      <span class="ic">${ic}</span><span class="tx"><b>${title}</b><span>${sub}</span></span><span class="chev">${ICONS.chev}</span></button>`;
+  const play = `<div class="pm-h">${t('Play')}</div>
+    ${row('data-go="friends"', icCopy(MENU_ICONS.friends), t('Play Friends'), t('Friendly games: no tokens, no rating'))}
+    ${row('data-act="local"', icCopy(MENU_ICONS.local), t('Pass and play'), t('Two players on one device'))}`;
+  const learn = `<div class="pm-h">${t('Learn')}</div>
+    ${row('data-go="bots"', icCopy(MENU_ICONS.bots), t('Play bots'), t('Six opponents, free and unranked'))}
+    ${row('data-go="learn"', icCopy(MENU_ICONS.lessons), t('Lessons'), t('{n} of {total} finished', { n: st.lessons.length, total: LESSONS[g].length }))}`;
+  return section === 'play' ? play : section === 'learn' ? learn : play + learn;
+}
+let pmOpener = null;
+function openPlayMenu(opener){
+  closePlayMenu(true);
+  pmOpener = opener || null;
+  const bg = document.createElement('div');
+  bg.className = 'pm-bg';
+  bg.innerHTML = `<aside class="pm-drawer" role="dialog" aria-modal="true" aria-label="${t('More ways to play')}">
+    <div class="pm-top"><div class="brand">${kingMark()}King Safari</div>
+      <button class="icon-btn" data-pm-close aria-label="${t('Close menu')}">${ICONS.close}</button></div>
+    <nav class="pm-list" role="menu">${playMenuItems()}</nav></aside>`;
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-pm-close]')) closePlayMenu(); });
+  document.body.appendChild(bg);
+  wirePlayItems(bg);
+  requestAnimationFrame(() => bg.classList.add('open'));
+  const first = bg.querySelector('.pm-item'); if (first) first.focus({ preventScroll: true });
+}
+function closePlayMenu(instant){
+  const bg = document.querySelector('.pm-bg'); if (!bg) return;
+  const opener = pmOpener; pmOpener = null;
+  if (instant) bg.remove();
+  else { bg.classList.remove('open'); setTimeout(() => bg.remove(), 220); }
+  if (opener && document.contains(opener) && !instant) opener.focus({ preventScroll: true });
+}
+/* the menu's rows: links to screens, and pass-and-play, which starts straight away */
+function wirePlayItems(root){
+  root.querySelectorAll('.pm-item[data-go]').forEach(el => el.onclick = () => { closePlayMenu(true); go(el.dataset.go); });
+  root.querySelectorAll('.pm-item[data-act="local"]').forEach(el => el.onclick = () => { closePlayMenu(true); startGame({ mode: 'local', game: gameId0() }); });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.pm-bg')) closePlayMenu(); });
+
+/* ---------- first-time tour: a spotlight walks a new player through the home page. Shown once per device; Skip ends it
+   at any step (Esc too), and Profile > Settings can show it again. ---------- */
+const TOUR_KEY = 'ks:tour:v1';
+let tourTimer = null, tourAbort = null;
+function maybeStartTour(){
+  clearTimeout(tourTimer);
+  if (lsGet(TOUR_KEY, false)) return;
+  const attempt = n => { tourTimer = setTimeout(() => {
+    if (!P || view.screen !== 'home' || lsGet(TOUR_KEY, false) || document.querySelector('.tour')) return;
+    if (document.querySelector('.sheet-bg, .pm-bg')){ if (n < 60) attempt(n + 1); return; }   // wait until any open sheet is closed
+    startTour();
+  }, n ? 700 : 900); };
+  attempt(0);
+}
+function tourSteps(){
+  const jr = isJunior();
+  return [
+    { title: t('Welcome to King Safari!'), body: t('Here is a quick tour of your home page. It takes about 30 seconds.') },
+    { sel: '.board-tabs', title: t('Pick your game'), body: t('Choose chess or checkers here. Your rating and record below follow your choice.') },
+    jr ? { sel: '#mainCta', title: t('Play a friend'), body: t('Tap here to play a friend. Make a code and send it, or scan theirs. No tokens and no rating.') }
+       : { sel: '#mainCta', title: t('Your main game'), body: t('Tap here to play a ranked match against a real player. You stake tokens, and the winner takes the pool.') },
+    { sel: '#menub', title: t('More ways to play'), body: t('Open this menu for bots, Play Friends, pass and play on one device, and lessons.') },
+    { sel: '#homeStats', title: t('Your progress'), body: t('Your rating, results and level show here. Every game you finish earns XP.') },
+    { sel: '.tabbar', title: t('Find your way around'), body: jr ? t('Use these tabs to open lessons and your profile.') : t('Use these tabs to open lessons, your wallet and your profile.') },
+    { title: t('You are ready!'), body: t('New to the game? Start with the easiest bot or a short lesson.'), final: true }
+  ];
+}
+function startTour(){
+  const steps = tourSteps();
+  let i = 0, target = null;
+  const root = document.createElement('div');
+  root.className = 'tour';
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', t('Welcome tour'));
+  root.innerHTML = `<div class="tour-hole"></div><div class="tour-card"></div>`;
+  document.body.appendChild(root);
+  const hole = root.querySelector('.tour-hole'), card = root.querySelector('.tour-card');
+  const shown = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  function place(){
+    const vw = innerWidth, vh = innerHeight, cw = Math.min(340, vw - 24), ch = card.offsetHeight;
+    card.style.width = cw + 'px';
+    if (!target || !document.contains(target)){
+      hole.classList.add('none'); hole.style.cssText = `left:${vw / 2}px; top:${vh / 2}px; width:0; height:0`;
+      card.style.left = Math.round((vw - cw) / 2) + 'px'; card.style.top = Math.round(Math.max(12, (vh - ch) / 2)) + 'px';
+      return;
+    }
+    hole.classList.remove('none');
+    const r = target.getBoundingClientRect(), pad = 6;
+    const x = Math.max(4, r.left - pad), y = Math.max(4, r.top - pad);
+    const w = Math.min(vw - 4, r.right + pad) - x, h = Math.min(vh - 4, r.bottom + pad) - y;
+    hole.style.cssText = `left:${x}px; top:${y}px; width:${w}px; height:${h}px`;
+    // the card goes below the spotlight, else above it, else beside it (the desktop sidebar), else over the middle
+    let top, left = Math.min(vw - cw - 12, Math.max(12, x + w / 2 - cw / 2));
+    if (y + h + 12 + ch <= vh - 8) top = y + h + 12;
+    else if (y - 12 - ch >= 8) top = y - 12 - ch;
+    else if (x + w + 12 + cw <= vw - 8){ left = x + w + 12; top = Math.min(vh - ch - 12, Math.max(12, y + h / 2 - ch / 2)); }
+    else top = Math.max(12, (vh - ch) / 2);
+    card.style.left = Math.round(left) + 'px'; card.style.top = Math.round(top) + 'px';
+  }
+  function detach(){
+    tourAbort = null;
+    window.removeEventListener('resize', place); document.removeEventListener('scroll', place, true);
+    document.removeEventListener('keydown', onKey, true);
+  }
+  tourAbort = () => { detach(); root.remove(); };          // the app moved to another screen: close, and show it again next time
+  function end(){
+    detach();
+    lsSet(TOUR_KEY, true);
+    document.querySelectorAll('#app .scroll').forEach(el => { try{ el.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){ el.scrollTop = 0; } });
+    root.classList.add('out'); setTimeout(() => root.remove(), 200);
+  }
+  function show(n){
+    i = Math.max(0, Math.min(steps.length - 1, n));
+    const st = steps[i];
+    target = st.sel ? document.querySelector(st.sel) : null;
+    if (target && !shown(target)) target = null;
+    card.innerHTML = `
+      <div class="tour-step">${t('Step {n} of {total}', { n: i + 1, total: steps.length })}</div>
+      <h3>${st.title}</h3><p>${st.body}</p>
+      <div class="tour-dots" aria-hidden="true">${steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="tour-actions">
+        ${i > 0 ? `<button class="tbtn" data-t="back">${t('Back')}</button>` : ''}
+        ${st.final ? `<button class="tbtn" data-t="lesson">${t('Lessons')}</button><button class="tbtn go" data-t="bot">${t('Play the easiest bot')}</button>`
+                   : `<button class="tbtn go" data-t="next">${i === 0 ? t('Start the tour') : t('Next')}</button>`}
+      </div>
+      ${st.final ? `<button class="tour-done" data-t="done">${t('Finish')}</button>` : `<button class="tour-done" data-t="skip">${t('Skip tour')}</button>`}`;
+    card.querySelectorAll('[data-t]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const a = b.dataset.t;
+      if (a === 'next') show(i + 1);
+      else if (a === 'back') show(i - 1);
+      else if (a === 'skip' || a === 'done') end();
+      else if (a === 'bot'){ end(); lsSet('ks:lastBot', EASIEST_BOT); go('bots', { lv: EASIEST_BOT }); }
+      else if (a === 'lesson'){ end(); go('learn'); }
+    });
+    if (target){
+      try{ target.scrollIntoView({ block: 'center', inline: 'nearest' }); }catch(e){ target.scrollIntoView(); }
+    }
+    place(); requestAnimationFrame(place); setTimeout(place, 260);
+    const main = card.querySelector('.tbtn.go'); if (main) main.focus({ preventScroll: true });
+  }
+  function onKey(e){
+    if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); end(); }
+    else if (e.key === 'ArrowRight' && !steps[i].final) show(i + 1);
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'Tab'){                                   // keep keyboard focus inside the card
+      const f = [...card.querySelectorAll('button')]; if (!f.length) return;
+      const k = f.indexOf(document.activeElement);
+      if (e.shiftKey && k <= 0){ e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && k === f.length - 1){ e.preventDefault(); f[0].focus(); }
+    }
+  }
+  window.addEventListener('resize', place); document.addEventListener('scroll', place, true);
+  document.addEventListener('keydown', onKey, true);
+  show(0);
+}
 function tabbar(active){
   return `<nav class="tabbar" role="tablist" aria-label="${t('Main')}">
     <div class="brand">${kingMark()}King Safari</div>
-    ${TABS.filter(x => !(x.id === 'wallet' && isJunior())).map(x => `<button class="tab" role="tab" aria-selected="${x.id===active}" data-tab="${x.id}">${x.icon}<span>${t(x.label)}</span></button>`).join('')}
+    ${TABS.filter(x => !(x.id === 'wallet' && isJunior())).map(x => {
+      const btn = `<button class="tab" role="tab" aria-selected="${x.id===active}" data-tab="${x.id}">${icCopy(x.icon)}<span>${t(x.label)}</span></button>`;
+      return (x.id === 'play' || x.id === 'learn') && P
+        ? `<div class="tab-wrap">${btn}<div class="flyout" role="menu" aria-label="${t(x.label)}">${playMenuItems(x.id)}</div></div>` : btn;
+    }).join('')}
     <div class="nav-foot">© ${YEAR} King Safari<br>${t('by Abbel Dawit')}</div>
   </nav>`;
 }
@@ -6818,7 +7269,8 @@ const awaitingGuardian = () => !!(P && P.junior && P.guardianRequired && !P.guar
 function go(name, data){
   if (typeof search !== 'undefined' && search) stopSearch();
   if (heroStop) heroStop();
-  stopClock(); destroyBoards(); closeSheet();
+  stopClock(); destroyBoards(); closeSheet(); closePlayMenu(true);
+  clearTimeout(tourTimer); if (tourAbort) tourAbort();
   if (GATED.has(name) && P && P.name && needsDetails()){ data = { next: name, nextData: data }; name = 'complete'; }
   else if (P && P.name && awaitingGuardian() && GUARDIAN_GATED.has(name)){ data = { next: name }; name = 'guardian'; }
   else if (P && P.name && isJunior() && JUNIOR_BLOCKED.has(name)){ data = { from: name }; name = 'juniorLocked'; }
@@ -6834,6 +7286,7 @@ function wire(){
   $$('[data-connrules]').forEach(el => el.onclick = () => { beep('tap'); connectionRulesSheet(); });
   $$('[data-tab]').forEach(el => el.onclick = () => { beep('tap'); go(el.dataset.tab === 'play' ? 'home' : el.dataset.tab); });
   $$('[data-lang]').forEach(el => el.onclick = () => changeLang(el.dataset.lang));
+  $$('.tabbar .flyout').forEach(fly => wirePlayItems(fly));
 }
 
 /* ===== fair play: the official notice (text lives in /shared/policy.js) ===== */
@@ -6968,7 +7421,7 @@ SCREENS.welcome = () => {
         <div class="classic-cap" id="heroCap"></div></section>
       <div class="welcome-copy">
         <h1 class="welcome-h">${t('Play chess or checkers.')}<br>${t('Win the pool.')}</h1>
-        <p class="muted welcome-sub">${t('Learn chess or checkers for free, practice against four bots in each, and stake tokens on the ranked tables. One account plays both.')}</p>
+        <p class="muted welcome-sub">${t('Learn chess or checkers for free, practice against six bots in each, and stake tokens on the ranked tables. One account plays both.')}</p>
         ${superAppOnlyHere() ? `<div class="card gc-open" style="margin-top:26px"><b>${t('Open King Safari in the telebirr app')}</b>
             <p class="muted">${t('King Safari is played from the Game Center in the telebirr SuperApp. Open telebirr, go to Game Center and choose King Safari: you are signed in automatically.')}</p></div>`
         : `<div class="stack" style="margin-top:26px">
@@ -7288,6 +7741,7 @@ SCREENS.home = () => {
   const ps = practiceStats(st);
   screen(`
   <header class="topbar home-top">
+    <button class="icon-btn menu-btn" id="menub" aria-label="${t('More ways to play')}" aria-haspopup="dialog">${ICONS.menu}</button>
     <button class="me-chip" data-go="you" aria-label="${t('Your profile')}">
       <span class="av">${P.avatar}</span>
       <span style="min-width:0"><b>${esc(P.name)}</b><span>${tr.emoji} ${t(tr.name)} · ${gname(g)} ${st.rating}</span></span>
@@ -7310,26 +7764,15 @@ SCREENS.home = () => {
     <div>
       <div id="resume"></div>
       <div class="play-stack">
-        ${jr ? `<button class="btn go xl" data-go="friends">${ICONS.friends}${t('Play Friends')}</button>
-        <button class="mode" data-go="bots">
-          <span class="ic">${artFor(g, g === 'chess' ? 'bN' : 'bM')}</span>
-          <span class="tx"><b>${t('Play bots')}</b><span>${t('Four opponents, free and unranked')}</span></span><span class="chev">${ICONS.chev}</span></button>`
-        : `<button class="btn go xl" data-go="ranked">${ICONS.trophy}${g === 'chess' ? t('Play ranked chess') : t('Play ranked checkers')}</button>
-        <button class="mode" data-go="friends">
-          <span class="ic" style="color:var(--green-ink)">${ICONS.friends}</span>
-          <span class="tx"><b>${t('Play Friends')}</b><span>${t('Friendly games: no tokens, no rating')}</span></span><span class="chev">${ICONS.chev}</span></button>
-        <button class="mode" data-go="bots">
-          <span class="ic">${artFor(g, g === 'chess' ? 'bN' : 'bM')}</span>
-          <span class="tx"><b>${t('Play bots')}</b><span>${t('Four opponents, free and unranked')}</span></span><span class="chev">${ICONS.chev}</span></button>`}
-        <button class="mode" id="localbtn">
-          <span class="ic duo">${artFor(g, g === 'chess' ? 'wP' : 'wM')}${artFor(g, g === 'chess' ? 'bP' : 'bM')}</span>
-          <span class="tx"><b>${t('Pass and play')}</b><span>${t('Two players on one device')}</span></span><span class="chev">${ICONS.chev}</span></button>
-        <button class="mode" data-go="learn">
-          <span class="ic">${artFor(g, g === 'chess' ? 'wQ' : 'bK')}</span>
-          <span class="tx"><b>${t('Lessons')}</b><span>${t('{n} of {total} finished', { n: st.lessons.length, total: LESSONS[g].length })}</span></span><span class="chev">${ICONS.chev}</span></button>
+        ${jr ? `<button class="btn go xl" data-go="friends" id="mainCta">${ICONS.friends}${t('Play Friends')}</button>
+        <p class="cta-sub">${t('Friendly games: no tokens, no rating')}</p>`
+        : `<button class="btn go xl" data-go="ranked" id="mainCta">${ICONS.trophy}${g === 'chess' ? t('Play ranked chess') : t('Play ranked checkers')}</button>
+        <p class="cta-sub">${t('Play a real player for tokens')}</p>`}
+        <button class="more-link" id="morePlay">${ICONS.menu}<span>${t('More ways to play')}</span><small>${t('Bots, friends, pass and play, lessons')}</small>${ICONS.chev}</button>
       </div>
     </div>
     <div>
+      <div id="homeStats">
       ${jr ? `<div class="sec-h">${g === 'chess' ? t('Your chess progress') : t('Your checkers progress')} <small>${t('Junior account')}</small></div>
       <div class="stats4 progress4">
         <div><b>${st.rating}</b><span>${t('Rating')}</span></div>
@@ -7349,6 +7792,7 @@ SCREENS.home = () => {
             <div class="between" style="margin-bottom:7px"><b style="font-size:14.5px">${t('Level {n}', { n: P.level })}</b><span class="tiny">${maxed ? t('Top level reached') : t('{xp} XP to level {n}', { xp: need - P.xp, n: P.level + 1 })}</span></div>
             <div class="bar"><i style="width:${pct}%"></i></div></div></div>
       </div>
+      </div>
       ${jr ? `<div style="margin-top:12px">${juniorCard()}</div>` : `<button class="mode" data-go="leaderboard" style="margin-top:12px">
         <span class="ic" style="font-size:26px">📊</span>
         <span class="tx"><b>${t('Leaderboard')}</b><span>${t('See where you stand')}</span></span><span class="chev">${ICONS.chev}</span></button>`}
@@ -7358,8 +7802,10 @@ SCREENS.home = () => {
   ${tabbar('play')}`);
   wireHero(() => go('home'));
   $$('[data-game]').forEach(b => b.onclick = () => { setGameId(b.dataset.game); beep('tap'); go('home'); });
-  $('#localbtn').onclick = () => startGame({ mode: 'local', game: g });
+  $('#menub').onclick = () => openPlayMenu($('#menub'));
+  $('#morePlay').onclick = () => openPlayMenu($('#morePlay'));
   $('#themeb').onclick = toggleTheme;
+  maybeStartTour();
   const fg = typeof friendState !== 'undefined' && friendState.active;
   if (jr || (fg && fg.status === 'active')){                   // a friend game to go back to (junior accounts never have a ranked one)
     if (fg && fg.status === 'active'){
@@ -7396,7 +7842,8 @@ function breakText(){
 /* ===== bot picker ===== */
 SCREENS.bots = () => {
   const g = gameId0(), Game = GAMES[g], BOTS = Game.bots;
-  let lv = view.data.lv || +(lsGet('ks:lastBot', 2)) || 2, side = 'w';
+  const saved = lsGet('ks:lastBot', null);
+  let lv = view.data.lv != null ? +view.data.lv : saved != null && BOTS.some(b => b.lv === +saved) ? +saved : 0, side = 'w';
   screen(`${appbar(g === 'chess' ? t('Play chess bots') : t('Play checkers bots'), t('Free, unranked, no tokens'), 'home')}
   <div class="scroll"><div class="wrap">
     <div class="card"><div class="bot-hero">
@@ -7417,7 +7864,7 @@ SCREENS.bots = () => {
     <div class="note" style="margin-top:16px">${g === 'chess' ? t('Beating a bot gives XP toward your level. It does not change your ranked chess rating.') : t('Beating a bot gives XP toward your level. It does not change your ranked checkers rating.')}</div>
   </div></div>${tabbar('play')}`);
   const sync = () => {
-    const b = BOTS[lv-1];
+    const b = BOTS.find(x => x.lv === lv) || BOTS[0];
     $('#bav').textContent = b.emoji; $('#bname').textContent = t(b.name);
     $('#brt').textContent = b.rating; $('#bnote').textContent = t(b.note);
     centerEmojis($('.bot-hero'));
@@ -7533,7 +7980,7 @@ function startGame(cfg){
   const gameId = cfg.match ? cfg.match.game : (cfg.game || gameId0());
   const h = fromHistory(cfg.match ? cfg.match.moves : [], gameId);
   G = {
-    game: gameId, mode: cfg.mode, botLevel: cfg.botLevel || 3, match: cfg.match || null, path: null,
+    game: gameId, mode: cfg.mode, botLevel: cfg.botLevel != null ? cfg.botLevel : 3, match: cfg.match || null, path: null,
     s: h.s, moves: h.moves, taken: h.taken, last: h.last, sel: null, over: false, offline: false, drawAsked: false,
     my: cfg.mode === 'local' ? 'both' : cfg.match ? cfg.match.my : (cfg.my || 'w'),
     flip: false, clock: null, tick: Date.now()
@@ -7542,7 +7989,7 @@ function startGame(cfg){
 }
 
 function players(){
-  const m = G.mode, bot = m === 'bot' ? GM().bots[G.botLevel-1] : null;
+  const m = G.mode, bot = m === 'bot' ? botOf(G.game, G.botLevel) : null;
   const disc = c => artFor(GM().id, GM().id === 'chess' ? c + 'K' : c + 'M');
   return {
     me:  m === 'local' ? {name:t('White'), av:disc('w'), rt:''} : {name:P.name, av:P.avatar, rt:m === 'friend' ? '' : ST(G.game).rating, flag:true},
@@ -7570,7 +8017,7 @@ SCREENS.game = () => {
   const m = G.mode, pl = players(), chess = GM().id === 'chess';
   const title = m === 'ranked' ? (chess ? t('Ranked Chess') : t('Ranked Checkers'))
     : m === 'friend' ? t('Play Friends') + ' · ' + gname(GM().id)
-    : m === 'bot' ? t('vs {name}', { name: t(GM().bots[G.botLevel-1].name) })
+    : m === 'bot' ? t('vs {name}', { name: t(botOf(G.game, G.botLevel).name) })
     : t('Pass and play') + ' · ' + gname(GM().id);
   screen(`
   <header class="topbar game-top">
@@ -8123,7 +8570,7 @@ function leaveGame(){
     return confirmResign();
   }
   if (!G.moves.length){ G = null; go('home'); return; }
-  const label = G.mode === 'bot' ? t(GM().bots[G.botLevel-1].name) : t('this game');
+  const label = G.mode === 'bot' ? t(botOf(G.game, G.botLevel).name) : t('this game');
   sheet(`<h2>${t('Quit the game?')}</h2>
     <p class="muted">${t('You are {n} moves into your game against {name}. Quitting ends it and the position is not saved.', { n: G.moves.length, name: esc(label) })}</p>
     <div class="stack" style="margin-top:18px">
@@ -9566,7 +10013,7 @@ const FAQ = [
   ['Someone cheated against me. What can I do?', 'Tap Report during or after the match. The Fair Play Team reviews every report with a computer analysis of the game. If cheating is confirmed, your stake is returned.'],
   ['I lost my SIM card.', 'Your account is tied to your number. Ethio Telecom and Safaricom can give you a new SIM with the same number at a service center. Then sign in as usual.'],
   ['How do I take a break from playing?', 'Open Profile, then Limits and breaks. You can set deposit limits, play-time reminders, or a break from 24 hours to permanently.'],
-  ['I am under 18. Can I play?', 'Yes, with a junior account: lessons, the four bots and pass-and-play, in English or Amharic. Tokens, ranked tables and cash-outs open on your 18th birthday. If you are under 16, a parent or guardian must agree first: we text them a code.'],
+  ['I am under 18. Can I play?', 'Yes, with a junior account: lessons, the six bots and pass-and-play, in English or Amharic. Tokens, ranked tables and cash-outs open on your 18th birthday. If you are under 16, a parent or guardian must agree first: we text them a code.'],
   ['How do I play with a friend?', 'Tap Play Friends, make a code and let your friend scan the QR code, or send them the link. When they join, the game starts on both phones, wherever you both are. Friendly games have no tokens and no rating. Junior accounts play only with junior accounts, adult accounts only with adult accounts, and there is no chat.'],
   ['Can I leave a game and come back?', 'In Play Friends, bots and pass-and-play, yes: leave from the game screen and come back from the home screen. A ranked match cannot be paused or left for later; the only way out is to resign. If your internet connection drops, you have {n} seconds to reconnect.'],
   ['How do levels work?', 'Every 50 XP is a new level, up to level 999. Winning a game earns 5 XP. Losing or a draw earns nothing. Resigning, or losing a connection and not coming back in time, costs 5 XP. Finishing a lesson earns XP too.'],
@@ -9680,6 +10127,7 @@ SCREENS.you = () => {
         <div class="set-row"><div><b>${t('Language')}</b></div>${langSwitch()}</div>
         <div class="set-row"><div><b>${t('Dark mode')}</b></div>${sw('thm', prefs.theme === 'dark', t('Dark mode'))}</div>
         <div class="set-row"><div><b>${t('Sound effects')}</b></div>${sw('snd', !!prefs.sound, t('Sound effects'))}</div>
+        <button class="set-row as-btn" id="tourAgain"><div style="flex:1; min-width:0"><b>${t('Show the welcome tour again')}</b></div>${ICONS.chev}</button>
         <div class="set-row" style="flex-wrap:wrap"><div><b>${t('Board colors')}</b></div>
           <div class="swatches">${BOARD_SETS.map(([id, label]) =>
             `<button class="swatch" data-board="${id}" data-bset="${id}" aria-pressed="${prefs.board === id}" aria-label="${t('{c} board', { c: t(label) })}"><i></i><i></i><i></i><i></i></button>`).join('')}</div></div>
@@ -9718,7 +10166,8 @@ SCREENS.you = () => {
   }).catch(() => {});
   $$('[data-game]').forEach(b => b.onclick = () => { setGameId(b.dataset.game); beep('tap'); go('you'); });
   $('#thm').onclick = () => { toggleTheme(); $('#thm').setAttribute('aria-checked', prefs.theme === 'dark'); };
-  $('#snd').onclick = () => { setPrefs({ sound: !prefs.sound }); beep('tap'); $('#snd').setAttribute('aria-checked', prefs.sound); };
+  $('#snd').onclick = () => { setPrefs({ sound: !prefs.sound }); if (prefs.sound) wakeAudio(); else soundKeepAlive(false); beep('tap'); $('#snd').setAttribute('aria-checked', prefs.sound); };
+  $('#tourAgain').onclick = () => { lsSet(TOUR_KEY, false); go('home'); };
   $$('[data-bset]').forEach(b => b.onclick = () => {
     setPrefs({ board: b.dataset.bset }); beep('tap');
     $$('[data-bset]').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -9965,6 +10414,7 @@ SCREENS.superappError = () => {
         <button class="btn" id="dtJr12">${t('Junior, age 12: a parent must agree')}</button>
         <button class="btn" id="dtJr16">${t('Junior, age 16: no parent needed')}</button>
         ${signed ? `<button class="btn" id="dtGc">${t('telebirr Game Center subscription: {state}', { state: gcLabel() })}</button>` : ''}
+        ${signed ? `<button class="btn" id="dtTour">${t('Show the welcome tour again')}</button>` : ''}
         <button class="btn" id="dtPolicy">${t('Read the Fair Play & Anti-Cheating Policy')}</button>
         <button class="btn" id="dtHelp">${t('Help and support')}</button>
         <button class="btn flat danger" id="dtReset">${t('Reset the demo (erase everything on this device)')}</button>
@@ -9985,6 +10435,7 @@ SCREENS.superappError = () => {
     on('dtHelp', () => { closeSheet(); go('help'); });
     on('dtDisabled', () => { closeSheet(); go('disabled', { preview: true }); });
     on('dtPolicy', () => policySheet());
+    on('dtTour', () => { closeSheet(); lsSet(TOUR_KEY, false); go('home'); });
     on('dtGc', () => gcMenu());
     on('dtNetCheck', () => connectionCheck(() => { closeSheet(); toast(t('Check passed. In the real app the search starts now, and the server checks again.')); }));
     on('dtNetSim', () => { LocalLive.simNet = { good: 'fair', fair: 'poor', poor: 'good' }[LocalLive.simNet]; demoTools(); });
