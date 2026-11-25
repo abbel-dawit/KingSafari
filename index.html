@@ -3893,7 +3893,7 @@ window.AM_STRINGS = {
  "Use these tabs to open lessons, your wallet and your profile.": "ትምህርቶችን፣ ቦርሳዎን እና መገለጫዎን ለመክፈት እነዚህን ትሮች ይጠቀሙ።",
  "You are ready!": "ዝግጁ ነዎት!",
  "New to the game? Start with the easiest bot or a short lesson.": "ለጨዋታው አዲስ ነዎት? በጣም ቀላል በሆነው ቦት ወይም በአጭር ትምህርት ይጀምሩ።",
- "Step {n} of {total}": "ክፍል {n} ከ{total}",
+ "Step {n} of {total}": "ደረጃ {n} ከ{total}",
  "Skip tour": "ጉብኝቱን ዝለል",
  "Play the easiest bot": "በጣም ቀላሉን ቦት ተጫወት",
  "Start the tour": "ጉብኝቱን ጀምር",
@@ -6975,6 +6975,14 @@ let icUid = 0;
 const icCopy = svg => { const n = ++icUid; return svg.replace(/(id="|url\(#)(ks[A-Za-z]+)/g, `$1$2_${n}`); };
 /* colourful icons for the side menu and the sidebar flyouts */
 const MENU_ICONS = {
+  /* a gold trophy cup for ranked play */
+  ranked: CI('rk', LG('ksTrA', '#FFE07A', '#F2A20C') + LG('ksTrB', '#C98A1A', '#8A5A0C'),
+    `<path d="M6.4 5.2H3.2v2.2c0 2.6 1.8 4.4 4.2 4.7M17.6 5.2h3.2v2.2c0 2.6-1.8 4.4-4.2 4.7" stroke="#E79A0C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+     <path d="M6.2 2.6h11.6v5.6c0 3.6-2.6 6.4-5.8 6.4s-5.8-2.8-5.8-6.4z" fill="url(#ksTrA)"/>
+     <rect x="10.8" y="14.4" width="2.4" height="3.4" fill="url(#ksTrB)"/>
+     <rect x="7.4" y="17.6" width="9.2" height="3.8" rx="1.2" fill="url(#ksTrB)"/>
+     <path d="M12 5.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 7.3l2-.3z" fill="#fff" opacity=".85"/>
+     <path d="M8 4.2v3.4" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".55"/>`),
   /* two friends, orange behind and green in front */
   friends: CI('fr', LG('ksFrA', '#FFC067', '#F07A1E') + LG('ksFrB', '#8EE07A', '#3F9E2E'),
     `<circle cx="15.8" cy="7.4" r="3.1" fill="url(#ksFrA)"/>
@@ -7033,7 +7041,11 @@ function playMenuItems(section){
   const g = gameId0(), st = ST(g);
   const row = (attrs, ic, title, sub) => `<button class="mode pm-item" role="menuitem" ${attrs}>
       <span class="ic">${ic}</span><span class="tx"><b>${title}</b><span>${sub}</span></span><span class="chev">${ICONS.chev}</span></button>`;
+  // ranked play is for adult accounts only, the same as the main button on the home page
+  const ranked = isJunior() ? ''
+    : row('data-go="ranked"', icCopy(MENU_ICONS.ranked), g === 'chess' ? t('Play ranked chess') : t('Play ranked checkers'), t('Play a real player for tokens'));
   const play = `<div class="pm-h">${t('Play')}</div>
+    ${ranked}
     ${row('data-go="friends"', icCopy(MENU_ICONS.friends), t('Play Friends'), t('Friendly games: no tokens, no rating'))}
     ${row('data-act="local"', icCopy(MENU_ICONS.local), t('Pass and play'), t('Two players on one device'))}`;
   const learn = `<div class="pm-h">${t('Learn')}</div>
