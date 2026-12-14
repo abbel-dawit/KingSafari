@@ -1700,19 +1700,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API; else 
    There is no betting. Players never stake anything on a game and never win money from another player:
    - Access is a DAY PASS: 10 birr buys 24 hours of the whole app (lessons, bots, friends, ranked play).
    - Ranked games earn SEASON POINTS. Each calendar month (Addis Ababa time) is one season.
-   - At the end of the month the top 3 eligible players win the PRIZE POOL, which the operator sets in advance
-     (PRIZE_POOL_BIRR on the server) and pays out of its own budget. The pool never depends on how many games are played. */
+   - Chess and checkers are separate competitions: each has its own points, its own monthly table and its own PRIZE
+     POOL. Chess points never count in checkers, or the other way round.
+   - At the end of the month the top 3 eligible players in each game win that game's pool, which the operator sets in
+     advance and pays out of its own budget. A pool never depends on how many games are played. */
 (function (root) {
 "use strict";
 
 /* the day pass: one payment, full access for PASS.HOURS hours from the moment telebirr confirms it */
 const PASS = { BIRR: 10, HOURS: 24 };
-/* The monthly prize pool: fixed amounts for 1st, 2nd and 3rd place. The server's PRIZE_POOL_BIRR and PRIZE_SPLIT
-   settings override these and the app reads them from /api/config. */
-const PRIZES = { POOL_BIRR: 10000, SPLIT: [50, 30, 20] };
-const prizeAmounts = (pool, split) => (split || PRIZES.SPLIT).map(p => Math.round((pool == null ? PRIZES.POOL_BIRR : pool) * p / 100));
+/* The monthly prize pools, one per game: fixed amounts for 1st, 2nd and 3rd place. The server's settings
+   (PRIZE_POOL_CHESS_BIRR, PRIZE_POOL_CHECKERS_BIRR, PRIZE_SPLIT) override these, and the app reads them from /api/config. */
+const PRIZES = {
+  chess:    { POOL_BIRR: 10000, SPLIT: [50, 30, 20] },
+  checkers: { POOL_BIRR: 10000, SPLIT: [50, 30, 20] }
+};
+const prizeOf = game => PRIZES[game] || PRIZES.chess;
+/* the birr for 1st, 2nd and 3rd place in one game */
+const prizeAmounts = game => { const P = prizeOf(game); return P.SPLIT.map(p => Math.round(P.POOL_BIRR * p / 100)); };
+const prizeTotal = game => prizeAmounts(game).reduce((a, b) => a + b, 0);
 
-/* SEASON POINTS — how players compete for the monthly prizes.
+/* SEASON POINTS — how players compete for the monthly prizes. Everything below applies to each game on its own:
+   a player has a chess season and a checkers season, each with its own points, daily limits and minimum games.
 
    Points reward winning, and reward it more against stronger opponents, so the leaderboard measures skill and not only
    how many games someone plays. Every number here is checked again by the server, which alone records points.
@@ -1864,7 +1873,7 @@ function normalizePhone(input){
   return /^[79]\d{8}$/.test(d) ? '+251' + d : null;
 }
 
-const API = { CONNECTION, GAMES_PLAYABLE, PASS, PRIZES, prizeAmounts, SEASON, seasonPoints, seasonId, dayId, seasonEnds, seasonCounts, seasonOrder,
+const API = { CONNECTION, GAMES_PLAYABLE, PASS, PRIZES, prizeOf, prizeAmounts, prizeTotal, SEASON, seasonPoints, seasonId, dayId, seasonEnds, seasonCounts, seasonOrder,
   REPORT_REASONS, MATCH, kFactor, matchRating, matchWindow, CLOCK_MS, TIERS, BOTS, RIVALS, AVATARS,
   LESSON_COUNT, LESSON_COUNTS, LESSON_XP, tierOf, xpNeeded, addXP, elo, MAX_LEVEL, XP_PER_LEVEL, WIN_XP, PENALTY_XP, normalizeLevel, penalized, gameXP, botXP, rankedXP, levelForRating, normalizePhone };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Rules = API;
@@ -1970,7 +1979,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API; else 
 
    Raising a document's `version` makes every player accept it again before they can buy a day pass or play ranked.
    Placeholders: {operator} (OPERATOR_NAME), {support} (SUPPORT_CONTACT), {minAge}, {juniorAge}, {guardianAge}, {consentDays},
-   {grace} (seconds to reconnect), {passBirr}, {passHours}, {prize1}, {prize2}, {prize3}, {minGames}, {perOpp}, {perDay}. */
+   {grace} (seconds to reconnect), {passBirr}, {passHours}, {chess1..3}, {checkers1..3} (prizes), {minGames}, {perOpp}, {perDay}. */
 (function (root) {
 "use strict";
 
@@ -1987,7 +1996,7 @@ const RULES = typeof module !== 'undefined' && module.exports ? require('./rules
 const GRACE_S = RULES && RULES.CONNECTION ? RULES.CONNECTION.GRACE_S : 60;   // seconds to reconnect, filled into {grace}
 
 const TERMS = {
-  version: 6, effective: '2026-12-14',
+  version: 7, effective: '2026-12-14',
   en: { title: 'Terms of Service', sections: [
     { h: '1. Agreement', p: ['King Safari is operated by {operator}. These Terms of Service are an agreement between you and {operator}. By creating an account or using King Safari you accept these terms, the Privacy Policy and the Fair Play & Anti-Cheating Policy, which form part of these terms.'] },
     { h: '2. Who may play', p: ['You may use King Safari only if all of the following are true:'], list: [
@@ -2038,10 +2047,10 @@ const TERMS = {
       'Play ranked only where your signal is strong and steady, with enough battery and data for the whole match.'],
       after: ['The only exception is a verified fault on King Safari\'s own servers. If one interrupts a match, we restore the clocks or, where the match cannot fairly continue, cancel it with no change to ratings or points.'] },
     { h: '10. Monthly season and prizes', list: [
-      'Each calendar month, by Addis Ababa time, is one season. Ranked games earn season points as shown in the app: a win earns more against a stronger opponent and less against a weaker one, a draw earns a little, and a loss earns nothing. Points are never taken away.',
-      'To keep the table fair, only the first {perOpp} games against the same opponent each day, and only your first {perDay} ranked games each day, earn points.',
-      'When the month ends, the three eligible players with the most points win the prize pool shown in the app for that month: {prize1} birr for first place, {prize2} birr for second and {prize3} birr for third, unless the app showed other amounts before the month began. Ties go to the player with more wins, then to whoever reached the total first.',
-      'Eligible means an adult account in good standing that played at least {minGames} counted ranked games that month. Junior accounts cannot win prizes.',
+      'Each calendar month, by Addis Ababa time, is one season. Chess and checkers are separate competitions: each has its own season points, its own table and its own prize pool, and points from one game never count in the other. Ranked games earn season points as shown in the app: a win earns more against a stronger opponent and less against a weaker one, a draw earns a little, and a loss earns nothing. Points are never taken away.',
+      'To keep the tables fair, in each game only the first {perOpp} games against the same opponent each day, and only your first {perDay} ranked games each day, earn points.',
+      'When the month ends, the three eligible players with the most points in each game win that game\'s prize pool shown in the app for that month: in chess {chess1} birr for first place, {chess2} birr for second and {chess3} birr for third; in checkers {checkers1}, {checkers2} and {checkers3} birr; unless the app showed other amounts before the month began. Ties go to the player with more wins, then to whoever reached the total first. One player can win a prize in both games.',
+      'Eligible means an adult account in good standing that played at least {minGames} counted ranked games in that game that month. Junior accounts cannot win prizes.',
       'Prizes are paid by {operator} from its own funds, not from other players. The amounts do not depend on how many passes are sold or games are played.',
       'A prize is paid only to the telebirr wallet registered to the winner\'s phone number, within 10 working days after the winner confirms their identity with their Fayda ID.',
       'A prize won by an account under fair-play review is held until the review ends. If cheating is confirmed, the prize is cancelled and the place passes to the next eligible player.',
@@ -2112,10 +2121,10 @@ const TERMS = {
       'የደረጃ ጨዋታ የሚጫወቱት ኔትወርክዎ ጠንካራ እና የተረጋጋ በሆነበት ቦታ፣ ለሙሉ ጨዋታው የሚበቃ ባትሪ እና ዳታ ይዘው ብቻ ይሁን።'],
       after: ['ብቸኛው ልዩ ሁኔታ በኪንግ ሳፋሪ የራሱ አገልጋዮች ላይ የተረጋገጠ ብልሽት ነው። እንዲህ ያለ ብልሽት ጨዋታን ካቋረጠ ሰዓቶቹን እንመልሳለን፤ ጨዋታው በፍትሃዊነት መቀጠል ካልቻለ ደግሞ የደረጃ ወይም የወቅት ነጥብ ሳይቀየር እንሰርዘዋለን።'] },
     { h: '10. ወርሃዊ ወቅት እና ሽልማቶች', list: [
-      'እያንዳንዱ የቀን መቁጠሪያ ወር፣ በአዲስ አበባ ሰዓት፣ አንድ ወቅት ነው። የደረጃ ጨዋታዎች በመተግበሪያው እንደሚታየው የወቅት ነጥቦችን ያስገኛሉ፦ ማሸነፍ ከጠንካራ ተጋጣሚ ጋር የበለጠ፣ ከደካማ ተጋጣሚ ጋር ደግሞ ያነሰ ያስገኛል፤ አቻ ጥቂት ያስገኛል፤ መሸነፍ ምንም አያስገኝም። ነጥቦች በፍጹም አይቀነሱም።',
-      'ሰንጠረዡ ፍትሃዊ እንዲሆን፣ በየቀኑ ከአንድ ተጋጣሚ ጋር የሚደረጉ የመጀመሪያዎቹ {perOpp} ጨዋታዎች ብቻ፣ እና በየቀኑ የመጀመሪያዎቹ {perDay} የደረጃ ጨዋታዎችዎ ብቻ ነጥብ ያስገኛሉ።',
-      'ወሩ ሲያበቃ፣ ብዙ ነጥብ ያላቸው ሦስቱ ብቁ ተጫዋቾች ለዚያ ወር በመተግበሪያው የታየውን የሽልማት ገንዘብ ያሸንፋሉ፦ ለአንደኛ {prize1} ብር፣ ለሁለተኛ {prize2} ብር፣ ለሦስተኛ {prize3} ብር፤ ወሩ ከመጀመሩ በፊት መተግበሪያው ሌላ መጠን ካላሳየ በስተቀር። እኩል ሲሆኑ ብዙ ያሸነፈው፣ ከዚያም ያንን ድምር ቀድሞ የደረሰው ያልፋል።',
-      'ብቁ ማለት በዚያ ወር ቢያንስ {minGames} የተቆጠሩ የደረጃ ጨዋታዎችን የተጫወተ፣ በመልካም አቋም ላይ ያለ የአዋቂ መለያ ማለት ነው። የታዳጊ መለያዎች ሽልማት ማሸነፍ አይችሉም።',
+      'እያንዳንዱ የቀን መቁጠሪያ ወር፣ በአዲስ አበባ ሰዓት፣ አንድ ወቅት ነው። ቼዝ እና ቼከርስ የተለያዩ ውድድሮች ናቸው፦ እያንዳንዳቸው የራሳቸው የወቅት ነጥቦች፣ ሰንጠረዥ እና የሽልማት ገንዘብ አላቸው፤ የአንዱ ጨዋታ ነጥብ ለሌላው አይቆጠርም። የደረጃ ጨዋታዎች በመተግበሪያው እንደሚታየው የወቅት ነጥቦችን ያስገኛሉ፦ ማሸነፍ ከጠንካራ ተጋጣሚ ጋር የበለጠ፣ ከደካማ ተጋጣሚ ጋር ደግሞ ያነሰ ያስገኛል፤ አቻ ጥቂት ያስገኛል፤ መሸነፍ ምንም አያስገኝም። ነጥቦች በፍጹም አይቀነሱም።',
+      'ሰንጠረዦቹ ፍትሃዊ እንዲሆኑ፣ በእያንዳንዱ ጨዋታ በየቀኑ ከአንድ ተጋጣሚ ጋር የሚደረጉ የመጀመሪያዎቹ {perOpp} ጨዋታዎች ብቻ፣ እና በየቀኑ የመጀመሪያዎቹ {perDay} የደረጃ ጨዋታዎችዎ ብቻ ነጥብ ያስገኛሉ።',
+      'ወሩ ሲያበቃ፣ በእያንዳንዱ ጨዋታ ብዙ ነጥብ ያላቸው ሦስቱ ብቁ ተጫዋቾች ለዚያ ወር በመተግበሪያው የታየውን የዚያን ጨዋታ የሽልማት ገንዘብ ያሸንፋሉ፦ በቼዝ ለአንደኛ {chess1} ብር፣ ለሁለተኛ {chess2} ብር፣ ለሦስተኛ {chess3} ብር፤ በቼከርስ {checkers1}፣ {checkers2} እና {checkers3} ብር፤ ወሩ ከመጀመሩ በፊት መተግበሪያው ሌላ መጠን ካላሳየ በስተቀር። እኩል ሲሆኑ ብዙ ያሸነፈው፣ ከዚያም ያንን ድምር ቀድሞ የደረሰው ያልፋል። አንድ ተጫዋች በሁለቱም ጨዋታዎች ሽልማት ማሸነፍ ይችላል።',
+      'ብቁ ማለት በዚያ ወር በዚያ ጨዋታ ቢያንስ {minGames} የተቆጠሩ የደረጃ ጨዋታዎችን የተጫወተ፣ በመልካም አቋም ላይ ያለ የአዋቂ መለያ ማለት ነው። የታዳጊ መለያዎች ሽልማት ማሸነፍ አይችሉም።',
       'ሽልማቶቹ የሚከፈሉት በ{operator} ከራሱ ገንዘብ ነው፣ ከሌሎች ተጫዋቾች አይደለም። መጠኖቹ በተሸጡ ማለፊያዎች ወይም በተደረጉ ጨዋታዎች ብዛት አይወሰኑም።',
       'ሽልማት የሚከፈለው በአሸናፊው ስልክ ቁጥር ወደተመዘገበው የቴሌብር ቦርሳ ብቻ ነው፣ አሸናፊው በፋይዳ መታወቂያው ማንነቱን ካረጋገጠ በኋላ በ10 የሥራ ቀናት ውስጥ።',
       'በፍትሃዊ ጨዋታ ግምገማ ላይ ያለ መለያ ያሸነፈው ሽልማት ግምገማው እስኪያልቅ ይያዛል። ማጭበርበር ከተረጋገጠ ሽልማቱ ይሰረዛል፣ ቦታውም ለቀጣዩ ብቁ ተጫዋች ይተላለፋል።',
@@ -4339,6 +4348,27 @@ Object.assign(window.AM_STRINGS, {
  "{n} ranked players this month": "በዚህ ወር {n} የደረጃ ተጫዋቾች",
  "{p} points": "{p} ነጥብ",
  "Prizes": "ሽልማቶች",
+ "Checkers prize pool this month": "የዚህ ወር የቼከርስ ሽልማት ገንዘብ",
+ "Chess prize pool this month": "የዚህ ወር የቼዝ ሽልማት ገንዘብ",
+ "Chess and checkers each have their own points, table and prize pool. You can win a prize in both.": "ቼዝ እና ቼከርስ እያንዳንዳቸው የራሳቸው ነጥቦች፣ ሰንጠረዥ እና የሽልማት ገንዘብ አላቸው። በሁለቱም ሽልማት ማሸነፍ ይችላሉ።",
+ "Chess and checkers each have their own table and prize pool. On the last day of each month, in each game, the three players with the most points who played at least {minGames} counted games in that game win 1st, 2nd and 3rd prize. Ties go to more wins. You can win in both games. The tables start again from zero on the 1st.": "ቼዝ እና ቼከርስ እያንዳንዳቸው የራሳቸው ሰንጠረዥ እና የሽልማት ገንዘብ አላቸው። በየወሩ መጨረሻ ቀን፣ በእያንዳንዱ ጨዋታ፣ በዚያ ጨዋታ ቢያንስ {minGames} የተቆጠሩ ጨዋታዎችን ከተጫወቱት መካከል ብዙ ነጥብ ያላቸው ሦስቱ ተጫዋቾች 1ኛ፣ 2ኛ እና 3ኛ ሽልማት ያሸንፋሉ። እኩል ሲሆኑ ብዙ ያሸነፈው ያልፋል። በሁለቱም ጨዋታዎች ማሸነፍ ይችላሉ። ሰንጠረዦቹ በወሩ 1ኛ ቀን እንደገና ከዜሮ ይጀምራሉ።",
+ "Chess {a} birr · Checkers {b} birr": "ቼዝ {a} ብር · ቼከርስ {b} ብር",
+ "In each game, only your first {n} games against the same opponent each day count, and only your first {m} ranked games each day.": "በእያንዳንዱ ጨዋታ፣ በየቀኑ ከአንድ ተጫዋች ጋር የሚያደርጓቸው የመጀመሪያዎቹ {n} ጨዋታዎች ብቻ፣ እና በየቀኑ የመጀመሪያዎቹ {m} የደረጃ ጨዋታዎችዎ ብቻ ይቆጠራሉ።",
+ "In each game, only your first {perOpp} games against the same opponent each day, and your first {perDay} ranked games each day, count. This stops anyone farming points from a friend or by playing all day.": "በእያንዳንዱ ጨዋታ፣ በየቀኑ ከአንድ ተጫዋች ጋር የሚያደርጓቸው የመጀመሪያዎቹ {perOpp} ጨዋታዎች፣ እና በየቀኑ የመጀመሪያዎቹ {perDay} የደረጃ ጨዋታዎችዎ ብቻ ይቆጠራሉ። ይህም ማንም ከጓደኛው ጋር በመጫወት ወይም ቀኑን ሙሉ በመጫወት ነጥብ እንዳያከማች ይከለክላል።",
+ "Monthly checkers prizes": "ወርሃዊ የቼከርስ ሽልማቶች",
+ "Monthly chess prizes": "ወርሃዊ የቼዝ ሽልማቶች",
+ "This month’s checkers table": "የዚህ ወር የቼከርስ ሰንጠረዥ",
+ "This month’s chess table": "የዚህ ወር የቼዝ ሰንጠረዥ",
+ "To win a prize in a game you need at least {n} counted games in that game in the month. Ties go to more wins, then to whoever reached the total first.": "በአንድ ጨዋታ ሽልማት ለማሸነፍ በወሩ ውስጥ በዚያ ጨዋታ ቢያንስ {n} የተቆጠሩ ጨዋታዎች ያስፈልግዎታል። እኩል ሲሆኑ ብዙ ያሸነፈው፣ ከዚያም ያንን ድምር ቀድሞ የደረሰው ያልፋል።",
+ "You have {n} checkers points this month.": "በዚህ ወር {n} የቼከርስ ነጥብ አለዎት።",
+ "You have {n} chess points this month.": "በዚህ ወር {n} የቼዝ ነጥብ አለዎት።",
+ "Your checkers points this month": "በዚህ ወር ያገኟቸው የቼከርስ ነጥቦች",
+ "Your chess points this month": "በዚህ ወር ያገኟቸው የቼዝ ነጥቦች",
+ "separate from {other}": "ከ{other} የተለየ",
+ "{n} checkers players this month": "በዚህ ወር {n} የቼከርስ ተጫዋቾች",
+ "{n} chess players this month": "በዚህ ወር {n} የቼዝ ተጫዋቾች",
+ "{p} checkers points": "{p} የቼከርስ ነጥብ",
+ "{p} chess points": "{p} የቼዝ ነጥብ",
  "Draw": "አቻ",
  /* the Fair Play & Anti-Cheating Policy, version 4 */
  "A confirmed violation permanently disables your account, permanently bars your phone number from King Safari, and forfeits all of your season points and prizes. There are no warnings and no second chances.": "የተረጋገጠ ጥሰት መለያዎን በቋሚነት ያሰናክላል፣ ስልክ ቁጥርዎን ከኪንግ ሳፋሪ በቋሚነት ያግዳል፣ እና ሁሉንም የወቅት ነጥቦችዎን እና ሽልማቶችዎን ያሳጣዎታል። ማስጠንቀቂያም ሆነ ሁለተኛ ዕድል የለም።",
@@ -4970,8 +5000,8 @@ const RemoteBackend = {
   pass(){ return this.call('GET', '/pass'); },
   buyPass(channel){ return this.call('POST', '/pass/checkout', { channel }); },          // -> { checkoutUrl | rawRequest, paymentId }
   paymentStatus(id){ return this.call('GET', '/pass/payments/' + encodeURIComponent(id)); },   // -> { status, validUntil, player }
-  // this month's season: { id, endsAt, pool: { birr, split, amounts }, top[], me, total, today: { counted, limit } }
-  season(){ return this.call('GET', '/season'); },
+  // this month's season in one game: { game, id, endsAt, pool: { birr, split, amounts }, top[], me, total, today: { counted, limit } }
+  season(game){ return this.call('GET', '/season?game=' + encodeURIComponent(game || 'chess')); },
   async rankedActive(){ const r = await this.call('GET', '/ranked/active'); return r.none ? null : r; },
   // player protection
   limits(){ return this.call('GET', '/me/limits'); },
@@ -5016,7 +5046,7 @@ const LocalBackend = {
   _me(){ const ph = lsGet(LK.session, null); return ph ? this._all()[ph] || null : null; },
   _need(){ const a = this._me(); if (!a) throw err('Your session ended. Sign in again.', 401); return a; },
   _save(a){ const all = this._all(); all[a.phone] = a; lsSet(LK.accounts, all); },
-  _pub(a){ Rules.normalizeLevel(a); const { tx, matches, active, reports, limits, tickets, kycSub, guardianPending, tokens, bonus, cashedOut, payments, season, ...p } = a;
+  _pub(a){ Rules.normalizeLevel(a); const { tx, matches, active, reports, limits, tickets, kycSub, guardianPending, tokens, bonus, cashedOut, payments, season, seasons, ...p } = a;
     const excluded = a.excludedUntil && new Date(a.excludedUntil) > new Date();
     return { ...p, pass: this._pass(a), fairPlayAccepted: (a.fairPlayVersion || 0) >= Policy.VERSION, connectionAccepted: (a.connectionVersion || 0) >= Legal.CONNECTION.version, games: a.games,
       adult: a.birthDate ? Legal.ageOn(a.birthDate) >= Legal.MIN_AGE : null,
@@ -5137,16 +5167,19 @@ const LocalBackend = {
     return { id: Date.now() };
   },
   async refreshConfig(){ return CONFIG; },
-  /* this month's record (reset when a new month starts), and today's counts for the anti-farming limits */
-  _season(a){
-    const id = Rules.seasonId(), day = Rules.dayId();
-    if (!a.season || a.season.id !== id) a.season = { id, points: 0, games: 0, wins: 0, draws: 0, reachedAt: null, today: { day, counted: 0, perOpp: {} } };
-    if (!a.season.today || a.season.today.day !== day) a.season.today = { day, counted: 0, perOpp: {} };
-    return a.season;
+  /* this month's record in one game (reset when a new month starts), and today's counts for the anti-farming limits.
+     Chess and checkers are kept apart: each has its own points, limits and table. */
+  _season(a, game){
+    const id = Rules.seasonId(), day = Rules.dayId(), g = Rules.GAMES_PLAYABLE.includes(game) ? game : 'chess';
+    a.seasons = a.seasons || {};
+    let S = a.seasons[g];
+    if (!S || S.id !== id) S = a.seasons[g] = { id, points: 0, games: 0, wins: 0, draws: 0, reachedAt: null, today: { day, counted: 0, perOpp: {} } };
+    if (!S.today || S.today.day !== day) S.today = { day, counted: 0, perOpp: {} };
+    return S;
   },
-  /* score one finished ranked game for the season (the server does the same; only it decides in the real app) */
-  _scoreGame(a, res, myRatingBefore, opp){
-    const S = this._season(a), oppId = String(opp.id || opp.name || 'opp');
+  /* score one finished ranked game for that game's season (the server does the same; only it decides in the real app) */
+  _scoreGame(a, game, res, myRatingBefore, opp){
+    const S = this._season(a, game), oppId = String(opp.id || opp.name || 'opp');
     const c = Rules.seasonCounts(S.today, oppId);
     if (!c.counts) return { points: 0, counted: false, why: c.why, total: S.points };
     const points = Rules.seasonPoints(res, myRatingBefore, opp.rating);
@@ -5224,27 +5257,29 @@ const LocalBackend = {
     if (result === 'W') st.botW++;
     this._save(a); return { xp, levelsGained: ups, player: this._pub(a) };
   },
-  /* demo: this month's table with 30 made-up players around you, the same shape as the server's GET /season.
+  /* demo: this month's table in one game with 30 made-up players around you, the same shape as the server's GET /season.
      Their points grow through the month, so the table looks like a real month at any date. */
-  async season(){
-    const a = this._need(), now = Date.now(), S = this._season(a); this._save(a);
+  async season(game){
+    game = Rules.GAMES_PLAYABLE.includes(game) ? game : 'chess';
+    const a = this._need(), now = Date.now(), S = this._season(a, game); this._save(a);
+    const shift = game === 'checkers' ? 11 : 0, scale = game === 'checkers' ? .72 : 1;   // a different crowd in each game
     const id = S.id, end = Rules.seasonEnds(now), start = Date.parse(id + '-01T00:00:00+03:00');
     const frac = Math.max(.04, Math.min(1, (now - start) / (end - start)));
     const names = ['Bereket','Hanna','Yonas','Selam','Dawit','Marta','Nahom','Liya','Meron','Kalkidan','Tsion','Henok','Rahel','Samuel',
       'Hiwot','Yared','Betelhem','Mikias','Eden','Natnael','Ruth','Biniyam','Saron','Eyob','Mahlet','Amanuel','Feven','Kidus','Lidya','Abenezer'];
-    const rows = names.map((n, i) => {
-      const points = Math.round((430 - i * 13 - (i % 4) * 3) * frac), games = Math.max(1, Math.round(points / 6.2));
-      return { name: n, avatar: Rules.AVATARS[(i * 7) % Rules.AVATARS.length], points, games, wins: Math.round(games * .55), reachedAt: start + i * 6e4 };
+    const rows = names.map((_, i) => names[(i + shift) % names.length]).map((n, i) => {
+      const points = Math.round((430 - i * 13 - (i % 4) * 3) * frac * scale), games = Math.max(1, Math.round(points / 6.2));
+      return { name: n, avatar: Rules.AVATARS[((i + shift) * 7) % Rules.AVATARS.length], points, games, wins: Math.round(games * .55), reachedAt: start + i * 6e4 };
     }).concat([{ name: a.name, avatar: a.avatar, points: S.points, games: S.games, wins: S.wins, reachedAt: S.reachedAt || now, me: true }])
       .sort(Rules.seasonOrder)
       .map((x, i) => ({ ...x, place: i + 1, me: !!x.me, eligible: x.games >= Rules.SEASON.MIN_GAMES }));
-    let k = 0; rows.forEach(r => { if (r.eligible && k < Rules.PRIZES.SPLIT.length) r.prize = ++k; });
-    const amounts = Rules.prizeAmounts();
-    return { id, endsAt: new Date(end).toISOString(), pool: { birr: Rules.PRIZES.POOL_BIRR, split: Rules.PRIZES.SPLIT, amounts },
+    const prize = Rules.prizeOf(game), amounts = Rules.prizeAmounts(game);
+    let k = 0; rows.forEach(r => { if (r.eligible && k < amounts.length) r.prize = ++k; });
+    return { game, id, endsAt: new Date(end).toISOString(), pool: { birr: prize.POOL_BIRR, split: prize.SPLIT, amounts },
       top: rows.slice(0, 10), me: rows.find(r => r.me), total: rows.length,
       today: { counted: S.today.counted, limit: Rules.SEASON.COUNTED_PER_DAY }, rules: Rules.SEASON };
   },
-  async leaderboard(){ return this.season(); },
+  async leaderboard(game){ return this.season(game); },
 
   /* the day pass. The demo shows a pretend telebirr sheet; the real app goes to telebirr's checkout. */
   async pass(){ const a = this._need(); return { ...this._pass(a), history: (a.payments || []).slice(0, 20) }; },
@@ -5487,7 +5522,7 @@ const LocalLive = Object.assign(Object.create(LiveBase), {
     if (result !== 'aborted'){                                        // a canceled match changes nothing for anyone
       const res = result === 'won' ? 'W' : result === 'drawn' ? 'D' : 'L';
       const score = res === 'W' ? 1 : res === 'D' ? .5 : 0, before = mine.rating, delta = Rules.elo(before, m.opp.rating, score);
-      const sp = LocalBackend._scoreGame(a, res, before, m.opp);     // season points, from the ratings before the game
+      const sp = LocalBackend._scoreGame(a, m.game || 'chess', res, before, m.opp);   // that game's season points, from the ratings before the game
       Object.assign(m, { points: sp.points, pointsCounted: sp.counted, pointsWhy: sp.why, seasonPoints: sp.total });
       mine.rating = Math.max(400, before + delta); m.ratingDelta = delta;
       if (res === 'W') mine.w++; else if (res === 'D') mine.d++; else mine.l++;
@@ -5988,7 +6023,11 @@ async function initBackend(){
           const c = await RemoteBackend.call('GET', '/config');
           Object.assign(CONFIG, c);
           if (c.pass){ if (c.pass.birr) Rules.PASS.BIRR = +c.pass.birr; if (c.pass.hours) Rules.PASS.HOURS = +c.pass.hours; }
-          if (c.prizes){ if (c.prizes.poolBirr != null) Rules.PRIZES.POOL_BIRR = +c.prizes.poolBirr; if (Array.isArray(c.prizes.split)) Rules.PRIZES.SPLIT = c.prizes.split.map(Number); }
+          if (c.prizes) Rules.GAMES_PLAYABLE.forEach(g => {           // { chess: { poolBirr, split }, checkers: { … } }
+            const x = c.prizes[g]; if (!x) return;
+            if (x.poolBirr != null) Rules.PRIZES[g].POOL_BIRR = +x.poolBirr;
+            if (Array.isArray(x.split)) Rules.PRIZES[g].SPLIT = x.split.map(Number);
+          });
           if (c.season) Object.assign(Rules.SEASON, c.season);
           if (c.supportContact) Policy.support = c.supportContact;
           if (c.matchMaxGap) Rules.MATCH.MAX_GAP = c.matchMaxGap;
@@ -6990,7 +7029,10 @@ function applyTheme(th){
   const m = document.querySelector('meta[name="theme-color"]');
   if (m) m.content = th === 'light' ? '#EDEBE7' : '#312E2B';
 }
-function applyBoard(b){ document.documentElement.setAttribute('data-board', b || 'green'); }
+/* the standard board: green and cream squares, with the yellow last-move highlight. Every full (adult) account
+   starts on it; a player can still pick another set in Profile > Settings. */
+const DEFAULT_BOARD = 'green';
+function applyBoard(b){ document.documentElement.setAttribute('data-board', b || DEFAULT_BOARD); }
 function setPrefs(patch, sync){
   Object.assign(prefs, patch);
   const { game, ...keep } = prefs; lsSet(PREF_KEY, keep);      // the chosen game is not remembered between visits
@@ -7001,6 +7043,8 @@ function setPlayer(p){
   P = p;
   if (p && p.name) Live.connect();                             // ranked play, or (junior accounts) friend games
   if (p && p.settings){ Object.assign(prefs, p.settings); lsSet(PREF_KEY, prefs); applyTheme(prefs.theme); applyBoard(prefs.board); }
+  // a full account that has never chosen a board gets the standard green one, not whatever this device last used
+  if (p && p.name && !p.junior && !(p.settings && p.settings.board)){ prefs.board = DEFAULT_BOARD; lsSet(PREF_KEY, prefs); applyBoard(DEFAULT_BOARD); }
   // A language picked during this visit wins (and is saved to the account once it exists);
   // otherwise the account's language is used, so it follows the player to a new phone.
   if (p && p.lang && p.lang !== LANG){
@@ -7733,7 +7777,8 @@ function policySheet(onBack){
 const legalVars = () => ({ operator: CONFIG.operatorName, support: Policy.support, minAge: Legal.MIN_AGE,
   juniorAge: Legal.JUNIOR_MIN_AGE, guardianAge: Legal.GUARDIAN_AGE, consentDays: Legal.CONSENT_DAYS,
   grace: Rules.CONNECTION.GRACE_S, passBirr: fmt(Rules.PASS.BIRR), passHours: Rules.PASS.HOURS,
-  prize1: fmt(Rules.prizeAmounts()[0]), prize2: fmt(Rules.prizeAmounts()[1]), prize3: fmt(Rules.prizeAmounts()[2]),
+  chess1: fmt(Rules.prizeAmounts('chess')[0]), chess2: fmt(Rules.prizeAmounts('chess')[1]), chess3: fmt(Rules.prizeAmounts('chess')[2]),
+  checkers1: fmt(Rules.prizeAmounts('checkers')[0]), checkers2: fmt(Rules.prizeAmounts('checkers')[1]), checkers3: fmt(Rules.prizeAmounts('checkers')[2]),
   minGames: Rules.SEASON.MIN_GAMES, perOpp: Rules.SEASON.PER_OPPONENT_PER_DAY, perDay: Rules.SEASON.COUNTED_PER_DAY });
 function legalSheet(doc, onBack){
   const D = doc === 'privacy' ? Legal.PRIVACY : Legal.TERMS, L = D[LANG] || D.en, v = legalVars();
@@ -8061,7 +8106,10 @@ SCREENS.setup = () => {
   nm.oninput = check; ok.onchange = check;
   done.onclick = () => busy(done, async () => {
     assertDobAllowed(dob);
-    const p = await Backend.saveProfile({ name: nm.value.trim(), avatar, settings: { ...prefs }, birthDate: dob, legal: legalAcceptance(), lang: LANG });
+    // a new full (adult) account always starts on the standard green board, whatever this device used before
+    const settings = { ...prefs }; delete settings.game; delete settings.lang;
+    if (Legal.accountKind(dob) === 'adult') settings.board = DEFAULT_BOARD;
+    const p = await Backend.saveProfile({ name: nm.value.trim(), avatar, settings, birthDate: dob, legal: legalAcceptance(), lang: LANG });
     setPlayer(p); beep('win'); confetti();
     if (p.junior && p.guardianRequired && !p.guardianConsented) return go('guardian', { next: 'home', first: true });
     go('home');                                       // no day pass yet: home leads to the pass screen
@@ -8201,7 +8249,7 @@ SCREENS.home = () => {
       </div>
       ${jr ? `<div style="margin-top:12px">${juniorCard()}</div>` : `<button class="mode season-mode" data-go="prizes" id="homeSeason" style="margin-top:12px">
         <span class="ic">${icCopy(TAB_ICONS.prizes)}</span>
-        <span class="tx"><b>${t('Monthly prizes')}</b><span id="homeSeasonTx">${t('1st {a} · 2nd {b} · 3rd {c} birr', seasonAmounts())}</span></span><span class="chev">${ICONS.chev}</span></button>`}
+        <span class="tx"><b>${g === 'chess' ? t('Monthly chess prizes') : t('Monthly checkers prizes')}</b><span id="homeSeasonTx">${t('1st {a} · 2nd {b} · 3rd {c} birr', seasonAmounts(g))}</span></span><span class="chev">${ICONS.chev}</span></button>`}
     </div>
     </div>
   </div></div>
@@ -8223,7 +8271,7 @@ SCREENS.home = () => {
     }
     if (jr) return;
   }
-  Backend.season().then(S => {                                 // where you stand this month, on the prizes row
+  if (!jr) Backend.season(g).then(S => {                       // where you stand this month in this game, on the prizes row
     const el = $('#homeSeasonTx'); if (!el || !S || !S.me) return;
     el.textContent = t('You: {p} points · #{n} of {total} · ends {d}', { p: fmt(S.me.points), n: S.me.place, total: S.total, d: seasonLastDay(S.endsAt) });
   }).catch(() => {});
@@ -8249,7 +8297,7 @@ function breakText(){
     : t('You are on a break from day passes and ranked play until {date}.', { date: fmtDate(P.excludedUntil, true) });
 }
 /* the prize amounts for 1st, 2nd and 3rd, formatted */
-const seasonAmounts = () => { const a = Rules.prizeAmounts(); return { a: fmt(a[0]), b: fmt(a[1]), c: fmt(a[2]) }; };
+const seasonAmounts = game => { const a = Rules.prizeAmounts(game || gameId0()); return { a: fmt(a[0]), b: fmt(a[1]), c: fmt(a[2]) }; };
 
 /* ===== bot picker ===== */
 SCREENS.bots = () => {
@@ -9061,7 +9109,7 @@ async function endRanked(r){                      // the server has settled the 
   const why = r.pointsCounted === false ? (r.pointsWhy === 'opponent'
       ? t('This game did not count for points: only your first {n} games against the same opponent each day count.', { n: Rules.SEASON.PER_OPPONENT_PER_DAY })
       : t('This game did not count for points: only your first {n} ranked games each day count. Come back tomorrow.', { n: Rules.SEASON.COUNTED_PER_DAY }))
-    : r.seasonPoints != null ? t('You have {n} points this month.', { n: fmt(r.seasonPoints) }) : '';
+    : r.seasonPoints != null ? (G.game === 'checkers' ? t('You have {n} checkers points this month.', { n: fmt(r.seasonPoints) }) : t('You have {n} chess points this month.', { n: fmt(r.seasonPoints) })) : '';
   const body = `<div class="gain">
       <div><b class="${pts ? 'up' : ''}" data-to="${pts}" ${pts ? 'data-plus="1"' : ''}>${pts ? '+' + pts : '0'}</b><span>${t('Points')}</span></div>
       <div><b class="${delta >= 0 ? 'up' : 'dn'}" data-to="${delta}" ${delta >= 0 ? 'data-plus="1"' : ''}>${delta >= 0 ? '+' : ''}${delta}</b><span>${t('Rating')}</span></div>
@@ -9162,7 +9210,7 @@ function resultSheet(o){
       <button class="btn" id="homeb">${t('Back to home')}</button>
       ${o.report && !G.reported ? `<button class="btn flat" id="repb">${t('Report {name} for cheating or bad behavior', { name: esc(pl.opp.name) })}</button>` : ''}</div>`, true);
   animateResultNumbers();
-  if ($('#seeTable')) $('#seeTable').onclick = () => { closeSheet(); if (o.onHome) o.onHome(); G = null; go('prizes'); };
+  if ($('#seeTable')) $('#seeTable').onclick = () => { closeSheet(); if (o.onHome) o.onHome(); if (G) setGameId(G.game); G = null; go('prizes'); };
   $('#homeb').onclick = () => { closeSheet(); if (o.onHome) o.onHome(); G = null; go('home'); };
   $('#again').onclick = () => { closeSheet(); o.onAgain(); };
   if ($('#repb')) $('#repb').onclick = () => reportSheet(o.report());
@@ -9414,7 +9462,6 @@ SCREENS.pass = () => {
   if (CONFIG.gameCenter && CONFIG.gameCenter.enabled) return SCREENS.subscribe();
   const ps = passOf(), on = passActive(), next = view.data && view.data.next;
   const renewable = !on || (ps.validUntil && new Date(ps.validUntil).getTime() - Date.now() <= 3600e3);
-  const amounts = Rules.prizeAmounts();
   if (CONFIG.switches.payments === false && !on){
     screen(`${appbar(t('Day pass'), '', null)}<div class="scroll"><div class="wrap">
       ${pausedCard(t('Payments are paused'), t('Buying a day pass is paused for a short while. Please try again later.'))}</div></div>${tabbar('play')}`);
@@ -9435,7 +9482,7 @@ SCREENS.pass = () => {
     <ul class="pass-list card">${PASS_INCLUDES.filter(([ic]) => !(ic === 'trophy' && isJunior())).map(([ic, x]) => `<li>${ICONS[ic]}<span>${t(x, { n: Legal.MIN_AGE })}</span></li>`).join('')}</ul>
     ${isJunior() ? '' : `<button class="mode season-mode" data-go="prizes" style="margin-top:12px">
       <span class="ic">${icCopy(TAB_ICONS.prizes)}</span>
-      <span class="tx"><b>${t('This month: {birr} birr in prizes', { birr: fmt(amounts.reduce((a, b) => a + b, 0)) })}</b><span>${t('1st {a} · 2nd {b} · 3rd {c} birr', seasonAmounts())}</span></span><span class="chev">${ICONS.chev}</span></button>`}
+      <span class="tx"><b>${t('This month: {birr} birr in prizes', { birr: fmt(Rules.GAMES_PLAYABLE.reduce((n, g) => n + Rules.prizeTotal(g), 0)) })}</b><span>${t('Chess {a} birr · Checkers {b} birr', { a: fmt(Rules.prizeTotal('chess')), b: fmt(Rules.prizeTotal('checkers')) })}</span></span><span class="chev">${ICONS.chev}</span></button>`}
     ${P.excludedUntil ? '' : renewable ? `
     <div class="tbr" style="margin-top:16px">
       <div class="logo">t</div>
@@ -9646,7 +9693,7 @@ SCREENS.ranked = () => {
         <b>${gname(id)}</b></button>`).join('')}
     </div>
     <button class="pool season-pool" data-go="prizes" style="margin-top:12px">
-      <div class="tiny" style="font-weight:700">${t('Your points this month')}</div>
+      <div class="tiny" style="font-weight:700">${g === 'chess' ? t('Your chess points this month') : t('Your checkers points this month')}</div>
       <div class="n"><span id="myPts">–</span></div>
       <div class="tiny" id="mySeason">&nbsp;</div>
     </button>
@@ -9673,7 +9720,7 @@ SCREENS.ranked = () => {
     <button class="btn flat" data-go="prizes" style="margin-top:12px">${t('View the prize table')}</button>
   </div></div>${tabbar('play')}`);
   $$('[data-game]').forEach(b => b.onclick = () => { setGameId(b.dataset.game); beep('tap'); go('ranked'); });
-  Backend.season().then(R => {
+  Backend.season(g).then(R => {
     if (!R || !R.me || !$('#myPts')) return;
     $('#myPts').textContent = fmt(R.me.points);
     $('#mySeason').textContent = t('#{n} of {total} · {g} of {min} games to qualify · ends {d}',
@@ -10220,45 +10267,51 @@ SCREENS.juniorLocked = () => {
 };
 
 /* ===== monthly prizes: this month's table, the prize pool, and how points work =====
-   One table for both games: points come from results against opponents of a known rating, so a chess point and a
-   checkers point are worth the same. The server keeps the real table (GET /season); the demo makes one up around you. */
+   Chess and checkers are separate competitions, each with its own table and prize pool; the tabs switch between them.
+   The server keeps the real tables (GET /season?game=); the demo makes them up around you. */
 const MEDAL = ['🥇', '🥈', '🥉'];
 SCREENS.prizes = () => {
-  const amounts = Rules.prizeAmounts(), S = Rules.SEASON;
+  const g = gameId0(), amounts = Rules.prizeAmounts(g), S = Rules.SEASON;
   const monthName = d => LANG === 'am' ? fmtDate(d).replace(/\s\d+፣/, '') : `${EN_MONTHS_GC[d.getMonth()]} ${d.getFullYear()}`;
   screen(`${appbar(t('Monthly prizes'), t('Season: {m}', { m: monthName(new Date()) }), null, passPill())}
   <div class="scroll"><div class="wrap">
+    <div class="game-pick small" role="tablist" aria-label="${t('Choose a game')}" style="margin-bottom:12px">
+      ${Rules.GAMES_PLAYABLE.map(id => `<button role="tab" aria-selected="${id === g}" data-game="${id}">
+        <span class="tab-art">${artFor(id, id === 'chess' ? 'wN' : 'wM')}</span><b>${gname(id)}</b></button>`).join('')}
+    </div>
     <div class="card prize-pool">
-      <div class="tiny" style="font-weight:800; letter-spacing:.06em; text-transform:uppercase">${t('Prize pool this month')}</div>
+      <div class="tiny" style="font-weight:800; letter-spacing:.06em; text-transform:uppercase">${g === 'chess' ? t('Chess prize pool this month') : t('Checkers prize pool this month')}</div>
       <div class="pp-total">${fmt(amounts.reduce((a, b) => a + b, 0))} <span>${t('birr')}</span></div>
       <div class="pp-medals">${amounts.map((a, i) => `<div class="pp-m pp-${i + 1}"><span>${MEDAL[i]}</span><b>${fmt(a)}</b><small>${t(['1st place', '2nd place', '3rd place'][i])}</small></div>`).join('')}</div>
       <div class="tiny" id="ppEnds" style="margin-top:12px">&nbsp;</div>
       <div class="tiny" style="margin-top:4px">${t('Paid by King Safari, not by other players. Nobody bets anything.')}</div>
     </div>
     <div class="card you-rank" id="myrank" hidden></div>
-    <div class="sec-h">${t('This month’s table')} <small>${t('chess and checkers together')}</small></div>
+    <div class="sec-h">${g === 'chess' ? t('This month’s chess table') : t('This month’s checkers table')} <small>${t('separate from {other}', { other: gname(g === 'chess' ? 'checkers' : 'chess') })}</small></div>
     <div class="card flush" id="lbrows"><div class="tiny center" style="padding:20px">${t('Loading…')}</div></div>
     <div class="sec-h">${t('How points work')}</div>
     <div class="card"><ul class="rules points-rules">
       <li>${t('{b}: {a} to {c} points. An equal opponent gives {n}; a stronger one gives more, a weaker one less.', { b: '<b>' + t('Win') + '</b>', a: S.WIN_MIN, c: S.WIN_MAX, n: Rules.seasonPoints('W', 1000, 1000) })}</li>
       <li>${t('{b}: {a} to {c} points, by the same rule.', { b: '<b>' + t('Draw') + '</b>', a: S.DRAW_MIN, c: S.DRAW_MAX })}</li>
       <li>${t('{b}: 0 points. Points are never taken away.', { b: '<b>' + t('Loss') + '</b>' })}</li>
-      <li>${t('Only your first {n} games against the same opponent each day count, and only your first {m} ranked games each day.', { n: S.PER_OPPONENT_PER_DAY, m: S.COUNTED_PER_DAY })}</li>
-      <li>${t('To win a prize you need at least {n} counted games in the month. Ties go to more wins, then to whoever reached the total first.', { n: S.MIN_GAMES })}</li>
+      <li>${t('Chess and checkers each have their own points, table and prize pool. You can win a prize in both.')}</li>
+      <li>${t('In each game, only your first {n} games against the same opponent each day count, and only your first {m} ranked games each day.', { n: S.PER_OPPONENT_PER_DAY, m: S.COUNTED_PER_DAY })}</li>
+      <li>${t('To win a prize in a game you need at least {n} counted games in that game in the month. Ties go to more wins, then to whoever reached the total first.', { n: S.MIN_GAMES })}</li>
       <li>${t('The table starts again from zero on the 1st of every month, at midnight Addis Ababa time.')}</li>
       <li>${t('Cheating removes every point and prize. Results reversed by the Fair Play Team come off the table.')}</li>
     </ul>
     <button class="link" data-legal="terms" style="margin-top:10px">${t('Full prize rules: Terms of Service, section 10')}</button></div>
     <div id="kycBox"></div>
-    <button class="btn go" data-go="ranked" style="margin-top:16px">${t('Play a ranked match')}</button>
+    <button class="btn go" data-go="ranked" style="margin-top:16px">${g === 'chess' ? t('Play ranked chess') : t('Play ranked checkers')}</button>
   </div></div>${tabbar('prizes')}`);
+  $$('[data-game]').forEach(b => b.onclick = () => { setGameId(b.dataset.game); beep('tap'); go('prizes'); });
   const row = r => `<div class="lb${r.me ? ' me' : ''}${r.prize ? ' top' : ''}">
       <div class="p">${r.prize ? MEDAL[r.prize - 1] : r.place}</div>
       <span class="av" style="width:38px; height:38px; font-size:20px">${esc(r.avatar)}</span>
       <div style="flex:1; min-width:0"><b style="font-size:14.5px">${esc(tServer(r.name))}${r.me ? ' ' + t('(you)') : ''}</b>
         <div class="tiny">${t('{g} games · {w} wins', { g: r.games, w: r.wins })}${r.eligible ? '' : ' · ' + t('not yet eligible')}</div></div>
       <div class="lb-pts"><b>${fmt(r.points)}</b><span>${t('pts')}</span></div></div>`;
-  Backend.season().then(R => {
+  Backend.season(g).then(R => {
     const el = $('#lbrows'); if (!el) return;
     if (R.pool && R.pool.amounts){ /* the server's amounts win */
       const box = $('.prize-pool'); const am = R.pool.amounts;
@@ -10275,8 +10328,8 @@ SCREENS.prizes = () => {
       const need = Math.max(0, S.MIN_GAMES - me.games);
       box.hidden = false;
       box.innerHTML = `<div class="you-rank-n">#${me.place}</div>
-        <div style="min-width:0"><b>${t('{p} points', { p: fmt(me.points) })}</b>
-        <div class="tiny">${t('{n} ranked players this month', { n: R.total })} · ${t('Won {w} of {g} games', { w: me.wins, g: me.games })}</div>
+        <div style="min-width:0"><b>${g === 'chess' ? t('{p} chess points', { p: fmt(me.points) }) : t('{p} checkers points', { p: fmt(me.points) })}</b>
+        <div class="tiny">${g === 'chess' ? t('{n} chess players this month', { n: R.total }) : t('{n} checkers players this month', { n: R.total })} · ${t('Won {w} of {g} games', { w: me.wins, g: me.games })}</div>
         <div class="tiny ${need ? '' : 'ok-text'}" style="margin-top:2px">${need ? t('Play {n} more counted games to be eligible for a prize.', { n: need })
           : me.prize ? t('You are in prize position {n} right now!', { n: me.prize }) : t('You are eligible for a prize.')}</div></div>`;
     }
@@ -10349,8 +10402,8 @@ const FAQ = [
   ['What does the day pass give me?', 'One day pass costs {birr} birr and opens all of King Safari for {hours} hours: lessons, bots, Play Friends, pass-and-play and ranked games. It is never renewed by itself.'],
   ['Is this betting?', 'No. Nobody stakes anything on a game, and no money ever passes between players. You pay only for the day pass. The monthly prizes are paid by King Safari from its own funds.'],
   ['How do ranked matches and points work?', 'You play someone with a similar rating. A win earns 2 to 20 points: 10 against an equal opponent, more against a stronger one. A draw earns a few points and a loss earns none. Points are never taken away.'],
-  ['How are the monthly prizes decided?', 'On the last day of each month, the three players with the most points who played at least {minGames} counted games win 1st, 2nd and 3rd prize. Ties go to more wins. The table starts again from zero on the 1st.'],
-  ['Why did my game earn no points?', 'Only your first {perOpp} games against the same opponent each day, and your first {perDay} ranked games each day, count. This stops anyone farming points from a friend or by playing all day.'],
+  ['How are the monthly prizes decided?', 'Chess and checkers each have their own table and prize pool. On the last day of each month, in each game, the three players with the most points who played at least {minGames} counted games in that game win 1st, 2nd and 3rd prize. Ties go to more wins. You can win in both games. The tables start again from zero on the 1st.'],
+  ['Why did my game earn no points?', 'In each game, only your first {perOpp} games against the same opponent each day, and your first {perDay} ranked games each day, count. This stops anyone farming points from a friend or by playing all day.'],
   ['I paid but my pass did not start.', 'Wait two minutes and open the Day pass page again: confirmations sometimes take a moment. If it still has not started, send us a message below with the time of the payment. No money is lost.'],
   ['How is a prize paid?', 'To the telebirr wallet on your account\'s phone number, within 10 working days after you confirm your identity once with your Fayda ID.'],
   ['What happens if I lose my connection during a match?', 'The app reconnects by itself. You have {n} seconds to come back, and your clock keeps running meanwhile. If you do not return in time, you lose the match. King Safari is not responsible for connection, device or power problems on your side, so play ranked only where your signal is strong.'],
