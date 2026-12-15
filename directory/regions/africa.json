@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "region": "africa",
+ "cities": {
+  "Nairobi": {
+   "currency": "KES",
+   "gyms": [],
+   "coaches": []
+  },
+  "Mombasa": {
+   "currency": "KES",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kisumu": {
+   "currency": "KES",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kampala": {
+   "currency": "UGX",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kigali": {
+   "currency": "RWF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dar es Salaam": {
+   "currency": "TZS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Arusha": {
+   "currency": "TZS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Zanzibar": {
+   "currency": "TZS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Mogadishu": {
+   "currency": "SOS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hargeisa": {
+   "currency": "SLSH",
+   "gyms": [],
+   "coaches": []
+  },
+  "Djibouti": {
+   "currency": "DJF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Asmara": {
+   "currency": "ERN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Khartoum": {
+   "currency": "SDG",
+   "gyms": [],
+   "coaches": []
+  },
+  "Juba": {
+   "currency": "SSP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Cairo": {
+   "currency": "EGP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Alexandria": {
+   "currency": "EGP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Lagos": {
+   "currency": "NGN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Abuja": {
+   "currency": "NGN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Accra": {
+   "currency": "GHS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kumasi": {
+   "currency": "GHS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dakar": {
+   "currency": "XOF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Abidjan": {
+   "currency": "XOF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Johannesburg": {
+   "currency": "ZAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Cape Town": {
+   "currency": "ZAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Durban": {
+   "currency": "ZAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Pretoria": {
+   "currency": "ZAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Lusaka": {
+   "currency": "ZMW",
+   "gyms": [],
+   "coaches": []
+  },
+  "Harare": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Maputo": {
+   "currency": "MZN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Luanda": {
+   "currency": "AOA",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kinshasa": {
+   "currency": "CDF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Casablanca": {
+   "currency": "MAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Rabat": {
+   "currency": "MAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Marrakesh": {
+   "currency": "MAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Tunis": {
+   "currency": "TND",
+   "gyms": [],
+   "coaches": []
+  },
+  "Algiers": {
+   "currency": "DZD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Tripoli": {
+   "currency": "LYD",
+   "gyms": [],
+   "coaches": []
+  }
+ }
+}

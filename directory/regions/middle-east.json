@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "region": "middle-east",
+ "cities": {
+  "Dubai": {
+   "currency": "AED",
+   "gyms": [],
+   "coaches": []
+  },
+  "Abu Dhabi": {
+   "currency": "AED",
+   "gyms": [],
+   "coaches": []
+  },
+  "Sharjah": {
+   "currency": "AED",
+   "gyms": [],
+   "coaches": []
+  },
+  "Doha": {
+   "currency": "QAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Riyadh": {
+   "currency": "SAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Jeddah": {
+   "currency": "SAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Mecca": {
+   "currency": "SAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Medina": {
+   "currency": "SAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dammam": {
+   "currency": "SAR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kuwait City": {
+   "currency": "KWD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Manama": {
+   "currency": "BHD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Muscat": {
+   "currency": "OMR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Amman": {
+   "currency": "JOD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Beirut": {
+   "currency": "LBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Jerusalem": {
+   "currency": "ILS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Tel Aviv": {
+   "currency": "ILS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Istanbul": {
+   "currency": "TRY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Ankara": {
+   "currency": "TRY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Izmir": {
+   "currency": "TRY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Tehran": {
+   "currency": "IRR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Baghdad": {
+   "currency": "IQD",
+   "gyms": [],
+   "coaches": []
+  }
+ }
+}

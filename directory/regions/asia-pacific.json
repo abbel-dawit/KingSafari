@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "region": "asia-pacific",
+ "cities": {
+  "Bangkok": {
+   "currency": "THB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kuala Lumpur": {
+   "currency": "MYR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Singapore": {
+   "currency": "SGD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Jakarta": {
+   "currency": "IDR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bali": {
+   "currency": "IDR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Manila": {
+   "currency": "PHP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Ho Chi Minh City": {
+   "currency": "VND",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hanoi": {
+   "currency": "VND",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hong Kong": {
+   "currency": "HKD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Taipei": {
+   "currency": "TWD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Shanghai": {
+   "currency": "CNY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Beijing": {
+   "currency": "CNY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Shenzhen": {
+   "currency": "CNY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Guangzhou": {
+   "currency": "CNY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Seoul": {
+   "currency": "KRW",
+   "gyms": [],
+   "coaches": []
+  },
+  "Busan": {
+   "currency": "KRW",
+   "gyms": [],
+   "coaches": []
+  },
+  "Tokyo": {
+   "currency": "JPY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Osaka": {
+   "currency": "JPY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kyoto": {
+   "currency": "JPY",
+   "gyms": [],
+   "coaches": []
+  },
+  "Sydney": {
+   "currency": "AUD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Melbourne": {
+   "currency": "AUD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Brisbane": {
+   "currency": "AUD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Perth": {
+   "currency": "AUD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Adelaide": {
+   "currency": "AUD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Auckland": {
+   "currency": "NZD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Wellington": {
+   "currency": "NZD",
+   "gyms": [],
+   "coaches": []
+  }
+ }
+}

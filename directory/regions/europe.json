@@ -1,0 +1,336 @@
+{
+ "version": 1,
+ "region": "europe",
+ "cities": {
+  "London": {
+   "currency": "GBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Manchester": {
+   "currency": "GBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Birmingham": {
+   "currency": "GBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Liverpool": {
+   "currency": "GBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Leeds": {
+   "currency": "GBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Glasgow": {
+   "currency": "GBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Edinburgh": {
+   "currency": "GBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dublin": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Belfast": {
+   "currency": "GBP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Paris": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Lyon": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Marseille": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Nice": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Brussels": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Antwerp": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Amsterdam": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Rotterdam": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "The Hague": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Berlin": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Munich": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hamburg": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Frankfurt": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Cologne": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Stuttgart": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Düsseldorf": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Vienna": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Zurich": {
+   "currency": "CHF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Geneva": {
+   "currency": "CHF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Basel": {
+   "currency": "CHF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Milan": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Rome": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Naples": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Turin": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Florence": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Venice": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Madrid": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Barcelona": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Valencia": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Seville": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Málaga": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Lisbon": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Porto": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Copenhagen": {
+   "currency": "DKK",
+   "gyms": [],
+   "coaches": []
+  },
+  "Stockholm": {
+   "currency": "SEK",
+   "gyms": [],
+   "coaches": []
+  },
+  "Gothenburg": {
+   "currency": "SEK",
+   "gyms": [],
+   "coaches": []
+  },
+  "Oslo": {
+   "currency": "NOK",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bergen": {
+   "currency": "NOK",
+   "gyms": [],
+   "coaches": []
+  },
+  "Helsinki": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Reykjavik": {
+   "currency": "ISK",
+   "gyms": [],
+   "coaches": []
+  },
+  "Warsaw": {
+   "currency": "PLN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kraków": {
+   "currency": "PLN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Prague": {
+   "currency": "CZK",
+   "gyms": [],
+   "coaches": []
+  },
+  "Budapest": {
+   "currency": "HUF",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bucharest": {
+   "currency": "RON",
+   "gyms": [],
+   "coaches": []
+  },
+  "Sofia": {
+   "currency": "BGN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Athens": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Thessaloniki": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Belgrade": {
+   "currency": "RSD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Zagreb": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Ljubljana": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kyiv": {
+   "currency": "UAH",
+   "gyms": [],
+   "coaches": []
+  },
+  "Moscow": {
+   "currency": "RUB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Saint Petersburg": {
+   "currency": "RUB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Tallinn": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Riga": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Vilnius": {
+   "currency": "EUR",
+   "gyms": [],
+   "coaches": []
+  }
+ }
+}

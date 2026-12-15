@@ -1,0 +1,266 @@
+{
+ "version": 1,
+ "region": "americas",
+ "cities": {
+  "New York": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Los Angeles": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Chicago": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Houston": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Phoenix": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Philadelphia": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "San Antonio": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "San Diego": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dallas": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Austin": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "San Jose": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "San Francisco": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Seattle": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Portland": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Denver": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Las Vegas": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Atlanta": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Miami": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Orlando": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Tampa": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Boston": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Washington": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Baltimore": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Minneapolis": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Detroit": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Columbus": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Charlotte": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Nashville": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Salt Lake City": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Honolulu": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Toronto": {
+   "currency": "CAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Montreal": {
+   "currency": "CAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Vancouver": {
+   "currency": "CAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Calgary": {
+   "currency": "CAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Ottawa": {
+   "currency": "CAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Edmonton": {
+   "currency": "CAD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Mexico City": {
+   "currency": "MXN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Guadalajara": {
+   "currency": "MXN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Monterrey": {
+   "currency": "MXN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Cancún": {
+   "currency": "MXN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Havana": {
+   "currency": "CUP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bogotá": {
+   "currency": "COP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Medellín": {
+   "currency": "COP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Lima": {
+   "currency": "PEN",
+   "gyms": [],
+   "coaches": []
+  },
+  "Quito": {
+   "currency": "USD",
+   "gyms": [],
+   "coaches": []
+  },
+  "Santiago": {
+   "currency": "CLP",
+   "gyms": [],
+   "coaches": []
+  },
+  "Buenos Aires": {
+   "currency": "ARS",
+   "gyms": [],
+   "coaches": []
+  },
+  "Montevideo": {
+   "currency": "UYU",
+   "gyms": [],
+   "coaches": []
+  },
+  "São Paulo": {
+   "currency": "BRL",
+   "gyms": [],
+   "coaches": []
+  },
+  "Rio de Janeiro": {
+   "currency": "BRL",
+   "gyms": [],
+   "coaches": []
+  },
+  "Brasília": {
+   "currency": "BRL",
+   "gyms": [],
+   "coaches": []
+  },
+  "Caracas": {
+   "currency": "VES",
+   "gyms": [],
+   "coaches": []
+  }
+ }
+}

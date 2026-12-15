@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "region": "south-asia",
+ "cities": {
+  "Karachi": {
+   "currency": "PKR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Lahore": {
+   "currency": "PKR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Islamabad": {
+   "currency": "PKR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Mumbai": {
+   "currency": "INR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Delhi": {
+   "currency": "INR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bangalore": {
+   "currency": "INR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hyderabad": {
+   "currency": "INR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Chennai": {
+   "currency": "INR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kolkata": {
+   "currency": "INR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Pune": {
+   "currency": "INR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Ahmedabad": {
+   "currency": "INR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dhaka": {
+   "currency": "BDT",
+   "gyms": [],
+   "coaches": []
+  },
+  "Colombo": {
+   "currency": "LKR",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kathmandu": {
+   "currency": "NPR",
+   "gyms": [],
+   "coaches": []
+  }
+ }
+}

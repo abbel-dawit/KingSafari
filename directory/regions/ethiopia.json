@@ -1,0 +1,381 @@
+{
+ "version": 1,
+ "region": "ethiopia",
+ "cities": {
+  "Addis Ababa": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Adama": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bahir Dar": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hawassa": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Mekelle": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dire Dawa": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Gondar": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Jimma": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dessie": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bishoftu": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Harar": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Jijiga": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Shashemene": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Arba Minch": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hosaena": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Debre Markos": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Debre Birhan": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kombolcha": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Nekemte": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Asella": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Sodo": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dilla": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Ambo": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Burayu": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Sebeta": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Holeta": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Gambela": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Axum": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Adigrat": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Lalibela": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Debre Tabor": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Woldia": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Mizan Teferi": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bonga": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Assosa": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Semera": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Gode": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Robe": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Goba": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hagere Selam": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bale Robe": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Modjo": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Ziway": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Butajira": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Welkite": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Fiche": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Metu": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Gimbi": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Shire": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Alamata": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Mojo": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Sululta": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Legetafo": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dukem": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Gelan": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Wolaita Sodo": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Hossana": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Durame": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Yirgalem": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Moyale": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Negele Borana": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Kemise": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Debre Zeyit": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Dangila": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Finote Selam": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Injibara": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Motta": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Bure": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Chagni": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Weldiya": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Sekota": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Humera": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Wukro": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Adwa": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  },
+  "Maychew": {
+   "currency": "ETB",
+   "gyms": [],
+   "coaches": []
+  }
+ }
+}
