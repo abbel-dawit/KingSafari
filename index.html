@@ -213,7 +213,7 @@ button.pool{display:block; width:100%; border:0; color:var(--ink); cursor:pointe
 @keyframes kfShine{0%{transform:translateX(-120%) skewX(-20deg)} 60%,100%{transform:translateX(260%) skewX(-20deg)}}
 @keyframes kfBob{0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-4px) rotate(4deg)}}
 @keyframes kfCrown{0%{opacity:0; transform:translate(-50%,-70px) rotate(-25deg) scale(.6)} 60%{opacity:1; transform:translate(-50%,4px) rotate(8deg) scale(1.15)} 100%{opacity:1; transform:translate(-50%,0) rotate(-6deg) scale(1)}}
-@keyframes kfGlow{0%,100%{box-shadow:0 0 0 3px var(--gold), 0 0 18px 4px rgba(247,198,49,.45)} 50%{box-shadow:0 0 0 3px var(--gold), 0 0 34px 12px rgba(247,198,49,.7)}}
+@keyframes kfGlow{0%,100%{box-shadow:0 0 0 3px var(--gold), 0 0 10px 2px rgba(247,198,49,.45)} 50%{box-shadow:0 0 0 3px var(--gold), 0 0 18px 5px rgba(247,198,49,.65)}}
 @keyframes kfShake{0%,100%{transform:translateX(0)} 25%{transform:translateX(-2px)} 75%{transform:translateX(2px)}}
 @keyframes kfIn{from{opacity:0; transform:translateY(14px) scale(.9)} to{opacity:1; transform:none}}
 @keyframes kfFadeIn{from{opacity:0} to{opacity:1}}
@@ -236,7 +236,16 @@ button.pool{display:block; width:100%; border:0; color:var(--ink); cursor:pointe
 .winners-banner .wb-avs .av{width:34px; height:34px; font-size:19px; display:grid; place-items:center; border-radius:50%; background:#2A1E04; box-shadow:0 0 0 2px #F7C631; overflow:hidden}
 .winners-banner .wb-avs .av + .av{margin-left:-10px}
 .winners-banner .chev{color:#FFD34D}
-@media (max-width:360px){ .winners-banner .wb-avs{display:none} }
+/* the banner sizes itself by its own width (it sits in a phone column, a desktop side column, or the prize page) */
+.winners-banner{container-type:inline-size}
+.winners-banner .wb-tx b{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.2; overflow-wrap:anywhere; font-size:clamp(14px, 4.6cqi, 17px)}
+.winners-banner .wb-tx span{display:block}
+.winners-banner .wb-kick{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.winners-banner .wb-avs .av, .winners-banner .wb-avs .av .emo{flex:none}
+.winners-banner .wb-avs .av{width:34px !important; height:34px !important; min-width:0; font-size:19px !important}
+@container (max-width:420px){ .winners-banner .wb-avs .av{width:28px !important; height:28px !important; font-size:16px !important} .winners-banner .wb-avs .av + .av{margin-left:-9px} .winners-banner .wb-cup{font-size:28px} }
+@container (max-width:300px){ .winners-banner .wb-avs{display:none} .winners-banner{gap:10px} }
+@container (max-width:250px){ .winners-banner .wb-cup{display:none} }
 
 /* light rays and twinkling stars (the ceremony and the winners page) */
 .cer-rays{position:absolute; left:50%; top:38%; width:220vmax; height:220vmax; transform:translate(-50%,-50%); pointer-events:none; opacity:.55;
@@ -352,6 +361,28 @@ button.pool{display:block; width:100%; border:0; color:var(--ink); cursor:pointe
   .wn-stats{margin-top:8px}
 }
 @media (max-height:660px){ .wn-stats{display:none} .wn-pool{display:none} .wn-wrap{padding-top:6px; padding-bottom:4px} .wn-stage-card{padding:10px 10px 12px} .wn-switch{margin:8px 0 2px} .wn-actions{margin-top:10px} .wn-stage-card .pod-1{--step:46px} .wn-stage-card .pod-2{--step:34px} .wn-stage-card .pod-3{--step:26px} }
+/* ---- desktop: everything a little bigger so it is easy to read from a chair, not a hand ----
+   zoom scales the page's own pixel sizes together (text, buttons, icons, gaps); the column stays centred.
+   The game, lesson and home boards size themselves to the window, so they are left alone
+   (a zoomed board canvas would also misread where a finger or mouse lands). */
+:root{--dz:1}
+@media (min-width:1040px) and (min-height:640px){ :root{--dz:1.15} }
+@media (min-width:1300px) and (min-height:760px){ :root{--dz:1.25} }
+@media (min-width:1700px) and (min-height:940px){ :root{--dz:1.35} }
+@media (min-width:1040px){
+  .scroll > .wrap:not(.lesson-layout){zoom:var(--dz); width:calc(100% / var(--dz))}
+  #app:has(.lesson-layout) .topbar{zoom:1 !important}
+  /* the winners stage must fit the window without scrolling, so it only grows when the window is tall enough */
+  .scroll > .wrap.wn-wrap{zoom:1; width:100%}
+  #app:has(.wn-wrap) .topbar{zoom:1}
+  .topbar:not(.home-top):not(.game-top){zoom:var(--dz); --tw:280px; padding-left:max(24px, calc(50% - var(--tw))); padding-right:max(24px, calc(50% - var(--tw)))}
+  #app:has(.scroll > .wrap.wide) .topbar{--tw:540px}
+  #app:has(.scroll > .wrap.wide[style*="940px"]) .topbar{--tw:470px}
+  .sheet{zoom:min(var(--dz), 1.15)}
+  .scroll > .site-foot{zoom:var(--dz)}
+}
+@media (min-width:1040px) and (min-height:900px){ .scroll > .wrap.wn-wrap{zoom:1.15; width:calc(100% / 1.15)} #app:has(.wn-wrap) .topbar{zoom:1.15} }
+@media (min-width:1040px) and (min-height:980px){ .scroll > .wrap.wn-wrap{zoom:1.25; width:calc(100% / 1.25)} #app:has(.wn-wrap) .topbar{zoom:1.25} }
 .scroll:has(.wn-wrap) .site-foot{display:none}
 .pp-facts span + span:before{content:"·"; margin-right:16px; color:var(--ink3)}
 
@@ -382,81 +413,33 @@ button.pool{display:block; width:100%; border:0; color:var(--ink); cursor:pointe
 .pod.mystery .av-q{display:grid; place-items:center; position:absolute; inset:0; border-radius:50%; background:#2A2010; box-shadow:0 0 0 3px var(--gold);
   font-family:var(--font-d); font-weight:900; font-size:40px; color:#FFD34D; animation:kfQ .7s ease-in-out infinite}
 .pod.mystery .pod-name, .pod.mystery .pod-pts, .pod.mystery .pod-birr, .pod.mystery .pod-medal, .pod.mystery .champ-ribbon{visibility:hidden}
-.pod.reveal .av{animation:kfPop .6s cubic-bezier(.2,1.5,.4,1), kfGlow 2.2s .6s ease-in-out infinite}
+@keyframes kfChampIn{0%{transform:scale(.4); opacity:0} 70%{transform:scale(1.06); opacity:1} 100%{transform:none}}
+.pod.reveal .av{animation:kfChampIn .6s ease-out, kfGlow 2.2s .6s ease-in-out infinite}
+/* the champion's glow and pop stay behind the name: the name sits on top and has room below the picture */
+.pod-1 .av-wrap{margin-bottom:6px}
+.pod .pod-name, .pod .pod-pts{position:relative; z-index:2}
+.ceremony .pod .pod-name, .wn-stage-card .pod .pod-name{text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .champ-ribbon{display:none}
 .champ .pod-1 .champ-ribbon, .podium:not(.live) .pod-1 .champ-ribbon{display:inline-block; margin-top:2px; padding:3px 10px; border-radius:6px; font-family:var(--font-d); font-weight:900;
   font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#3A2A00; background:linear-gradient(180deg, #FFE27A, #F2A516); box-shadow:0 2px 0 #A86F06; animation:kfRibbon .5s .3s both}
 .cam-flash{position:absolute; width:90px; height:90px; margin:-45px; border-radius:50%; pointer-events:none; z-index:4;
   background:radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 60%); animation:kfFlash .6s ease-out forwards}
 
-/* ---- the daily wheel ---- */
-@keyframes kfBulb{0%,100%{fill:#FFF3C4; filter:drop-shadow(0 0 4px #FFD34D)} 50%{fill:#8A6A1A; filter:none}}
-@keyframes kfBulbFast{0%,100%{fill:#fff} 50%{fill:#E4483C}}
-@keyframes kfFlap{0%{transform:translateX(-50%) rotate(0)} 30%{transform:translateX(-50%) rotate(-22deg)} 100%{transform:translateX(-50%) rotate(0)}}
-@keyframes kfWinSlice{0%,100%{opacity:1} 50%{opacity:.55}}
-@keyframes kfJackpot{0%,100%{box-shadow:none} 30%{box-shadow:inset 0 0 0 100vmax rgba(255,215,90,.35)}}
-.wheel-wrap{padding-top:6px}
-.wheel-stage{position:relative; overflow:hidden; border-radius:22px; padding:30px 10px 26px; display:grid; place-items:center;
-  background:radial-gradient(ellipse at 50% 45%, #4A3810 0%, #1D170B 72%); box-shadow:var(--shadow)}
-.wheel-box{position:relative; width:min(84vw, 360px); aspect-ratio:1; touch-action:none; cursor:grab; z-index:1}
-.wheel-svg{width:100%; height:100%; display:block; filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
-.wh-rot{transform-origin:160px 160px; will-change:transform}
-.wh-lab{font-family:var(--font-d); font-weight:900; font-size:19px; paint-order:stroke; stroke:rgba(0,0,0,.25); stroke-width:2px}
-.wh-star{font-size:15px; fill:#7A4B00}
-.wh-hub{font-size:26px}
-.wh-bulb{fill:#FFF3C4; animation:kfBulb 1.1s ease-in-out infinite}
-.spinning .wh-bulb{animation:kfBulbFast .22s linear infinite}
-.wh-sl.win{animation:kfWinSlice .5s ease-in-out 5; stroke:#fff; stroke-width:3}
-.wheel-pointer{position:absolute; left:50%; top:-6px; width:40px; z-index:2; transform:translateX(-50%); transform-origin:50% 30%; filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
-.wheel-pointer.flap{animation:kfFlap .18s ease-out}
-.wheel-glow{position:absolute; inset:auto 0 0 0; height:40%; background:radial-gradient(ellipse at 50% 100%, rgba(247,198,49,.28), transparent 70%); pointer-events:none}
-.wheel-legend{display:flex; justify-content:center; flex-wrap:wrap; gap:8px 14px; margin:14px 0 4px; font-weight:800; font-size:14px}
-.wheel-legend span{display:inline-flex; align-items:center; gap:6px}
-.wheel-legend i{width:14px; height:14px; border-radius:4px; display:inline-block}
-.wheel-legend small{color:var(--ink3); font-weight:700}
-.wheel-act{margin-top:12px; display:grid; gap:8px}
-@keyframes kfBtnGlow{0%,100%{box-shadow:0 4px 0 var(--green-edge), 0 0 0 0 rgba(129,182,76,.55)} 50%{box-shadow:0 4px 0 var(--green-edge), 0 0 0 10px rgba(129,182,76,0)}}
-.spin-btn{font-size:22px !important; animation:kfBtnGlow 1.6s ease-out infinite; max-width:100%}
-.spin-btn .coin, .btn .coin{width:22px; height:23px; vertical-align:-4px}
 .btn.gold{background:var(--gold); color:#3A2A00; box-shadow:0 4px 0 var(--gold-edge)}
 .link.center-link, .link.plain-link{text-decoration:none}
 .center-link{display:block; margin:12px auto 0; text-decoration:none; text-align:center}
 .plain-link{text-decoration:none; display:block; margin-top:10px}
-.wheel-ic{width:1.25em; height:1.25em; vertical-align:-.28em; display:inline-block; object-fit:contain}
-.quick .wq-ic .wheel-ic{width:32px; height:32px; vertical-align:0}
-.wheel-ic.in-h{width:30px; height:30px}
-.wh-jack{font-size:21px}
-.wheel-win .wheel-plus{font-size:64px !important}
-.wheel-win.jackpot{background:linear-gradient(160deg, #FFE27A, #F2A516) !important; color:#3A2A00}
 .wn-kick{font-family:var(--font-d); font-weight:900; letter-spacing:.14em; text-transform:uppercase; font-size:13px}
-.wheel-until{text-align:center; margin-top:12px; font-size:15px}
-.odds{display:grid; gap:10px; margin-top:12px}
-.odds-row{display:grid; grid-template-columns:16px 52px 1fr 42px; gap:10px; align-items:center}
-.odds-sw{width:16px; height:16px; border-radius:4px}
-.odds-bar{height:12px; border-radius:6px; background:var(--surface-2); overflow:hidden}
-.odds-bar i{display:block; height:100%; border-radius:6px}
-.coin-packs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-top:14px}
-.coin-pack{display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 6px; border-radius:14px; border:0; cursor:pointer; font:inherit;
-  background:var(--surface-2); color:var(--ink); box-shadow:inset 0 0 0 2px var(--line)}
-.coin-pack:hover{box-shadow:inset 0 0 0 2px var(--gold)}
-.cp-coins{display:flex; align-items:center; gap:4px; font-family:var(--font-d); font-weight:900; font-size:22px}
-.cp-coins .coin{width:26px; height:27px}
-.cp-coins em{font-style:normal; font-size:13px; color:var(--green-ink); background:rgba(129,182,76,.18); border-radius:6px; padding:1px 5px}
-.cp-price{font-weight:800; color:var(--ink2)}
-html.jackpot-flash body{animation:kfJackpot 1.5s ease}
 
 /* ---- home: quick buttons with pictures ---- */
-.quick-row{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; margin-top:12px}
+.quick-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:12px}
 .quick{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 4px 8px; border:0; border-radius:14px; cursor:pointer; font:inherit;
   background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
-.quick .q-ic, .quick .wq-ic{width:34px; height:34px; display:grid; place-items:center; font-size:28px; line-height:1}
+.quick .q-ic{width:34px; height:34px; display:grid; place-items:center; font-size:28px; line-height:1}
 .quick .q-ic svg{width:34px; height:34px}
 .quick b{font-size:12.5px; font-weight:800}
-.wheel-quick .wq-ic{animation:kfRays 8s linear infinite; transform-origin:50% 50%}
-.wheel-quick.ready{background:linear-gradient(160deg, #FFE27A, #F2A516); color:#3A2A00}
-.wheel-quick.ready .wq-ic{animation-duration:2.4s}
-.wq-dot{position:absolute; top:6px; right:8px; width:10px; height:10px; border-radius:50%; background:#E4483C; box-shadow:0 0 0 2px var(--surface); animation:kfTwinkle 1.4s infinite}
-.spin-cta{font-size:18px}
+.big-cta{font-size:18px}
+.cta-emo{font-size:1.5em; line-height:1; display:inline-block; vertical-align:-.12em; margin-right:2px}
 
 /* ---- monthly prizes: animated on landing and on every switch ---- */
 @keyframes kfSlideR{from{opacity:0; transform:translateX(28px)} to{opacity:1; transform:none}}
@@ -482,7 +465,7 @@ html.jackpot-flash body{animation:kfJackpot 1.5s ease}
 
 @media (prefers-reduced-motion:reduce){
   .curtain{display:none} .cer-beam{display:none}
-  .wh-bulb, .spin-btn, .wheel-quick .wq-ic, .wq-dot, .pp-trophy, .pp-trophy i, .pz-anim *, .pod.mystery .av-q{animation:none !important}
+  .pp-trophy, .pp-trophy i, .pz-anim *, .pod.mystery .av-q{animation:none !important}
   .cer-rays, .wb-shine, .wb-sparks i, .cer-stars i, .wb-cup, .wn-trophy, .pod-1.shown .av{animation:none !important}
   .podium.live .pod-step, .podium.live .pod > *{transition:none !important}
   .pod-1.shown .pod-crown{animation:none; opacity:1; transform:translate(-50%,0) rotate(-6deg)}
@@ -566,6 +549,7 @@ html.jackpot-flash body{animation:kfJackpot 1.5s ease}
 .tbtn.go{background:var(--green); color:#fff; box-shadow:0 3px 0 var(--green-edge)}
 .tbtn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--btn-edge)}
 .tbtn:focus-visible, .tour-skip:focus-visible, .tour-done:focus-visible{outline:3px solid var(--green-hi); outline-offset:2px}
+.tour-links{display:flex; justify-content:center; gap:22px; margin-top:10px} .tour-links .tour-done{margin:0}
 .tour-done{display:block; margin:10px auto 0; background:none; border:0; color:var(--ink2); font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
 @media (prefers-reduced-motion:reduce){ .tour-hole, .tour-card{transition:none} }
 
@@ -2083,39 +2067,6 @@ function seasonPoints(result, myRating, oppRating){
   if (result === 'D') return clamp(Math.round(S.DRAW_BASE + diff / S.DRAW_STEP), S.DRAW_MIN, S.DRAW_MAX);
   return 0;
 }
-/* THE DAILY WHEEL — extra day-pass time, never money.
-   - Every day pass bought earns one free spin, to use the same day (Addis Ababa time).
-   - Adults can also buy more spins with tokens (the same coins as before: TOKEN_BIRR birr each, bought with telebirr).
-     A spin costs SPIN_TOKENS token. On average a spin is worth 0.7×2.5 + 0.2×5 + 0.09×10 + 0.01×24 = 3.89 hours,
-     about 1.6 birr of a 24-hour, 10-birr pass.
-   - The odds (pct) decide every result. The slices on screen (LOOK) are decoration and are NOT sized by the odds: the
-     24-hour slice is drawn wider than its 1% chance. The app does not show percentages; the odds are in the Terms
-     of Service (section 5). App stores require the odds of paid random rewards to be shown before purchase.
-   - Every prize is extra time on the day pass, added after the current pass ends. Tokens and time can never be
-     cashed out, sold or given to anyone. The odds are shown in the app and are the same for every spin.
-   - At most PAID_PER_DAY bought spins a day, and none during a break. Junior accounts get the free spin only. */
-const WHEEL = {
-  PRIZES: [ { hours: 2.5, pct: 70 }, { hours: 5, pct: 20 }, { hours: 10, pct: 9 }, { hours: 24, pct: 1 } ],
-  /* how the wheel is drawn: [prize, size in % of the circle]. Decoration only (see above). */
-  LOOK: [[0, 9], [1, 9], [0, 9], [2, 9], [0, 9], [1, 9], [0, 9], [2, 9], [1, 9], [3, 19]],
-  SPIN_TOKENS: 1, TOKEN_BIRR: 2, PAID_PER_DAY: 10
-};
-/* token packs, bought with telebirr */
-const TOKEN_PACKS = [
-  { id: 't5',  tokens: 5,  bonus: 0, birr: 10 },
-  { id: 't12', tokens: 10, bonus: 2, birr: 20 },
-  { id: 't30', tokens: 25, bonus: 5, birr: 50 }
-];
-/* the slices as drawn: { prize, hours, pct (share of the circle, not a chance) } */
-function wheelSlices(){
-  return WHEEL.LOOK.map(([i, size]) => ({ prize: i, hours: WHEEL.PRIZES[i].hours, pct: size }));
-}
-/* pick a prize by the odds (the server does this; r is a random number in [0,1)) */
-function wheelPick(r){
-  let acc = 0; const x = (r == null ? Math.random() : r) * 100;
-  for (let i = 0; i < WHEEL.PRIZES.length; i++){ acc += WHEEL.PRIZES[i].pct; if (x < acc) return i; }
-  return 0;
-}
 
 /* the season before 'YYYY-MM' (for the winners of past months) */
 const prevSeason = id => { const [y, m] = id.split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
@@ -2233,7 +2184,7 @@ function normalizePhone(input){
   return /^[79]\d{8}$/.test(d) ? '+251' + d : null;
 }
 
-const API = { CONNECTION, GAMES_PLAYABLE, PASS, PRIZES, prizeOf, prizeAmounts, prizeTotal, SEASON, seasonPoints, seasonId, dayId, seasonEnds, prevSeason, nextSeason, WHEEL, TOKEN_PACKS, wheelSlices, wheelPick, seasonCounts, seasonOrder,
+const API = { CONNECTION, GAMES_PLAYABLE, PASS, PRIZES, prizeOf, prizeAmounts, prizeTotal, SEASON, seasonPoints, seasonId, dayId, seasonEnds, prevSeason, nextSeason, seasonCounts, seasonOrder,
   REPORT_REASONS, MATCH, kFactor, matchRating, matchWindow, CLOCK_MS, TIERS, BOTS, RIVALS, AVATARS,
   LESSON_COUNT, LESSON_COUNTS, LESSON_XP, tierOf, xpNeeded, addXP, elo, MAX_LEVEL, XP_PER_LEVEL, WIN_XP, PENALTY_XP, normalizeLevel, penalized, gameXP, botXP, rankedXP, levelForRating, normalizePhone };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Rules = API;
@@ -2356,7 +2307,7 @@ const RULES = typeof module !== 'undefined' && module.exports ? require('./rules
 const GRACE_S = RULES && RULES.CONNECTION ? RULES.CONNECTION.GRACE_S : 60;   // seconds to reconnect, filled into {grace}
 
 const TERMS = {
-  version: 10, effective: '2026-12-16',
+  version: 11, effective: '2026-12-17',
   en: { title: 'Terms of Service', sections: [
     { h: '1. Agreement', p: ['King Safari is operated by {operator}. These Terms of Service are an agreement between you and {operator}. By creating an account or using King Safari you accept these terms, the Privacy Policy and the Fair Play & Anti-Cheating Policy, which form part of these terms.'] },
     { h: '2. Who may play', p: ['You may use King Safari only if all of the following are true:'], list: [
@@ -2379,9 +2330,7 @@ const TERMS = {
       'A day pass is never renewed by itself. When it ends, you buy a new one only if you want to keep playing.',
       'A day pass gives no tokens, credit or balance. Nothing on King Safari is staked or bet, and nothing you do in the app can be paid out as money, apart from the monthly prizes in section 10.',
       'A day pass is final once it starts, except where the law requires a refund, a payment was taken in error, or King Safari was unavailable for a large part of it because of a fault on our side.',
-      'Help, your profile, the legal texts and closing your account stay open without a day pass. A ranked match already in progress always finishes, even if your pass ends during it.',
-      'The daily wheel: each day pass gives one free spin, to use the same day. Adults may buy extra spins with tokens ({tokenBirr} birr per token, {spinTokens} token per spin, at most {spinsPerDay} bought spins a day). Every prize is extra day-pass time: 2.5 hours (70% chance), 5 hours (20%), 10 hours (9%) or 24 hours (1%), added after the current pass ends. The slices on the wheel are decoration and are not sized by these chances. The same odds apply to every spin and are shown in the app.',
-      'Tokens only buy wheel spins. They have no money value and cannot be cashed out, refunded, sold or transferred, and wheel prizes are never paid in money. Junior accounts get the free spin only.'] },
+      'Help, your profile, the legal texts and closing your account stay open without a day pass. A ranked match already in progress always finishes, even if your pass ends during it.'] },
     { h: '6. telebirr Game Center and subscriptions', p: ['King Safari is also offered as a game in the Game Center of the telebirr SuperApp, operated by Ethio Telecom.'], list: [
       'Opening King Safari from the Game Center signs you in with your telebirr identity. telebirr shares with us your telebirr account identifier, your first name and, where it is allowed to, your phone number.',
       'Playing may require an active Game Center subscription or trial. Subscriptions are sold, billed and renewed by Ethio Telecom through telebirr under its own terms; the price is shown in telebirr before you pay.',
@@ -2456,9 +2405,7 @@ const TERMS = {
       'የቀን ማለፊያ በራሱ አይታደስም። ሲያበቃ፣ መጫወት መቀጠል ከፈለጉ ብቻ አዲስ ይገዛሉ።',
       'የቀን ማለፊያ ቶከን፣ ብድር ወይም ቀሪ ሂሳብ አይሰጥም። በኪንግ ሳፋሪ ላይ ምንም ውርርድ የለም፣ በክፍል 10 ከተገለጹት ወርሃዊ ሽልማቶች በስተቀር በመተግበሪያው የሚያደርጉት ምንም ነገር በገንዘብ አይከፈልም።',
       'የቀን ማለፊያ ከጀመረ በኋላ የመጨረሻ ነው፤ ሕጉ ተመላሽ ካላስገደደ፣ ክፍያ በስህተት ካልተወሰደ፣ ወይም በእኛ በኩል በተፈጠረ ብልሽት ኪንግ ሳፋሪ ለአብዛኛው ጊዜው ካልሠራ በስተቀር።',
-      'እገዛ፣ መገለጫዎ፣ የሕግ ሰነዶች እና መለያ መዝጋት ያለ ቀን ማለፊያም ክፍት ናቸው። እየተካሄደ ያለ የደረጃ ጨዋታ ማለፊያዎ በመሃሉ ቢያበቃም ሁልጊዜ እስከ መጨረሻው ይቀጥላል።',
-      'ዕለታዊው መንኮራኩር፦ እያንዳንዱ የቀን ማለፊያ በዚያው ቀን የሚጠቀሙበት አንድ ነጻ ዙር ይሰጣል። አዋቂዎች ተጨማሪ ዙሮችን በቶከን መግዛት ይችላሉ (አንድ ቶከን {tokenBirr} ብር፣ አንድ ዙር {spinTokens} ቶከን፣ በቀን ቢበዛ {spinsPerDay} የተገዙ ዙሮች)። እያንዳንዱ ሽልማት ተጨማሪ የቀን ማለፊያ ጊዜ ነው፦ 2.5 ሰዓት (70% ዕድል)፣ 5 ሰዓት (20%)፣ 10 ሰዓት (9%) ወይም 24 ሰዓት (1%)፣ ያሁኑ ማለፊያ ካበቃ በኋላ የሚጨመር። በመንኮራኩሩ ላይ ያሉት ክፍሎች ለውበት ብቻ ናቸው፣ በእነዚህ ዕድሎች መጠን አልተሳሉም። ለእያንዳንዱ ዙር ተመሳሳይ ዕድል ይሠራል፣ በመተግበሪያውም ይታያል።',
-      'ቶከኖች የሚገዙት የመንኮራኩር ዙሮችን ብቻ ነው። የገንዘብ ዋጋ የላቸውም፣ በገንዘብ ሊቀየሩ፣ ሊመለሱ፣ ሊሸጡ ወይም ሊተላለፉ አይችሉም፤ የመንኮራኩር ሽልማቶችም በገንዘብ በፍጹም አይከፈሉም። የታዳጊ መለያዎች ነጻውን ዙር ብቻ ያገኛሉ።'] },
+      'እገዛ፣ መገለጫዎ፣ የሕግ ሰነዶች እና መለያ መዝጋት ያለ ቀን ማለፊያም ክፍት ናቸው። እየተካሄደ ያለ የደረጃ ጨዋታ ማለፊያዎ በመሃሉ ቢያበቃም ሁልጊዜ እስከ መጨረሻው ይቀጥላል።'] },
     { h: '6. የቴሌብር ጌም ሴንተር እና ምዝገባዎች', p: ['ኪንግ ሳፋሪ በኢትዮ ቴሌኮም በሚተዳደረው የቴሌብር ሱፐር አፕ ጌም ሴንተር ውስጥም እንደ ጨዋታ ይቀርባል።'], list: [
       'ኪንግ ሳፋሪን ከጌም ሴንተር ሲከፍቱ በቴሌብር ማንነትዎ ይገባሉ። ቴሌብር የቴሌብር መለያ መለያዎን፣ የመጀመሪያ ስምዎን፣ እና በሚፈቀድበት ጊዜ ስልክ ቁጥርዎን ያጋራናል።',
       'ለመጫወት ንቁ የጌም ሴንተር ምዝገባ ወይም የሙከራ ጊዜ ሊያስፈልግ ይችላል። ምዝገባዎች የሚሸጡት፣ የሚከፈሉት እና የሚታደሱት በኢትዮ ቴሌኮም በቴሌብር በኩል በራሱ ውል መሠረት ነው፤ ዋጋው ከመክፈልዎ በፊት በቴሌብር ይታያል።',
@@ -2514,14 +2461,14 @@ const TERMS = {
 };
 
 const PRIVACY = {
-  version: 7, effective: '2026-12-16',
+  version: 8, effective: '2026-12-17',
   en: { title: 'Privacy Policy', sections: [
     { h: '1. Who is responsible', p: ['{operator} is the controller of your personal data under the Personal Data Protection Proclamation No. 1321/2024. Contact: {support}.'] },
     { h: '2. What we collect', list: [
       'Your phone number, display name, animal and settings.',
       'Your date of birth, to decide whether you have a full account or a junior account.',
       'For junior accounts of players under {guardianAge}: your parent or guardian\'s phone number, their relationship to you, and when they gave or withdrew consent.',
-      'Day pass and token payments, wheel spins, season points and results, and prizes paid.',
+      'Day pass payments, season points and results, and prizes paid.',
       'Your games: moves, clocks, thinking time per move, results and ratings, and connection records (connection checks, disconnections and reconnections during ranked matches).',
       'Fair-play and security signals: a random device ID, leaving the app or switching windows during your turn, other King Safari tabs, sign-in attempts, and a scrambled (hashed) form of your IP address.',
       'Messages you send to support, and technical error reports from the app.',
@@ -2565,7 +2512,7 @@ const PRIVACY = {
       'ስልክ ቁጥርዎ፣ የሚታይ ስምዎ፣ እንስሳዎ እና ቅንብሮችዎ።',
       'ሙሉ መለያ ወይም የታዳጊ መለያ እንዳለዎት ለመወሰን የትውልድ ቀንዎ።',
       'ከ{guardianAge} ዓመት በታች ለሆኑ ተጫዋቾች የታዳጊ መለያ፦ የወላጅዎ ወይም የአሳዳጊዎ ስልክ ቁጥር፣ ከእርስዎ ጋር ያላቸው ዝምድና፣ እና ፈቃድ የሰጡበት ወይም የሰረዙበት ጊዜ።',
-      'የቀን ማለፊያ እና የቶከን ክፍያዎች፣ የመንኮራኩር ዙሮች፣ የወቅት ነጥቦች እና ውጤቶች፣ እና የተከፈሉ ሽልማቶች።',
+      'የቀን ማለፊያ ክፍያዎች፣ የወቅት ነጥቦች እና ውጤቶች፣ እና የተከፈሉ ሽልማቶች።',
       'ጨዋታዎችዎ፦ እንቅስቃሴዎች፣ ሰዓቶች፣ ለእያንዳንዱ እንቅስቃሴ የወሰዱት ጊዜ፣ ውጤቶች እና ደረጃዎች፣ እንዲሁም የግንኙነት መዝገቦች (በደረጃ ጨዋታዎች ወቅት የሚደረጉ የግንኙነት ፍተሻዎች፣ መቋረጦች እና እንደገና መገናኘቶች)።',
       'የፍትሃዊ ጨዋታ እና የደህንነት ምልክቶች፦ የዘፈቀደ የመሣሪያ መለያ፣ በተራዎ ጊዜ መተግበሪያውን መልቀቅ ወይም መስኮት መቀየር፣ ሌሎች የኪንግ ሳፋሪ ትሮች፣ የመግቢያ ሙከራዎች እና የተመሰጠረ የአይፒ አድራሻዎ።',
       'ለድጋፍ የሚልኳቸው መልእክቶች እና ከመተግበሪያው የሚመጡ የቴክኒክ ስህተት ሪፖርቶች።',
@@ -4411,6 +4358,8 @@ window.AM_STRINGS = {
  "Step {n} of {total}": "ደረጃ {n} ከ{total}",
  "Skip tour": "ጉብኝቱን ዝለል",
  "Play the easiest bot": "በጣም ቀላሉን ቦት ተጫወት",
+ "Play bot": "ከቦት ጋር ተጫወት",
+ "Chess and checkers each have their own prize pool. Win ranked games to earn points. The top 3 each month win cash.": "ቼዝ እና ዳማ እያንዳንዳቸው የራሳቸው የሽልማት ገንዳ አላቸው። ነጥብ ለማግኘት የደረጃ ጨዋታዎችን ያሸንፉ። በየወሩ ከፍተኛዎቹ 3 የገንዘብ ሽልማት ያገኛሉ።",
  "Start the tour": "ጉብኝቱን ጀምር",
  "Next": "ቀጣይ",
  "Finish": "ጨርስ",
@@ -4715,62 +4664,27 @@ Object.assign(window.AM_STRINGS, {
  "Replay": "እንደገና",
  "Table": "ሰንጠረዥ",
  "wins": "ድሎች",
- "Most spins": "አብዛኞቹ ዙሮች",
- "Often": "ብዙ ጊዜ",
- "Sometimes": "አንዳንድ ጊዜ",
- "Rare jackpot": "ብርቅ ጃክፖት",
- "Exact odds: Terms of Service, section 5": "ትክክለኛ ዕድሎች፦ የአገልግሎት ውል፣ ክፍል 5",
  "Connection": "ግንኙነት",
- "Each day pass gives one free spin the same day. Adults can buy more with tokens. Every prize is extra day-pass time: 2.5, 5, 10 or 24 hours. The exact odds are in the Terms of Service, section 5.": "እያንዳንዱ የቀን ማለፊያ በዚያው ቀን አንድ ነጻ ዙር ይሰጣል። አዋቂዎች በቶከን ተጨማሪ መግዛት ይችላሉ። እያንዳንዱ ሽልማት ተጨማሪ የቀን ማለፊያ ጊዜ ነው፦ 2.5፣ 5፣ 10 ወይም 24 ሰዓት። ትክክለኛዎቹ ዕድሎች በአገልግሎት ውሉ ክፍል 5 ውስጥ ይገኛሉ።",
  "On": "በርቷል",
- "1 token = 1 extra spin. Paid with telebirr.": "1 ቶከን = 1 ተጨማሪ ዙር። በቴሌብር ይከፈላል።",
  "Account": "መለያ",
  "Adult": "አዋቂ",
- "Back to the wheel": "ወደ መንኮራኩሩ ተመለስ",
- "Big win!": "ትልቅ ድል!",
  "Bots": "ቦቶች",
  "Champion": "ሻምፒዮን",
  "Cheat = out": "ማጭበርበር = ውጪ",
  "Connection off": "ግንኙነት ጠፍቷል",
  "Connection on": "ግንኙነት በርቷል",
- "Daily wheel": "ዕለታዊ መንኮራኩር",
- "Each day pass gives one free spin the same day. Adults can buy more with tokens. Every prize is extra day-pass time: 2.5, 5, 10 or 24 hours. Tap ℹ️ on the wheel to see the odds.": "እያንዳንዱ የቀን ማለፊያ በዚያው ቀን አንድ ነጻ ዙር ይሰጣል። አዋቂዎች በቶከን ተጨማሪ መግዛት ይችላሉ። እያንዳንዱ ሽልማት ተጨማሪ የቀን ማለፊያ ጊዜ ነው፦ 2.5፣ 5፣ 10 ወይም 24 ሰዓት። ዕድሎቹን ለማየት በመንኮራኩሩ ላይ ℹ️ን ይንኩ።",
- "Each day pass gives one free spin, the same day.": "እያንዳንዱ የቀን ማለፊያ በዚያው ቀን አንድ ነጻ ዙር ይሰጣል።",
- "Every day pass comes with a free spin.": "እያንዳንዱ የቀን ማለፊያ ከነጻ ዙር ጋር ይመጣል።",
- "Every prize is extra day-pass time. Nothing is paid out in money.": "እያንዳንዱ ሽልማት ተጨማሪ የቀን ማለፊያ ጊዜ ነው። ምንም በገንዘብ አይከፈልም።",
- "Extra spin: {n} token ({birr} birr). Up to {max} a day.": "ተጨማሪ ዙር፦ {n} ቶከን ({birr} ብር)። በቀን እስከ {max}።",
- "Free spin": "ነጻ ዙር",
  "Friends": "ጓደኞች",
  "Games a day": "ጨዋታዎች በቀን",
  "Games to qualify": "ለብቁነት ጨዋታዎች",
- "Get tokens": "ቶከን ያግኙ",
  "Home": "መነሻ",
- "How does the daily wheel work?": "ዕለታዊው መንኮራኩር እንዴት ይሠራል?",
- "Jackpot!": "ጃክፖት!",
- "Junior accounts get the free daily spin only.": "የታዳጊ መለያዎች ነጻውን ዕለታዊ ዙር ብቻ ያገኛሉ።",
- "Monthly prizes off": "ወርሃዊ ሽልማቶች ጠፍተዋል",
- "Monthly prizes on": "ወርሃዊ ሽልማቶች በርተዋል",
  "More": "ተጨማሪ",
  "New table each month": "በየወሩ አዲስ ሰንጠረዥ",
- "Odds and rules": "ዕድሎች እና ደንቦች",
  "Payments": "ክፍያዎች",
  "Per rival a day": "ለአንድ ተጋጣሚ በቀን",
  "Prize table": "የሽልማት ሰንጠረዥ",
- "Same odds for every spin. Tokens cannot be cashed out or refunded.": "ለእያንዳንዱ ዙር ተመሳሳይ ዕድል። ቶከኖች በገንዘብ ሊቀየሩ ወይም ሊመለሱ አይችሉም።",
- "Spin": "አሽከርክር",
- "Spin the free wheel": "ነጻውን መንኮራኩር ያሽከርክሩ",
  "Stronger rival": "ጠንካራ ተጋጣሚ",
- "That’s all the spins for today.": "የዛሬ ዙሮች አልቀዋል።",
- "Today’s free spin is used. See you tomorrow!": "የዛሬው ነጻ ዙር ተጠቅመዋል። ነገ እንገናኝ!",
- "Tokens only buy wheel spins. They cannot be cashed out, refunded or given to anyone.": "ቶከኖች የሚገዙት የመንኮራኩር ዙሮችን ብቻ ነው። በገንዘብ ሊቀየሩ፣ ሊመለሱ ወይም ለማንም ሊሰጡ አይችሉም።",
- "Wheel": "መንኮራኩር",
- "added to your day pass": "ወደ ቀን ማለፊያዎ ተጨምሯል",
  "telebirr": "ቴሌብር",
  "{n} days": "{n} ቀናት",
- "{n} left today": "ዛሬ {n} ቀርቷል",
- "h": "ሰ",
- "The wheel needs an active day pass.": "መንኮራኩሩ ንቁ የቀን ማለፊያ ይፈልጋል።",
- "Your free spin for today is used. Buy a day pass tomorrow for the next one.": "የዛሬው ነጻ ዙርዎ ተጠቅሟል። ለቀጣዩ ነገ የቀን ማለፊያ ይግዙ።",
  "Not enough tokens.": "በቂ ቶከን የለም።",
  "Skip": "ዝለል",
  "Champions announced": "ሻምፒዮኖች ታወቁ",
@@ -5391,7 +5305,7 @@ function destroyBoards(){ while (LIVE_BOARDS.length) LIVE_BOARDS.pop().destroy()
 
 /* What the server says about itself (GET /api/config). The demo keeps these defaults. */
 let CONFIG = { operatorName: 'King Safari', support: { phone: '', email: '', telegram: '', hours: '' },
-  termsVersion: 1, privacyVersion: 1, minAge: 18, switches: { payments: true, ranked: true, maintenance: '', juniors: true },
+  termsVersion: 1, privacyVersion: 1, minAge: 18, prizesStart: '', switches: { payments: true, ranked: true, maintenance: '', juniors: true },
   gameCenter: { enabled: false } };
 
 /* ------------------------------------------------------------------ remote */
@@ -5466,10 +5380,6 @@ const RemoteBackend = {
   // the public announcement of a finished month's top 3 in each game (no sign-in needed). month: 'YYYY-MM', or none for the latest.
   // -> { month, prev, next, announcedAt, games: { chess: [winner × 3], checkers: [winner × 3] } }, winner = { place, name, avatar, points, wins, games, birr }
   winners(month){ return this.call('GET', '/winners' + (month ? '?month=' + encodeURIComponent(month) : '')); },
-  // the daily wheel: { free: bool, coins, paidToday, prizes, spinTokens } ; spin -> { prize, hours, validUntil, coins, free, player }
-  wheel(){ return this.call('GET', '/wheel'); },
-  spin(paid){ return this.call('POST', '/wheel/spin', { paid: !!paid }); },
-  buyCoins(packId, channel){ return this.call('POST', '/coins/checkout', { packId, channel }); },   // -> { checkoutUrl | rawRequest, paymentId }
   // help desk
   tickets(){ return this.call('GET', '/me/tickets'); },
   sendTicket(body){ return this.call('POST', '/support/tickets', { ...body, lang: LANG }); },
@@ -5508,7 +5418,7 @@ const LocalBackend = {
   _pub(a){ Rules.normalizeLevel(a); const { tx, matches, active, reports, limits, tickets, kycSub, guardianPending, tokens, bonus, cashedOut, payments, season, seasons, coins, ...p } = a;
     const sid = Rules.seasonId(), sg = {}; Rules.GAMES_PLAYABLE.forEach(g => { const S = a.seasons && a.seasons[g]; sg[g] = S && S.id === sid ? S.games : 0; });
     const excluded = a.excludedUntil && new Date(a.excludedUntil) > new Date();
-    return { ...p, pass: this._pass(a), coins: a.coins || 0, seasonGames: sg, freeSpin: this._freeSpin(a), fairPlayAccepted: (a.fairPlayVersion || 0) >= Policy.VERSION, connectionAccepted: (a.connectionVersion || 0) >= Legal.CONNECTION.version, games: a.games,
+    return { ...p, pass: this._pass(a), seasonGames: sg, fairPlayAccepted: (a.fairPlayVersion || 0) >= Policy.VERSION, connectionAccepted: (a.connectionVersion || 0) >= Legal.CONNECTION.version, games: a.games,
       adult: a.birthDate ? Legal.ageOn(a.birthDate) >= Legal.MIN_AGE : null,
       termsAccepted: (a.termsVersion || 0) >= Legal.TERMS.version && (a.privacyVersion || 0) >= Legal.PRIVACY.version,
       excludedUntil: excluded ? a.excludedUntil : null, exclusionKind: excluded ? a.exclusionKind : null,
@@ -5741,7 +5651,12 @@ const LocalBackend = {
   /* demo: the winners of a finished month, made up the same way every time for that month (no sign-in needed).
      The real server announces each month's top 3 once the month has ended. */
   async winners(month){
-    const latest = Rules.prevSeason(Rules.seasonId()), oldest = Rules.prevSeason(Rules.prevSeason(Rules.prevSeason(Rules.prevSeason(Rules.prevSeason(latest)))));
+    /* the demo's prizes began in July 2026 (set ks:demo:prizesStart to the current month to try a launch month). No winners before the first month has ended. */
+    let start = CONFIG.prizesStart || '2026-07'; try{ start = JSON.parse(localStorage.getItem('ks:demo:prizesStart')) || start; }catch(e){}
+    const latest = Rules.prevSeason(Rules.seasonId());
+    if (latest < start) return null;
+    let oldest = Rules.prevSeason(Rules.prevSeason(Rules.prevSeason(Rules.prevSeason(Rules.prevSeason(latest)))));
+    if (oldest < start) oldest = start;
     const m = month && month >= oldest && month <= latest ? month : latest;
     const names = ['Bereket','Hanna','Yonas','Selam','Dawit','Marta','Nahom','Liya','Meron','Kalkidan','Tsion','Henok','Rahel','Samuel',
       'Hiwot','Yared','Betelhem','Mikias','Eden','Natnael','Ruth','Biniyam','Saron','Eyob','Mahlet','Amanuel','Feven','Kidus','Lidya','Abenezer'];
@@ -5777,51 +5692,10 @@ const LocalBackend = {
     const from = Math.max(Date.now(), a.passUntil ? new Date(a.passUntil).getTime() : 0);
     a.passUntil = new Date(from + Rules.PASS.HOURS * 36e5).toISOString();
     a.payments = [{ birr: Rules.PASS.BIRR, label: 'Day pass', until: a.passUntil, created_at: new Date().toISOString() }].concat(a.payments || []).slice(0, 30);
-    a.freeSpinDay = Rules.dayId(); a.freeSpinUsed = null;                       // each pass earns one free spin today
     this._save(a);
-    return { status: 'paid', birr: Rules.PASS.BIRR, validUntil: a.passUntil, freeSpin: true, player: this._pub(a) };
+    return { status: 'paid', birr: Rules.PASS.BIRR, validUntil: a.passUntil, player: this._pub(a) };
   },
-  async paymentStatus(){ throw err('No payments in the demo.', 404); },
-
-  /* the daily wheel (the server decides every spin in the real app; the demo uses the same odds) */
-  _freeSpin(a){ const d = Rules.dayId(); return a.freeSpinDay === d && a.freeSpinUsed !== d; },
-  async wheel(){
-    const a = this._need(), d = Rules.dayId();
-    return { free: this._freeSpin(a), coins: a.coins || 0, paidToday: a.paidSpinDay === d ? a.paidSpins || 0 : 0,
-      prizes: Rules.WHEEL.PRIZES, spinTokens: Rules.WHEEL.SPIN_TOKENS, paidPerDay: Rules.WHEEL.PAID_PER_DAY };
-  },
-  async spin(paid){
-    const a = this._need(), d = Rules.dayId(), adult = Legal.accountKind(a.birthDate) === 'adult';
-    if (!this._pass(a).active) throw Object.assign(err('The wheel needs an active day pass.', 402), { code: 'pass_required' });
-    if (a.excludedUntil && new Date(a.excludedUntil) > new Date()) throw err('You are on a break from day passes and ranked play.', 403);
-    if (!paid){ if (!this._freeSpin(a)) throw err('Your free spin for today is used. Buy a day pass tomorrow for the next one.', 409); a.freeSpinUsed = d; }
-    else {
-      if (!adult) throw Object.assign(err('Junior accounts get the free daily spin only.', 403), { code: 'junior' });
-      if (a.paidSpinDay !== d){ a.paidSpinDay = d; a.paidSpins = 0; }
-      if (a.paidSpins >= Rules.WHEEL.PAID_PER_DAY) throw err(`You can buy up to ${Rules.WHEEL.PAID_PER_DAY} spins a day. Come back tomorrow.`, 429);
-      if ((a.coins || 0) < Rules.WHEEL.SPIN_TOKENS) throw Object.assign(err('Not enough tokens.', 402), { code: 'coins' });
-      a.coins -= Rules.WHEEL.SPIN_TOKENS; a.paidSpins++;
-    }
-    const prize = Rules.wheelPick(), hours = Rules.WHEEL.PRIZES[prize].hours;
-    const from = Math.max(Date.now(), a.passUntil ? new Date(a.passUntil).getTime() : 0);
-    a.passUntil = new Date(from + hours * 36e5).toISOString();
-    a.spins = [{ hours, paid: !!paid, at: Date.now() }].concat(a.spins || []).slice(0, 30);
-    this._save(a);
-    return { prize, hours, validUntil: a.passUntil, coins: a.coins || 0, free: this._freeSpin(a), player: this._pub(a) };
-  },
-  async buyCoins(packId){
-    const a = this._need(); this._guard(a, 'ranked');                           // adults only, not during a break
-    if (!Rules.TOKEN_PACKS.find(k => k.id === packId)) throw err('Pick a pack.');
-    return { simulate: true, packId };
-  },
-  async completeSimulatedCoins(packId){
-    const a = this._need(), k = Rules.TOKEN_PACKS.find(x => x.id === packId);
-    await wait(1200);
-    a.coins = (a.coins || 0) + k.tokens + k.bonus;
-    a.payments = [{ birr: k.birr, label: 'Tokens', tokens: k.tokens + k.bonus, created_at: new Date().toISOString() }].concat(a.payments || []).slice(0, 30);
-    this._save(a);
-    return { status: 'paid', coins: a.coins, added: k.tokens + k.bonus, birr: k.birr, player: this._pub(a) };
-  }
+  async paymentStatus(){ throw err('No payments in the demo.', 404); }
 };
 
 /* ------------------------------------------------------------------ live ranked play
@@ -8036,7 +7910,7 @@ function maybeStartTour(){
   if (lsGet(TOUR_KEY, false)) return;
   const attempt = n => { tourTimer = setTimeout(() => {
     if (!P || view.screen !== 'home' || lsGet(TOUR_KEY, false) || document.querySelector('.tour')) return;
-    if (document.querySelector('.sheet-bg, .pm-bg')){ if (n < 60) attempt(n + 1); return; }   // wait until any open sheet is closed
+    if (document.querySelector('.sheet-bg, .pm-bg, .ceremony')){ if (n < 60) attempt(n + 1); return; }   // wait until any open sheet is closed
     startTour();
   }, n ? 700 : 900); };
   attempt(0);
@@ -8049,10 +7923,11 @@ function tourSteps(){
     jr ? { sel: '#mainCta', title: t('Play a friend'), body: t('Tap here to play a friend. Make a code and send it, or scan theirs. No rating and no points.') }
        : { sel: '#mainCta', title: t('Your main game'), body: t('Tap here to play a ranked match against a real player. Wins earn points, and the top 3 each month win cash prizes.') },
     { sel: '#menub', title: t('More ways to play'), body: t('Open this menu for bots, Play Friends, pass and play on one device, and lessons.') },
+    jr ? null : { sel: '.tab[data-tab="prizes"]', title: t('Monthly prizes'), body: t('Chess and checkers each have their own prize pool. Win ranked games to earn points. The top 3 each month win cash.') },
     { sel: '#homeStats', title: t('Your progress'), body: t('Your rating, results and level show here. Every game you finish earns XP.') },
     { sel: '.tabbar', title: t('Find your way around'), body: jr ? t('Use these tabs to open lessons and your profile.') : t('Use these tabs to open lessons, the monthly prizes and your profile.') },
     { title: t('You are ready!'), body: t('New to the game? Start with the easiest bot or a short lesson.'), final: true }
-  ];
+  ].filter(st => st && (!st.sel || document.querySelector(st.sel)));   // only features this player can see
 }
 function startTour(){
   const steps = tourSteps();
@@ -8096,6 +7971,7 @@ function startTour(){
     lsSet(TOUR_KEY, true);
     document.querySelectorAll('#app .scroll').forEach(el => { try{ el.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){ el.scrollTop = 0; } });
     root.classList.add('out'); setTimeout(() => root.remove(), 200);
+    setTimeout(maybeAnnounceWinners, 700);                 // any new winners show after the tour, never on top of it
   }
   function show(n){
     i = Math.max(0, Math.min(steps.length - 1, n));
@@ -8108,10 +7984,10 @@ function startTour(){
       <div class="tour-dots" aria-hidden="true">${steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="tour-actions">
         ${i > 0 ? `<button class="tbtn" data-t="back">${t('Back')}</button>` : ''}
-        ${st.final ? `<button class="tbtn" data-t="lesson">${t('Lessons')}</button><button class="tbtn go" data-t="bot">${t('Play the easiest bot')}</button>`
+        ${st.final ? `<button class="tbtn go" data-t="bot">${t('Play bot')}</button>`
                    : `<button class="tbtn go" data-t="next">${i === 0 ? t('Start the tour') : t('Next')}</button>`}
       </div>
-      ${st.final ? `<button class="tour-done" data-t="done">${t('Finish')}</button>` : `<button class="tour-done" data-t="skip">${t('Skip tour')}</button>`}`;
+      ${st.final ? `<div class="tour-links"><button class="tour-done" data-t="lesson">${t('Lessons')}</button><button class="tour-done" data-t="done">${t('Finish')}</button></div>` : `<button class="tour-done" data-t="skip">${t('Skip tour')}</button>`}`;
     card.querySelectorAll('[data-t]').forEach(b => b.onclick = e => {
       e.stopPropagation();
       const a = b.dataset.t;
@@ -8246,9 +8122,10 @@ const GATED = new Set(['home', 'ranked', 'pass', 'prizes', 'leaderboard', 'you',
 const JUNIOR_BLOCKED = new Set(['ranked', 'prizes', 'leaderboard']);
 const GUARDIAN_GATED = new Set(['home', 'learn', 'lesson', 'bots', 'game', 'friends', 'pass']);
 const awaitingGuardian = () => !!(P && P.junior && P.guardianRequired && !P.guardianConsented);
-const SCREEN_ALIASES = { wallet: 'pass', buy: 'pass', cashout: 'pass', kyc: 'prizes', leaderboard: 'prizes' };   // old links
+const SCREEN_ALIASES = { wallet: 'pass', buy: 'pass', cashout: 'pass', kyc: 'prizes', leaderboard: 'prizes', wheel: 'home', spin: 'home', tokens: 'home' };   // old links
 function go(name, data){
   name = SCREEN_ALIASES[name] || name;
+  if (!SCREENS[name]) name = P && P.name ? 'home' : 'welcome';            // a screen that no longer exists
   if ((name === 'prizes' || name === 'winners') && !prizesLive()) name = P && P.name ? 'home' : 'welcome';
   if (typeof search !== 'undefined' && search) stopSearch();
   if (heroStop) heroStop();
@@ -8313,8 +8190,7 @@ const legalVars = () => ({ operator: CONFIG.operatorName, support: Policy.suppor
   grace: Rules.CONNECTION.GRACE_S, passBirr: fmt(Rules.PASS.BIRR), passHours: Rules.PASS.HOURS,
   chess1: fmt(Rules.prizeAmounts('chess')[0]), chess2: fmt(Rules.prizeAmounts('chess')[1]), chess3: fmt(Rules.prizeAmounts('chess')[2]),
   checkers1: fmt(Rules.prizeAmounts('checkers')[0]), checkers2: fmt(Rules.prizeAmounts('checkers')[1]), checkers3: fmt(Rules.prizeAmounts('checkers')[2]),
-  minGames: Rules.SEASON.MIN_GAMES, perOpp: Rules.SEASON.PER_OPPONENT_PER_DAY, perDay: Rules.SEASON.COUNTED_PER_DAY,
-  tokenBirr: Rules.WHEEL.TOKEN_BIRR, spinTokens: Rules.WHEEL.SPIN_TOKENS, spinsPerDay: Rules.WHEEL.PAID_PER_DAY });
+  minGames: Rules.SEASON.MIN_GAMES, perOpp: Rules.SEASON.PER_OPPONENT_PER_DAY, perDay: Rules.SEASON.COUNTED_PER_DAY });
 function legalSheet(doc, onBack){
   const D = doc === 'privacy' ? Legal.PRIVACY : Legal.TERMS, L = D[LANG] || D.en, v = legalVars();
   const f = s => esc(Legal.fill(s, v));
@@ -8762,7 +8638,6 @@ SCREENS.home = () => {
           <button class="quick" data-go="bots"><span class="q-ic">${icCopy(MENU_ICONS.bots)}</span><b>${t('Bots')}</b></button>
           <button class="quick" data-go="friends"><span class="q-ic">${icCopy(MENU_ICONS.friends)}</span><b>${t('Friends')}</b></button>
           <button class="quick" data-go="learn"><span class="q-ic">${icCopy(TAB_ICONS.learn)}</span><b>${t('Learn')}</b></button>
-          <button class="quick wheel-quick${P.freeSpin ? ' ready' : ''}" data-go="wheel"><span class="wq-ic">${wheelIcon()}</span><b>${P.freeSpin ? t('Free spin') : t('Wheel')}</b>${P.freeSpin ? '<i class="wq-dot"></i>' : ''}</button>
         </div>
         <button class="more-link" id="morePlay">${ICONS.menu}<span>${t('More')}</span>${ICONS.chev}</button>
       </div>
@@ -10095,10 +9970,8 @@ function paymentDone(r){
       <p>${r.validUntil ? esc(untilText(r.validUntil)) : ''}</p></div>
     <p class="muted center" style="margin-top:14px">${t('Payment of {n} birr confirmed', { n: r.birr || Rules.PASS.BIRR })}</p>
     <div class="stack" style="margin-top:12px">
-      ${r.freeSpin || (P && P.freeSpin) ? `<button class="btn gold spin-cta" id="spin2">🎁 ${t('Spin the free wheel')}</button>` : ''}
-      <button class="btn go" id="done2">♟️ ${next ? t('Continue') : t('Play')}</button>
-      <button class="btn" id="back2">🏠 ${t('Home')}</button></div>`, true);
-  if ($('#spin2')) $('#spin2').onclick = () => { closeSheet(); go('wheel'); };
+      <button class="btn go big-cta" id="done2"><span class="cta-emo" aria-hidden="true">♟️</span> ${next ? t('Continue') : t('Play')}</button>
+      <button class="btn big-cta" id="back2"><span class="cta-emo" aria-hidden="true">🏠</span> ${t('Home')}</button></div>`, true);
   $('#done2').onclick = () => { closeSheet(); go(next || (isJunior() ? 'home' : 'ranked')); };
   $('#back2').onclick = () => { closeSheet(); go('home'); };
 }
@@ -10967,7 +10840,7 @@ function revealPodium(root, list, onDone){
   return () => timers.forEach(clearTimeout);
 }
 function winnersCeremony(w, first){
-  if (!w || !w.games) return;
+  if (!hasWinners(w)) return;
   const lead = Rules.GAMES_PLAYABLE.includes(first) ? first : gameId0();
   const games = Rules.GAMES_PLAYABLE.filter(g => (w.games[g] || []).length).sort((a, b) => (b === lead) - (a === lead));
   if (!games.length) return;
@@ -11026,7 +10899,7 @@ async function latestWinners(){
 function winnersBanner(slot, game){
   if (!slot || !prizesLive()) return;
   latestWinners().then(w => {
-    if (!w || !w.games || !document.body.contains(slot)) return;
+    if (!hasWinners(w) || !document.body.contains(slot)) return;
     const g = Rules.GAMES_PLAYABLE.includes(game) ? game : gameId0(), top = w.games[g] || [];
     if (!top.length) return;
     slot.innerHTML = `<button class="card winners-banner" data-winners="${esc(w.month)}">
@@ -11043,10 +10916,17 @@ function winnersBanner(slot, game){
 }
 /* once a month, signed-in players see the new winners when they open the app */
 const WINNERS_SEEN_KEY = 'ks:winners:seen';
+/* true only when a finished month really has prize winners (the first month after launch has none yet) */
+function hasWinners(w){
+  if (!w || !w.games || !w.month) return false;
+  if (CONFIG.prizesStart && w.month < CONFIG.prizesStart) return false;
+  return Rules.GAMES_PLAYABLE.some(g => (w.games[g] || []).some(x => x && x.name));
+}
 function maybeAnnounceWinners(){
   if (!P || !P.name || !prizesLive()) return;
+  if (!lsGet(TOUR_KEY, false) || document.querySelector('.tour')) return;   // the welcome tour comes first; the tour calls this again when it ends
   latestWinners().then(w => {
-    if (!w || !w.games || lsGet(WINNERS_SEEN_KEY, '') === w.month || view.screen !== 'home' || document.querySelector('.sheet-bg')) return;
+    if (!hasWinners(w) || lsGet(WINNERS_SEEN_KEY, '') === w.month || view.screen !== 'home' || document.querySelector('.sheet-bg, .tour, .ceremony')) return;
     lsSet(WINNERS_SEEN_KEY, w.month);
     winnersCeremony(w);
   }).catch(() => {});
@@ -11096,7 +10976,7 @@ SCREENS.winners = () => {
   const load = month => Backend.winners(month).then(x => {
     if (!$('#wnBody')) return;
     w = x;
-    if (!w || !w.games){ $('#wnBody').innerHTML = `<p class="muted center" style="padding:40px 0">${t('The first winners will be announced when this month ends.')}</p>`; $('#wnMonth').textContent = '–'; return; }
+    if (!hasWinners(w)){ w = null; $('#wnBody').innerHTML = `<p class="muted center" style="padding:40px 0">${t('The first winners will be announced when this month ends.')}</p>`; $('#wnMonth').textContent = '–'; return; }
     view.data.month = w.month;
     $('#wnMonth').textContent = monthLabel(w.month);
     $('#wnPrev').disabled = !w.prev; $('#wnNext').disabled = !w.next;
@@ -11122,188 +11002,7 @@ SCREENS.winners = () => {
 };
 
 
-/* ===== the daily wheel: extra day-pass time =====
-   One free spin with each day pass (same day); adults can buy more with tokens. The server picks every result
-   (LocalBackend in the demo, with the same odds); this screen only shows it. Everything here is pass time, never money. */
-/* the wheel's picture (a flat colour wheel), used wherever the wheel is offered */
-const WHEEL_IMG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAA7Y0lEQVR42u29d5ydV3Uu/Ky991tOmz4qtuQmucoNWxjshEgiCZ9NicFmJhA6CQ4QcpOQcJ18CRlNuAnfF5KPC6RhuBBw4OPOEMDGAWMbS3KI4yJjy0iyXGRZllVmRtNOfdve6/7xvmf6KTOSrHF+HP32TzOnzTnvXmvtZz2rEZbxjfsgsHWTAFYw0aCe9/juS+xyi9VtQZ1JbFayobUkeJUQoouZuw3QDkYbEVIAu2ByGOwCsAESBBYMgIg0gzWBfGb2CeRBsAemIjMmAR4jwjAzjgspXgq1PiJIHrOFOIIzHx0jAs/7bNs2KWxewcCgWejx5XKjZbnxDAH00MxN56OXZ8DyYs3iSmKzgRmXgHGWAa0Co9VyBUECEMlXMgwwksWAiX9mBpi5+nfiC0AAgUAEQCRXhWjGz8nvnLxvxAhDDsCYEBJHjcFBYjxJNj0pWe/B6tZniHZE09+nRy5XQaDlt/k9srrxfPBVZ2gl3gjgBoCvkZLWIC3jTx0xEMaboTXDmOp2J7tLAJho+ufp70o0/3szwLO2h2b8TjzjMSIAJCVISAIUARYBkgDNCAuahcAzxPTvRtH3leb76MzHylXBJoL5uQDU0XwiGH7m6nWmlT4BY3pEWnbAAPANQp+ZwSbRRapuxkIb+jJ8Vp4hO1VbQ4JISkcALsXC6fN+ML4sR8Iv0JVPlpabENBy23x//6verTLi70VatHDBIIyMjs00VY3ysr4lloRBbNhA2K4QyEiYkt4dlfAbzrrHfsbcJ4j6zc8FYGrz4wsSHrp6s0rRNg4YUWgigOTp0O6TLNgGYG21KksX9UvSi67GuidHksPktGOCZaJRe2MlZ/M7UMRRaEIiUq/0zU82WRCRFU5GgWxVa0LLujne+E1yOXy+ZWVSDXMVrr3iN37Ba20YQmhreX2o5aQtQn4LDDETsf9XuDGDSZCMCtqXTD+I791hfi4AU2ZyUHMfhFrz2HeifPSQlZWSmfV/IRHQqlUSNL5EZz3+XOzq4ucgcCH/P3jxVb+kXLlD+0aDIf8raL+0iI3hSaWsi7Hy4eHEdf25BZhnBbhH2mc9/kBUNt9ROSmN+S9gBZiNyErB2vw1rXp4COhZVjzAssIAg4MAM8hS4v/WZeNLRbM4uFeiCyhTQkQT0QujtvkCc58ABs3PQWCNW2/voAZ6BK3Z+bT2zT/JFiWY2byS1V84gsjwn69e/WQJ2EvLLR6w/Ji1rYPc1wcRpNo/HRZ4XDlSJqGcV9jWs7aySoYTepc8/upvMUOQGNTLzzdddgLA/Jp3fc7Krbp/yCod+IRw54Vp8MoggIiM1hH8od+mjbeFQJ9iw8vOvVUvc4BfYDsENm8GsN1gJh/OoL7t2yQRRQD8L+Z3XnSbSl3Tk/9jbuUDQpMDesXIAQEcENNZRp73/vd5+Yk80Z8/BfSDt/UpbO7XM48C7oMANokqP0D9L5/Fo5fJHhIwKEC9ek7khEDgAR6Qvcljnzu+a43KOJ8gNr+F1Ir02aN38BtLf0MhZUCvpJOAGWh7A1TLWuigVCbQV4T2/5rSnzw00+3l6UyD6Zf2QGIAL0v+wKkXAB6Q1Y13jn71HB2aN5FjnSvy+X/yz//Yc7fwTus22hj+7jM/cC4+49z/Biluddx0Z6WYBxuttXDkTYWtWBvuQkjpV4AQEMA+4F4I5K4Da08LKaVMudCBPwam/1e+eOhzdMEXfN55i0Ubbwsnblm/zrHUR3yjD7IR32//4tMvVAWBBqFfqQJA4AEB6tXuz/5+rW5P/ymY34WUnUXGBY6N7w1HH70SG28LPz+++/VWyvqM7aSv8ipF6DCKCJBETAGlsTZ8EjcV+mDIBpb9McDxydp+AyAyAEw1d0ArJRQ5LkzoPWF88wkr9yf3MaDGP3zBE+1ptSEKDSqRKRDhG5Nl/Vdr/nn/Ie6BxCAMnaIvTqfO5AMgYuuFL78HSv4tMk43JssAcwRAc2vaaZ30P/WFFa/DpE2fFETwS+UIgIxD/9UPaOBTBm8s/S0u8u9HQFmIZWsFEu1PXwlkXhX/POMSMzMDpK2MrRAZGOX+j/zHb9MtUdg3HhgfzFIIUm22RDk0IwH44x3/+My/cBIeOxVCcPK9gL4+ASIGCNbBL38OWffrYO7GeDGCYUacROVgosSBoz55yNGfJC+AVyyZOARMNPeiStZ41L0ZAeUgoJdxeqUGZAuQuhDgcJ5+ERERQYUF32hmiMnxP7PAfeOeZiI4RKQMg8e8KNJAd07J28d/+4LPVTe/r+/k7xeddJRP/QYHvuoqqb9FLZkbk42XELM3VoDgm9Bc6azgj7ZcIiqISNT4OAIaFWrF5vKXcbU3gIBal6EgJNqffS2Qunie9mN23BtI2Sj/4906eORZIbIuwfDcp7Ag6A5Xqgk/umOiErzj3K8d9LgP4mR6CeLkan4/Y+cX00qauyiXvhHjxRCAmrv5iE9G2EKJJ4IR+XhwnDJkwdSwcAYCFlfwmPtrKIrVUAiWWcSYAI4A1Q246wAO6m4+ZRxEjz+P8LH9UmTmbz7i5GYCoEa9KGxz1I3tKfuuw7esTqMfzCfREoiTduZvBbC7z1Ir1Hcpl/pljJdCAFajCydAuKP8AkocQtb09AkKAQqiG4+5N0Kwtww5LAbSlwJk1QaqDEASuOTDu+MRQIgmRIusUS8KW2z5y2nKfRe3XK2St6LlIQAMwvatEtRvVGbN7dSSfgMmSiEIVuOXMiySOBIVcW/lMFKkapJ+BhIOl/Az51dxXJ0PxRXwshACijXePgNwzqqv/WxAKQf+fbugD46AHGsqi72REIz5Omxz5RvGKX879cNs37RJngwhOAlXsE9iS39k7b/tM9SR7U3MvtW8/DAUKfy4/BJejIpwSNYUAgGDgDJ42H07aNlgAAYggfRlDYkhcizoF0fg37MLlHKARcS5qpag3VW/PnzLBZ/ZsmNHhL4Tz5cQJwj6FKg/sp75hw+iLfNHGCtGi9n86ctHqHCI75VfgKhD+BoIOFzCs/Z1OGhdBYtLp9kKJNrvngtYKxdE/rO+qBDw7ngEXPLiQhJe7F8ja8yLog5X/tHwh9Z/kPoRcd+J0flLv3oDPRLUH6nn/mkjsul/QMnTYF6SRBowbLKwyz+Onf4I6gHC2GYIPOL2QpN1mplBBsgFUhvqa7MxoIyDcOdzCB97HpRxsBDwaxJuyWKodVrJfxi55cKN1I+Ie5ZuCcSSQV/PJYxnbm+Bpb4JQQ5CTSA6oTNJUAwICyaoCQgZAg6Xcci6DE/bvwTFJZjTkjmWaH/qfEC1A4gW1n4GICW44MG741FAihOic4hAoQYJQY4S/M3jv7u+BZeAeYlu0dIEoAr6VPnvqSV9Pkp+BEHixHSJYUFiKCrhnspLdQEhgyA5xKPuzfBFKySi0yAAGhBZIHVR7ALWBX42/HufgD50vGngV19RIEqhjlpteT58+jvqh9m+dWl1BmJJwZ0t/ZF14LZ3Umvm3ZgoRRCkmmGbqCmvQOH+ymEciApwawBCBsGChxF5Dp50boB82a1A4venLo6FoBYgrQK/F4bh3/ckKL044NfAWqpxL4paHfWe4d8+/51b+ncs6SgQi2b6tu7h1FNfPgNSfgGV0DRCYQQgSrYxbPDlucoQssb3Si80wA0CDlfwU+ctyIszoeC/TORQ/I2gOmLzX8/tS2y2972HwRW/OeDH1Tp204wHLrzIGJvoC8O3XLR66yWLJ4kWaQE2EPr7TWiZzyPrdsIPGFT7PQiEgA3OUzm8JX0WNtgd0A22KQaECruDUTzi1QOEBIkQRdGFx9y3QrD/8pFDbBLSp0500jAo7SB45FmETxyItb8R8GMD0boC8owLILLtgNF1hYsIwtOGs7bsBOvP9/fDYG8PnRoBGIjj+vbzt91IrambMVHSEELW05OQNVbIFK51VqJV2LjS7kSOrIZCAMSlwneWD2LSBFA1AGFMDhWxx/kVDKsLobh8it1Cil09azXgnF1b+xmAEjD5Crw7HwUp2UDzKfYUUjmI9lUg5UB0rgG52YZCIIjkhB/pVke+fezDF/4aDQ7qxRwFonnUv4dx9OsZQ+KzCKuJLPU0GbBJ4lp3BQCGYcawrqDMUV1fv3r9LEiM6BJ+WDkEtw4gJBgElMIjbs/LlDJGsfbXu3RsQK4N/+6fwhwZAxoCPwaEgGhblXQziUGl6FwDSNkYNDJRZJiZzf88+u7LM7hkuvnJSbIAgwLUb6xy5VZqS58LL9D1TT8QscFVTic6hAMDIIDBI8FwE9o/fRRYpLCjcgT7ozxckgseBbFbWMRz9mvxgr3xFJJDidvnnBXTvrVIH8Mg14Z+/hiCbbtj069NA+3XEC2dICcdHy9CAaxBtgvRthrgxkdBJTK63VXnqnTlVuqHQU9zF0E0BfzQY5yjXz0HlvpDFCoGoLqmP2CDs1QWF1ht8FjDIoFH/RFM6NrmfOEPRwhY47sJIKQGVuNhtwca9ikihzgO9KQvRd0s9eRDet99GOyF0z2L6uEJy4VoWTFl7rlSmBaMXAco0zplFepIgcz72liC/nD8ty88B4MwzQDCxgIwuIFAxLoU/A9k3TQiXbd82wBwSeJqpwuaDRyS2B/msT/Mwya5KCNtwHBI4algFP/pDSNdAxBy4hG8pDZgn7P5FJBDVcp3PaC6avv9xsTA76GnET55EJS2GwA/AthAtq0EhIw7RoQ+9NABcGkyvo8NZPtqQKq6gkcAhYY5Z8t0aMynCGDsbWxsRUPg19trrANffhW51jswWTGg+tofscFldgfahA0GUDQhfhqMQhItKZ+PwRAk8f3yQUwYHwqiBkNIUBzgUfcmeNTemByiOauBKEJkkkSPqHYWsJLgiRK8O3eCLNUE8ItA6VZQti0x84AZPwqAoSeOAZEfP9VyIFpXAsY0AQi1cRW9c/yj519JgzADDQChaGoPjNmKlC3BtcU5Rv2MbuniQqsVfmL6Hw9GUTL1Yv2Ng0UWBEZ1GT8oH2pADvkYlWdjl/vGaXKousFiqlsYYAiICBzGCxEBM1pPzWoPBwJMGKd5yZaE9KGFSR/XhvfDn8IcGwcc1QTwkxDtCfATElwcj82/VEAUQI8PxVbAaIhcJ8jJTAlKvR5FKSVkGGErAO65pI+XlhIWp3Mbtf+LG8m1H0IQ1RWYKuHzK+4ZWKXSIAAvRWXc7x2GVUNrlyIOH2+9AudZLfASb2K+vZCwUcE7CrciZ4ahtQWEAAIGIgPSGmQ0iPX0BhGBSYKFBEsJKAHYFOd2CA2oHNB6fe2vbxjkWogODKP0N99r5CBNab9oWxULgNGA0YiO7gd0WG1+BrCGXHEOKNUSfzuvCD10oIn3h7EFwdN4TfdtTz/GPRC10svrWIAeTvTlj+HaYqq7Yh3C5xyVxRkqg4gZETMeD46DTlI1lAAhZIPvlV6AqRn5ICjSKKADO/mNEGNl4HgAa3QcVmEUyiuCtURAHSipc1GwL0LBvggldS4C6gBrCeUVYRVGYY2Og4774LEAzBcAcGpfLQLYcMz4+VETwE8DdgqipSsGd0JCTw7HJn8qpBJfbjMxFANFjnmCGBDW9woMM6cUCcDcCoAH0YPFlYYNDEgQafvAly5mJd+CfJnrnf0xeydxmdWBiBk2CewOxjGmfdh0crS/CgifDsfwoH8Mm90zUORwygoQEYxh+BUf7BWwU1+NS6M16OIJDGW2YNK5DAXrAlTkGQhlGzQ5U/0nCBqSfVh6Ail9BLnwGbT5T6LV3wVHM7jcDh1OgFM2KKPiiF71NDQGlE0h2L4b0e4Xmwj1xkeNbFs55eOzVwQXxmJzP/NqkQT7ZZjCKETrCsAYyNYViMr5unhKEMnJwLAt6cb8xy64qOXvBvfVSiZdWAB6pvLYP4asa2G8GIEWDvhQwvFfYrejQzoI2KBgIuwNx6FOcm0TgyFJ4q7yi7jM7kSGFAzFB3fo+QjLHqIohCAgpdrweNdfISdyyKvzwCRB0BAcgVgnrmLSMhYWQnIQWO0o2OdjKPV6CI6Qig6h0zyP1XwQ7dEBUL6CqJwCsk4sCAxASZixAvy7doLsJoFfpm1ak0nAjB+bioTMfgOOH8+PQKRbY2xgp0C5DvDkSMwX1IyYss5ayhrz9O8A+N2YIh5sAgMwE4gY+77YZdniGViyHWHEtWL9DMAigRtSa5AmBUUCj/gj2BuMnzTtn5dOziE2uWfiva0XohB4iEoeQt8HE9Ams1gpO9Eq0jDkwIAh2as28pxDQ9Esc1vtEFt9riEHGhYE++gwB3FO9DC6omfBLKHdFChngVozqNy+Df69u0DZVILU6wf01ap1gHIAQTD5UZjRl+psZoIXWrshOs6M31+HiI4+V5cgYoAtQRQaM+aV5QVrbt83ulAdolgw1g9AOaIHbZl2BJGutfkEQsQG61ULWoQNAJgwAZ4L81CnYPNnMoQ/CYawuzAMka+g4lfgSBvr7TW4wDobbSIb2zquQLKfNB6TCUO4kO83fd/M5xIHsLgIgQij8jz81H4HdjlvR0W2wSrngbJB+MQBBP/+VBLsaYbx6wbsVLxFUQgzOZyc+1zXWzDFcSCoTLuF2Y66biEBFGij2x3VkUrrtwMA+ubnDMwXgM1bNQCQ4fchjOqyqgYMV0icb7UiYgOLBPYFEwhZQyVs0WJXk7X3oHKA7w49hXHtYZXVgYvtc9EpWqFhEE0ddSfacY6mhEaxD4kAR+WleNh5P464r4IqjOHYNx9EMTAQTQA/stOzgd/EMBAFM4BfHeHREUz+eJxKbgwo1w5Iqy4WICKEhplB7wMAbN2h6wsAswARW4e+dDlsuRFlH7Vo3yrpc67MoUVYIBCGtYd94QQYgMcaAZt5K5y5wIhmLN2MzSCCLIewKyEORgUoyuEi6yxICETQixKkxWa/x1xDGSFsPJl5O3Yd34jg0DGUmVAI67L1sSK3r4w3myS4UgAXFwB+9axAeXLKCpDlQjTwCAiQpdBAEa4Z/fBFlxLNzxeYA+y2CgAGkbkJbRlZD/xVz/51Vgt04pZ5rLHeaoEAwYCTFffnNwmIMwmNY5KSWU6eAzACNlPRwprnZyUEKj4iYvxZ2yb8krsOJQ4g4o7/L0MaqIAgA/gFHLnwZrS8X6L7X/4EpYBBtkJG8Rz+Jzb9lGmN/fkq8JsYqgH8GliBwhhE55mxW5jtAIrjdV/PzLrFUWrM1zcB2B03ophuUkkLAEBYB257BGl3I8qeXsgCVJH/WpXF5tTqqUwfCZo++6tDGRYQnCqi5xk4vErC7fSP49lwEtZcDEEE6UeQRR8+NP6k/ZfwpvQFmDBebYE51YFh1tDZTmT/81/R/fX/DmM5aLEJKTEbVsJEEC1dEF1r4287MQw9drguiq9JN0sJtfr8qdiBHjkILuVrWhIGdMYiWQrNo51ffPY14NlNqsXswk5i5+AXzwOJy1EJ0MThBAUBlxRckrOBH8Xt/GnmSmLIoiosIFggKAgoCGSFhbUqO/9rEECRhioFKHGAj7RegzelL8C4qZy2zY/D8BIifxzFa2/G2E23QlaKKESEcFYwfhrEmbEjMBND0JNDSVnYYgsDRAwci+OAsuLfG7+FqMRQ7orJj5x/7txjYNq8b4eIaQ31C8i5NiZLuhb5E9d4CxzRJezwjqJDOFMumkjGr4hkswkEQTN+roLDGfdR8toJw9gXTsyvJWXALkcoGg9vyVyMd2Yvw7jxIJcS92c2TGTilAma1iwiUIyBFvemUkEURjH5y78J+8izyP77t5BvaUOHmu8RxGYfibbS0iIjQsLkRwCjwSaKYwd1hIkAMsy6zZb2uGd+AcDzM48BtQCPeF2yQ9xEpUoc6m22Bj0RjmnHa/rUFiDoBCPMChwl574feFhnd+GjLdegbMLFaj4n/QaFk0oJ23YESQFO3DYSAqwNgsCHX6nE4aJYEKhZzSSvhLG33QrnhV2Qx/ajnEkhI+fgAaHm8Q5L7kA5ORx/vCYKTMFgIgIJvg7A7QsTQQkBZD3/pQeRca6tdf4vvLm06C+2EDagGQG7qfc3DCvvwTchPt35BlzrrEWB48KR5vI3jSEhRKalBYHvIwqCpxnYyWz2CdBo4s52EomLCLRRWepC202hlJ+cem1zBIWGSbcivXsbVv7ThwHbRYfdOCxw4q0dmrrmOmMJWQz1g11ffPYXZhJCahb7d/iLaQ74bAp1DHep2Y3kU/N1iGD5EUqRh1/JnI9r3bVTVUNNbr5OZbMy9ANTKRX/f0H0pfbDnQ9u3EjhQs/fuZOtybPGr62UCrdIKd9ppdOiUixqqpP8Oq3dEqI8ifKlm1G66nqkH/k+SqoVrdKcouI1XtQ4ntAwiOnsw7esTtNtR8tVIUhs0lYCwG7Z6tRSt9fPYXsZUbYxYD9EStr49eyl0GyaNvzMrHPt7bJSKu0MQ/N716/pfHAq1sUsu+eY9xGANxKFAB4A8MA9x47/HYLg87n29lcXJiY0UWNrCCKQ1si//gNIP3k//FAjknT6i9gJ0IbB4A7HyXQAKFdN7qzPZiw/B8CJixLotM9aUb5GJfLxWnctLrK6UanHEcy+Rbm2dlnKF273J0Z+8fo1nQ8ysxwYGJBgpl4ivYUomrl6iTSYaWBgQA4wyzes6npo987/fF25UPh6rq1NJsV/jbGAX4J39hWobNgErhThGQGi5TCNBQCRjYhysc7HF1LVNsh82hstUqAhiPCG1PrmNd8YnWtvV6VC/qu/urrzg2CmAWZJRLoJoePepM5rgFn2AgGI3nfvsRGdbW39QGF8vLnjgIDiNTci9fiP4GtGejk1MwkWooK3Jh4NWRMAV+KrzafVZAnNCKIAa6w2XG6vbE77mXU61yJLk5MPjj/w4w8NDAzIPoB6m9n8ObdeIt0H0MDAgBx/YNuHSvn8g+lcTqLRJBMhIPwKvHVXI1p5LiLfR8SnfwgSEUDMHrticsaWJwLQ388AUDlr3TCDhmFbBqAIDCOmfPqTu+r/E1ChQWg0rnBWoU2mZgR4ah/6QkqKwqAcGXywtzfuTtpPtGRAU31tb2+vjjR/MAyCipCS6mVHxQduCJ3rgL9+IxB6CCCm07yq8y6bXmKJK359wsJHtiDDRMe6ulYNM0D9SXLItGPKAxK0JeIDX76dsu6fQ5BgMPxy+QR8V1rkY9MsgdQRQIzL7JXNYmKdaWlRk8fHvnTDWSuf3sastsSNp3FiMwx6dfJeT9/94rEvtXZ1/rf8+HhEDRttE7x1VyPzwDcRRhpQOrmEPONyzkn+4LlXmhemgxup+oxbxnUEIIRrEbxK9C9UrSJOcgQX3CHn0Je3RExtF+v2C68RZ306MhE0GBpm1v9mzn2zf5/5vPmvm7uqr5/6PV8EtMHfdF2P86x2+BzVC/ZwQjeHkuSGzSta91c7tp+k3v8CAN87MrJesNrNxliJEaBaxR5sp2Affhqrv/ABKAI60nZM2iT8ElU1VYg5mk4xATv1WLxIyOnniAXum/X8+H4pJcKje/9YjB58Rgsx0faPT2+fmxBCtTJFDYD7nwuuPpz1dgblcpUZq+u386zkrdr3VyOAPPUPSZQw+dloFCbHYQuJK7tXN04tY9apXE6W8vkHrl+zclNfX5/o7z+5o1mr7/mjl4YeSLe0vK5SLNQnyoggwgDnbfsWHK+E1lwOQsw4CmjOcTB13yzadAGyDY2zguNIq0k5tiinOjZmXv/mxxZVF3Az77bBA/IJcXRNRWgUKeQiAsxchWTNvK80tUKUZ6wKQngI4SGCjwhBkrRhZgiKTIJCFinYLJBihRbpQDaRV8gAK2VBkNgBAJu3bj3puLv6niTVdmVZaDjLiBnGsqGz7YC0YaQFkirRzhnqwyZJCw/j5JCp5QNhvDj0waEHDivxCsr1V/wchvaBof1ruAeS+3rspgWgBxs0qFfbUjqCBATjJIM+LJDRP80qajaI2IAICzUZXTjgoTVI8B4A2HwKXJjqe7LWe02kZ+hnHQEQElpZYB3BTDV84Drf4iQCwuljwqFBaGzoab4uYM/27ZScrNbp8F8oCafKhIZvwgKQ1hFMpEeAhXJfT/w2OI02hrWOmuvUSQQjLeB0edVEqDbs3L5nDy26NIxg6JUww5WSrCOS8pR3jyTJelEtuU73BeT6WygaDD3Tp5MPrLrb1ASDJ6UEE7Wcek6VWqWUTYXLAUBofZr7GJpoCUOjNgPMZPa/5HMzkxu5cYSKF6PNCfALjWnqdczMUikI5vVgpu5ToHfdAIGZaGh0nVQKzMx12yISgYyGCP1pIa6mjfPLYC046TkP+PWOK7VQ2/etm6H7idg5dHRcMEMJsWBSx9zPPPt6UO3vtQCCmuI3iMAEaKVid7QZc0sENgwmuhZEnx0Z4JNuuEYGBxm9vcyHh69jw00VgAodQZkIwnUgXTsur2jChautQbzAU3m+ElZ3XAjYKXecAOatWzUDgua4xwt+mk1f/apbXLPGecOKtRu7W3L3RUHAJsZmcTYvMwwnvnv1Z469eDPj97lLc5IhzAw967E5zzeM0uQEiBnvv2IDOlIuIlNbEJiZLdumMAyP2746f/M5bZNJXjyfpKOIAGD7xERrUA6fs2y7MwwCplomgBlsWbBGhrD2s5+CYo3WbBYk4wweqvIBQsQZI9X7RPU+ARIJ6p9739Rrk8asM36vvicRgYnYshQFo2O/HN75H4/tOvNMf8vXvubVtgBxMwi94Tt3v3nMTn1W573W7xcO2pYQYI43nxGnOE3/P31OT90/n9lcOG2E51vCmZdTehUEfoAjhRJWZjIIdVizEy0RUej7Otfe0VWYnOglotu2bWPVVAi3idv27dvlli1boh8eOvbrrR0dnQ2jgsxgy4Z16EXop54BUmlEieIshsad6k8w5/eYN5pJIs38HdVkXCoDQKS/A4uDV48emRy+4Zf/YMUPf3zXQE+P7B2Mp5hOg8A9exjMBEP9wnHWE1E3k2z1Io1Aa4TaIDKx5k6V1Sf9fQURlCBYQsAWArYUsJWAowQcJeEoBUcpuEohVV2WQnrOmn7Mgms7EAQcmMg3lVZFRBR4FSbgj+88fDg9MjLIVc09Ue0fGRnhOw8fTispbw08r7bmz+n65Ty7DyQIluuAHBvkOqBUjVV9zsxl2yDbml6WFXceUWpa82eeB1oDkQbCCByEQBBCAq0C6E5LtZ6AfgZozyWDPPsISFLCLvrOdzoFZ54lIVqhdVXcXn5HhggiiuAXCljX0YY/eu3ViJrAAmyMbmnvkJPjY5+9fs3Kj+9ktpIsnyXfqu/xo5eGPtvS3vH7+fGxxjkBzGCpsLrvE3Ce3otsOgP7NI1BrxpqRYTImEnHqPVt99wzVk0JS/IBthIAWFGqC+BcUiJ2ejZ/BotmWwovTuZxKF+EI2XjQJgQspif0Ols9g9+dOjYuzcShTuZraVYAmam6ub/4NCxd6eyud8v5icab74xYMeFc3A/7AP7QY4Lxadv+HH1UDDxnuYCqbsSsE8zjoCtAIBQCosYErwMhjMKgrAsVMIIO48OQQnR1AxpY1gEnmfsVOqf7zk8/M6qBWBmiWYEgZk4mXuwkSj84eHhd6ZSqX8OvIoxhkUzwsuWhcyDD4DKJVhSLZvpRgQIbYy1ABG0NckI0hUQhbFxOP1CYJQFRyk8euQYRssVqGaGLBGRjiKKokg4qdQ37xka/dTgnj0WEWkQ8bZt29QAs2Rm0ZcsZhYDzHLbtm0KRExEenDPHuu+ofG/SKVS39RRJHQUUcOznxmwbajhY8j8ZAfYTcFhs4zYUkQpJZIa8/75GOCyb9zVblzrOZKyg6PaTSFeTiwgK2UUyxXcdPH5eNuF65EPgqTlXGNyiIg429oq/ErlMdbm0ytG2r5/6aUUNDrzJ4cn3kKC/tRNp68qTk6a+K2a+KNaw7S2of0bX0XbN74C2dKKlmWgSAywRUSRMaOWk1vffscdE7PTwhN/+WfPPDp5yeXXHhZSdbCOeBkw2TCWDdcKcf8Lh/CaM1ehM5VCqHVD2Uw2jAoT4zqVzl5Nlvj2kc7RZ350ZOQHBPp3Nvp5JfR4BYBlZDsJeR6DXzd+bPR6N52+yBiDwsS4JhKyKT1gBrsurEMH0fKDO8CpNFIJcOV6rl5D2pRPCpFhSUkR8+G2K6/M4447pqoK5/EA9O2795GlLuMAhproI1glo06JrWAGKwVl25gsl/Hdp/fjw1ddjkDrRTSTELJSLhkAcFKpCxzXvUBH0e9XSiVoFhUbAElKpTIZSKXgex7KxaKpvnZxn9VCxze/CjExBivXMh/5M8+o559BhNASueBmmMVYGYwtSJQj3kf9/YZ7eiQlPMCUAGzq7qYd8cd6GCR60IT+MzMsKeK+PdqcsBDEo4Vptt/PDG07yEQRHj58FBd3deD1Z69F3g8gBTXbUUQAQFCpGL9SMTGbTVIIkYqBo0G5UNAMcJyCsMgC0SiCaWtHyw/vRObft8Fkc0jPNf3MgFIQLW0xa8c8jbOqP1e1iRPajTH18/zHAQ5DIIoaCgEn2ZZM9DAAYHiY5jGBO0ZGOIEDPzFeBYT6LUYZgKskzsqkoYTAS6UyJoOwqQyeWu+XUQoGDC+aI0xCwDgOXGMwsPcZrMllsa69DaUwbAoPzDQHM62a1nGwk2KXVy5JfrWGybXA2fszdHz1n6AdF9l4kuA87ZcdnaD2jsaNpOrw/7P/dgR9+DA48BsJgSzpiFnwTwBgcMWKBfoD9PYaAAgz+gkThAfJtqlWd2JKtNWVEnZSmtzlOhBL2HwCoJnRalk4L5fBudkMspacHQRKqFVhOwiiCLf99GcYKpWQViqxGkvFmNQcuKuz+ZzOwDp6GCv/9i+BwIerLLg1to1nanGzF2duVtBMi2HF7GIDj824QlCgzcFV2t4FAD2Dg2ahfADuYZbPvfGNPgm6RzhOtaR64dk+RCiGEQITl9q7UsYavMj5ZQaAJQRWphxoZkgi2HKBruLMMI4Dx3EwWi7jC48+gePlClJxaPY01C1qmEwWavgYVv7lJyFGhqDcFDK12AohYEaPwxw7AnN8JF6jx+M1NgozNgYzPgYzMQ4zORGv/CQ4nwcX8uBiIV4ztT0MYMrlutrPgElJyQDdS3ff7XNPz6zJRbPDwYOD1dzd73AUfageCBQAAmOQD0J0ug4YQIdjoRCGi4r9a2asSrmIg04MT2tMBkFNa6KdFFwAxwpF/M3Dj+FjV1+B1a05hGH08nitifZF6SzcA89hxV//BeTQUch0prHLxwwzOTE/hEtNAECKx8rIM9cAthML1OQEEAZxA8laf5tZBMYQJP1rw4ygwfgYoBad32Eq5RfJtkWtY6BqBcaDMAkQMbKWQtZq3gpoZmSUQodjxY2miDDs+QgN1+1Krd0ULMdBqeLDeeoY1EgRrJJs21NoDYgNWEho20H7oWdx3oN3Q42PQrlptDRr+aSMN0wmQR2V/CxlvER1ieklk5a2mSwok50K/HB+MmkTwzW135VSFCN9cEVXuAMAYYb5XygljDdt2yYf6u2tMNH/Fo6LWsdA9cUVrZEPQoikB1CnYzftvRKAla4DAkESoRCGmAzChnUAkghl18U7O87EOrJgnh2Cu/84KNJgSzZXQbOYrKrkEkS2CxX6WPv4T7D2oR9DtLci+9pXIxeGzeOfKcRfY83Ij56d+cEQbe1TXUFMsQD2/UYdQkxaSoB4gL62w9u2aZNs2Cl0x+bNScsv9c+6Uo7q1cVXrcBoEEwlc+QshVwDK1A1/e2OjUzyXMOMoYrfsC5ZACgZjSvtNN7WfgZ0KgUpJeTQJNzdR2AdzSeFAtMWgQ0vTiBmvIalQGS7IDbo2r8H6x74PtpfeArGdpAlga4rLoVacwZMEOKU1YEbA0pnQJlMUkdgYCYmGlo8AmQ+iiLD+GcA2Fzd27pJoUSmj1nsfeuv7EUU3ifSaWLUntUuAFQijYmgqgWELteZ35R27kQxIdDtOjAJ8Dvu+6ho3bAOwACwiPC+TDckGLbtoiXbApVywYGG9fwI3D1HYB2ZBPkRyFZQGRvCVlONUdjwgit2mAkieQ05FuxKCSuefRLrHvg3nLHrPyC9MmQqg/ZUCimlYIjgvOZqkBKn7vghgujonAaThTzge3W1n5l1TikKjbnvjLvv38t9ffPSwWomhe4dHExSysTnYfj6av/AetM+R/0ArXZcRpBRCq2WjfEgmGfOq9rfPQf4jXpBQw5BgjDJEW5KdeIKK4NJjiBBEFIil84hsAJ4voeoHMA5NIbnf/AUKlKgbcMqpNa2wW5PQaQsSCXma6thGG1gKiEqQxVUDo1j7KlRrCgewSVrh+CzBUplkLMUXKkASoiaIIQ6cxWsSy5C8MRuUGrpk8EXBH5ag1paQal0zB8YAzM+1lD7GSADhiB8Pt7UvbS4PNS+PtGzYQPtptxOlUpfYXzPoAY5FLeNjdH8ikSrA2PwfLE06zNWNz9jKZyTTcNwfJ6/mJBI9c5+AhCC0SEU/mf7OciRRDS393cyM4BJY+TwGJ6872mw1vHIH1fBbkvBakvBanUh0zZEghdMqKFLAcK8h3CigmCiAuMlJt2ycP3VFZzTZUCsIMSc6nCOs3/YD1D61++Dy+XmZv0tplPK2rMBy4oLTcZGYY4P128yyazTSoliFO1amevciEsGeaFZAXXSwoGerVtpkEhf8u27P0NKfoO92sHBKSzg+2i1LVhEcKVEl+PgWMWb2lhONmml68Ql4ATkgxD5JoBf3Cbe4F3pLnQLC/lE++fXETAsy8b4gRJcKwORBiITQWuNYKwMf7gIrubn8cyqrKSZpRIQSsHK2VBCIoosHDjq4sKVkwgizOcciABtIHIZOK++EpUfPwCS8uQEcE0E0bUCsJPpY1EAMzHesMlkPLiUSLD463iSaI+sVS9VUwAGiTT6+kTqnK5B74Xjfyod92Lje6ZWI0UBIDSMEc/HmnQKmhmdjo18EKKiNSQRImZ0OQ4ySsVZwQCGvOaAX5E1NtoZ/GqqFUXWC3YKY2ZYtsTIixM4fmgSlm3F0zmEBRYMtqa7Fc/dyGon05mVjAAgLcbB4zYOjNg4b4UPP1zgNBQE9gLYF56P8NnnER06DLLtE7MCbEBuKkb+xgBCQI+Mxtx/nQbTzGzSSonJMNyz4vjktxkQ1cDPoiuDerZupcc2bgxB9ClSiriOknLink34AQphNJUsujLlosopO0Kg27WnGL/jng+vSeDnkMD7Mt1xUKNOe/QoYhzafWxWR+IqN0cgSCgoWLDInrUULMipJveY8zrgiQNphJrqAP04JBoDQnVSjgDR1T3d6aNUAufzzbSYZSsObnyKHnssRE/P0kvDYivA4hI9ORgViz+VbkrW8wiqgjDkeVO5/1lLodN1EBqDbteZKjKpaI1RvzngV2SNN6facKmVRpn1gh+amaFsieHnxzA5XIKyFs5s4wb/FnLbLcUYmrTw7FEXzrxu4DOKU4IQavVK2JdeDPaDJXaJTAZLtLWB0onbxwwzOtJUa7yMUnIyjB7bnu34Nvf11dX+puYG9mwYpMHeXi0E/rgpoosI5UjjuB97AIYZXY6Nla6LVtuK+QEiDFX8howhAfBhsFY66E13osymZqMoEgJBJcKhvUOQqrn8wcXclGTsOphGORC191XEQuC86nLI9tY4RXux3ABrkONCdHYlpl/BjI+BPa9h726a2gP+k97BQV0L+S9KAAZ7e3XPwIDcffP19+pS+S6VyUiu0ymrehQc93yUIj11FKxKOVOPTQYhCmHj0HE8O5jxrkwXOoWFEAs3imRmKEvgyDMjKE94EFI0HXAzhhsGk5jjQWHjRYk9L6Vg17ICAKANKJOG/eqrwNESCkNJQKxYOdUuhr1y7PY1MP2GWbfYlixG0V1dP7z/3oEZSR8nPD18cE8Pg5mUUn9oPM8jpRqyvYYZRyuVqXCtmeEuDnt+XL7UYPOLrPEaO4vXuy01gV/cQFugkvdxZN8IpCWaiw4yQIKQbXPhpKymhMBWjD2HUpgoS9SUMUFg34d9wTqoc9aCg6B5K2AMRGfXtM/PDDM83BBPJDl/qETak8x/xAD1XHIJn7zx8f1kegYhnrzpV5/hIPqMTKfrWoGZR8FQxZ9K2pgF/JoYDpUigfdmuup6CQyGVAIv7R2GXw7RbG9nBiPTnkK2I41cdwaW3TisLAVQ8gWePJiGktwIi8F9zdUgy2oOEDIDlgXR2hZvvlIwo8fBXqWZjB/dYlnSM+Zvun+07Wn09CzI+i1dAAAM9sD0MYscWj6tC4Wnpesq1AkUVc39aBBgLGEEC2G0KOD3a6l2XGylk7O/xrxmJZE/XsKx/aNQtmw+N4CrTb7jYejpNrepdquOYjxz1MVw3oJVFxBGkCu7YV92SRK0oaZYP67ERJKZnJjh89cFfiYjpRoPw6fDXPmvuK9PzI34nRQBABHvHRykh3qvq8CYDzMDEIKb+QNHyx72F0o4VC43PJoJgAeDs6WDt6c7E9RPdV2vQz8bQhTqxeUDEKGS96dIIdu14KTsevOxp/YpiAhPHEjXD/9OAcLLIDs7gDBqqjRcHzsK/eILMMNDzRwdTEnyIBl8+KzBhyrYu7deGOYEBGAGINzTc8N245c/L7M5yWyaqsAtR1E8mKOJIRQhM96T6Ua7kAhrDH6run3jR/IJ6bO4zCAiIPIjeMUAJGKLlGp14hLsBpbasRgvjDg4NGo3BoSpFJxXvwrcTAf2avSyUmm6OWa7bcuCjj7f/aMfb+cmgd9sa7vI296BAfRs2CD9M1ds88aKb5VOahXrSDfsN9SEdlaB33V2Du/PdqPEpvZsAIopm2ceehFeMYiR/1LyESMDJ22BCJCWhI4MIr9+dlHM/hKKvsT61V6sh1RLyiLI7i6Y0THo42NIAPTiysRr+/yqEEV7tUr/+muvuMJsGBw0/YuexLr44AQDwEPXXVfRrN/LRgdJ8OOEHW8NRpYE3pvtgqk/Cg2WLTH8wjjGjxUS0oeXFGjRoUal6MdWwDDSLU5DN7JKDh0Zs7D/mAvb4vo4jxnONVeDHDsmdnDilT4qptaDSJj3nnnXXeWeqemEp1oAkqNgU982te/mG35qfP/jMpVuyBA2NkWEEmvcmO7ABSqFSg3gNzUR049waM9QMrHzBDKDBcEr+NChTrh/CTdnNyVQUsTkkBdSbYxHBA5DyBWdsC/fAPbDkzFHRrdYlqxE+uNn/Nu2x7Zt2qQWa/pPSAAAYEf/lmjTtm1qb88Nf68Lk19TLa2KjYmW+iE8NjhPurg53YFSHeBXPfuPPTuK4lgFUp14MbPRjHJ+2gqkcg6kVT/BgxmwJHC8oLDvcANySIgYEF55KWRXB7gZQFg7LhJ1WpYaDYKvr/7R/X/PmzapLTt2REsfxn0Ctx2bN2swi66C+2FdLD4ksznFzNFS+O8IjPdku9CyQJx/9mgeAa8Y4KWnhmPK9yQEXUgQ/FKA0I83RkiBVIuLJpJ8YUnG7kNp5D2BuieHMSDXhXPNVUtOGGEgalVKjYfhwytX6t/mvj6BHTv0iU1jP7FkBcbWrdjxgS2e5ugm43sHpeuqRiTRQj7/Lzo5vM5pQbEO8GOOSZ/DTw0vGfjVjr4yypNeDMQNw83YUE59z4ITcihfEdj9YhqWrGMFKGYIrXXnwFp3TswNLMIKGGadlkJ5kT6IkG6ir+3wgP4lnfsnTwDiYRMGAwNy3803HDVh+CbW5riwHdmMEBCACIwcSbw30123yocZkEqiOFbB0ecWSfo0aQWCcoigHE4lh6RbnKYIPFsx9h1O4XhBwWqUDGQYzjVXgVy36RIxw6xTUsqIMepF4Zu777vvCPf0yFpZPi+vAABAwg881XPDHuOX3sTM48JpLAQiAX43pTuwTrmowNT5QAwhCIf2DCH0TlERCAHlSW+KHHLSNmzXakgOCQK8kLDrYBqyHjdGBA4jyK4OOFdcGjdyagAIY82XEoyJYhC+afW9O3Yvxd8/tQKQeAbYtk3t7X3LI+yXrmfmYZlKy1rAMNl8s0665m3NAD9LYmKogOEXxmGdZO2f61345WCKEEq3umiqMYjF2H/MweHxOhTxVLAohH3FBoiuDmP8oGZZtQGinFLSgIfzYXj92nu3P3wiiP+UCgAAYEviGfS+5REqFDdxFO5VLa1VYGhmYyLNrpMSH+k6W6RBOmrQyYkZePFnQ2DNOJVz2IgI5bwP1rEVsFwFJ9PYCsQJr4QnDmQag0ejmW1Ld266TmQcRxhjeC6/zwna943ZN+4Hm9feu/3hE0X8p14AAOzYsiXCwIDc/a5f20fFyi8ar/K/VTanyLJEIggazBGn09QaRj/eyPIBt61dKiFooSMjJn0URg9NYOxIvqmzn3nhvP+qaeek1+HsldwPRuRFKOe9OGTNjFSLi0bF41UscGjUxgsjDpwa5BCDtZCSUq4rgzVn/KTi2PdnpSQGIjBrBiJHStFmKVXSerAYiV84974HnuKeHkknefNPbTPzpOMIAFzy3fveL6T4c+G453IUxn82DLzDQWX9aM+bj/7sPw5+0iZ1q+PYqUKxoJPK7VnCueueZ1EYK0MpUVfDpgI7WRtGG3DEMMZMJ36YaoU2L0gtVzOEpSWQaUtNAcTSWCUWClGfIg4jQlcuwls2js+r0wOYU6m0jMLIMyb6jH3zB/oPXXvlqlzniudsIpcRF8yUdXQw0vwXXXf/+CsAMLOz5ytHAJA0n9oKQj+Z8wbubU0p/AaAm8lx1uhS/i/39b75dk4E5ckH9l9uSfX/uE76hjAM4AVexIal7Vp0eN8InvnPF2E5zQV82lfnEksxO/TLMydzcQ36fUYzbJ7REtVEBuNHiw1ZRyLADwmvu6iAy86qoByABUG7tq3IUgh8/x5o3Or0fuAJ7oGkQegj17/+3W1K/VlF65eI8J3JUvTNc3fsmOC+PoH+fqZTOG7iZWkC1TMwIAcTawAA6OtT6O+Pqt3Jtm3bprZs2RIBwN7/ePGdgqgv7WYuLHtleBUPT/zwmRiYyeYuRUt3Js7ywcmZeEcE+OUQ+ZFSkyXvQMYxuPHV48g4AsJ1EXnecybiv3B6P3A7AHBfn6L+/qjarWvbnPP9ZCL95THPgpk2bd8ud2zerEHESTdSM2c0G4jIbNu2O9stcr/rpq3feXbni2c8//hh2I5FTad6SYLtKggpICSBhIAQNGW+p5otzy0I5WlSyBgGGwOjGVobhF6UANDmgnleSHzN+gpfc0FpqOKJfyj7k5/ves/v5ZmZsHUrzczYqdbtMUDbN22Sm3fs0PQyDZk5XW3gakZweIAl9cajXu/8/3ZcNfZS+aHADxQWOX11Hmqf2Wm7zuy7qR78PJ8oWmyDs5Qto/NW5a/7xVt/Y2f83QYkzbSE81JbXv6OsuL09S6sIRm9pPv6tilmFkeeG/1NCWUxLZ7xokTjpxYtUNSxQCk+VcvE5rx+CSJuQK6164XsB5n7RF/fNlVr87HEUO7JuEkss1s8oPEDeu3xV62GoH8xRiNuav2KmF81K1uLdcRCmKsevbPzf33ib9882dfXJ3bs2MFYZgO3ltdlQ8wH/a8P3pE1aXo07WQuLHmFkEhYr6jtZxNm3JxV9ktPizK/+je/cmMxOYSWlQAILLsRcMRb+7bSb33lrYUo4huDMHgql2q1OL7p0zvXvqkWxZqZOZdqtfzI3yck3/hbX3lrYWvfVlpum78sjwAA2LFjB/f19Yn//rcfOf5/XfXGbzJkpxDy6pSdFpGJCMwRE3E8Xup0Hw3MDDLEbEgImbIzAmAKdfiVidLRd3zsH9/10qmYZfxf9ghYaGAzAHz59+68Fkb8AYA3p5xUKtIRgiiAYaMpaQ1OXHMy7Uk8ocBM4OrfFETSVg6UVCj7ZU+A/s2w/uyH/u7G/5j7HX4uAEvEBIM9g6J3MEbQX/roHeulLd9qNH7NsNmYslMpISSM0Qh1CG00DGsmBnOSwEocp+0ymGYwfbTgzG2untOMma9nAgmSJIWEJS3Ef9OgEpQ9QfQYkbjTSPmdD332+ucAYKBnQPYM9pjlaPZfUQIwbQ1YbAVA/dPk0Zc/etfZLPTVhvk6IroSwHqAViipUlJICBIwbKaCPFz9meeXghNouksIJU0iKBnBxgbaaEQ69AAMAXiOgF1MeFgL88hHPve2F2Z+TgDon/E5fy4AJ/lYADaLrVs367lzAf/uowNZx0qvNdqcA/A6QTjLGF4DiJUg7iBGjokzBDjMsKfrrdkQIWDAJ6YSEwpgGgPMEBEOE+ggjHkelnXAD8uHPvYPvcW5Vmpr33YJbDfL2dwvdPs/3EjYCVy4SMEAAAAASUVORK5CYII=';
-const wheelIcon = cls => `<img src="${WHEEL_IMG}" alt="" class="wheel-ic${cls ? ' ' + cls : ''}" draggable="false">`;
-const WHEEL_COLORS = ['#3E9B3A', '#2F7FC4', '#8A49C8', '#F2B01E'];      // 2.5h, 5h, 10h, 24h
-const WHEEL_INK = ['#fff', '#fff', '#fff', '#3A2A00'];
-const hoursLabel = h => t('{h}h', { h: String(h) });
-/* the wheel as SVG: slices sized by the odds, a rim of light bulbs, a hub */
-function wheelSVG(){
-  const sl = Rules.wheelSlices(), R = 136, C = 160;      // rim (R+14) and bulbs (R+9) stay inside the 320 box
-  let a0 = 0, paths = '', labels = '';
-  const pt = (ang, r) => { const rad = (ang - 90) * Math.PI / 180; return [C + r * Math.cos(rad), C + r * Math.sin(rad)]; };
-  sl.forEach((x, i) => {
-    const a1 = a0 + x.pct * 3.6, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), big = a1 - a0 > 180 ? 1 : 0;
-    paths += `<path d="M${C},${C} L${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 ${big} 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${WHEEL_COLORS[x.prize]}" class="wh-sl" data-i="${i}"/>`;
-    const mid = (a0 + a1) / 2, [lx, ly] = pt(mid, x.prize === 3 ? 92 : 96);
-    labels += x.prize === 3
-      ? `<g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${mid.toFixed(1)})"><text class="wh-lab wh-jack" fill="${WHEEL_INK[3]}" text-anchor="middle" dy="7">${esc(hoursLabel(x.hours))}</text><text class="wh-star" text-anchor="middle" dy="-16">★</text></g>`
-      : `<g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${mid.toFixed(1)})"><text class="wh-lab" fill="${WHEEL_INK[x.prize]}" text-anchor="middle" dy="7">${esc(hoursLabel(x.hours))}</text></g>`;
-    a0 = a1;
-  });
-  const bulbs = Array.from({ length: 28 }, (_, i) => { const [bx, by] = pt(i * 360 / 28, R + 8.5); return `<circle class="wh-bulb" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4" style="animation-delay:${(i % 2) * .35}s"/>`; }).join('');
-  return `<svg viewBox="0 0 320 320" class="wheel-svg" aria-hidden="true">
-    <defs><radialGradient id="whHub" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".6" stop-color="#F2B01E"/><stop offset="1" stop-color="#A86F06"/></radialGradient>
-      <linearGradient id="whRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#B9800E"/><stop offset="1" stop-color="#FFE27A"/></linearGradient></defs>
-    <circle cx="${C}" cy="${C}" r="${R + 14}" fill="url(#whRim)"/><circle cx="${C}" cy="${C}" r="${R + 3}" fill="#2A1E04"/>
-    ${bulbs}
-    <g class="wh-rot">${paths}<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>${labels}
-      ${sl.map((x, i) => { const a = sl.slice(0, i).reduce((n, y) => n + y.pct * 3.6, 0), [x0, y0] = pt(a, R); return `<line x1="${C}" y1="${C}" x2="${x0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>`; }).join('')}</g>
-    <circle cx="${C}" cy="${C}" r="30" fill="url(#whHub)" stroke="#7A5205" stroke-width="3"/>
-    <image href="${WHEEL_IMG}" x="${C - 20}" y="${C - 20}" width="40" height="40"/>
-  </svg>`;
-}
-let wheelBusy = false;
-SCREENS.wheel = () => {
-  if (!P || !P.name) return go('welcome');
-  const jr = isJunior();
-  screen(`${appbar(t('Daily wheel'), passActive() ? t('Day pass: {left}', { left: passLeft(passOf().validUntil) }) : '', 'home',
-      jr ? passPill() : `<button class="tok-pill" id="whCoins" aria-label="${t('Tokens')}">${coinSVG()}<span id="whCoinN">${fmt(P.coins || 0)}</span></button>`)}
-  <div class="scroll"><div class="wrap wheel-wrap">
-    <div class="wheel-stage">
-      <div class="cer-rays" aria-hidden="true"></div>
-      <div class="cer-stars" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<i style="left:${(k * 43) % 100}%; top:${(k * 31) % 95}%; animation-delay:${(k % 5) * .5}s"></i>`).join('')}</div>
-      <div class="wheel-box" id="whBox">
-        <div class="wheel-pointer" id="whPtr" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M20 50 L4 10 A18 18 0 0 1 36 10 Z" fill="#E4483C" stroke="#fff" stroke-width="3"/><circle cx="20" cy="15" r="6" fill="#fff"/></svg></div>
-        ${wheelSVG()}
-      </div>
-      <div class="wheel-glow" aria-hidden="true"></div>
-    </div>
-    <div class="wheel-legend">${Rules.WHEEL.PRIZES.map((x, i) => `<span><i style="background:${WHEEL_COLORS[i]}"></i>${esc(hoursLabel(x.hours))}</span>`).join('')}</div>
-    <div id="whAct" class="wheel-act"></div>
-    <button class="link center-link" id="whOdds">ℹ️ ${t('Odds and rules')}</button>
-  </div></div>${tabbar('play')}`);
-  centerEmojis($('#whBox'));
-  if ($('#whCoins')) $('#whCoins').onclick = coinShop;
-  $('#whOdds').onclick = wheelRules;
-  let st = null;
-  const draw = () => {
-    const el = $('#whAct'); if (!el || !st) return;
-    const can = passActive(), coins = st.coins || 0, cost = st.spinTokens, left = st.paidPerDay - st.paidToday;
-    el.innerHTML = !can ? `<button class="btn go xl" data-go="pass">🎟️ ${t('Get a day pass')}</button>
-        <p class="tiny center">${t('Every day pass comes with a free spin.')}</p>`
-      : st.free ? `<button class="btn go xl spin-btn" id="whSpin" data-paid="0">🎁 ${t('Free spin')}</button>`
-      : jr ? `<div class="card center tiny" style="padding:14px">✅ ${t('Today’s free spin is used. See you tomorrow!')}</div>`
-      : left <= 0 ? `<div class="card center tiny" style="padding:14px">⏳ ${t('That’s all the spins for today.')}</div>`
-      : coins >= cost ? `<button class="btn go xl spin-btn" id="whSpin" data-paid="1">${coinSVG()} ${fmt(cost)} · ${t('Spin')}</button>
-          <p class="tiny center">${t('{n} left today', { n: left })}</p>`
-      : `<button class="btn gold xl" id="whBuy">${coinSVG()} ${t('Get tokens')}</button>`;
-    if ($('#whSpin')) $('#whSpin').onclick = () => spinNow($('#whSpin').dataset.paid === '1');
-    if ($('#whBuy')) $('#whBuy').onclick = coinShop;
-  };
-  const load = () => Backend.wheel().then(w => { st = w; P.coins = w.coins; P.freeSpin = w.free; if ($('#whCoinN')) $('#whCoinN').textContent = fmt(w.coins); draw(); }).catch(e => toast(tServer(e.message)));
-  load();
-  /* a flick on the wheel spins it too */
-  const box = $('#whBox'); let y0 = null, t0 = 0;
-  box.addEventListener('pointerdown', e => { y0 = e.clientY; t0 = performance.now(); });
-  box.addEventListener('pointerup', e => { if (y0 == null) return; const v = Math.abs(e.clientY - y0) / (performance.now() - t0); y0 = null;
-    if (v > .5 && $('#whSpin')) $('#whSpin').click(); });
-  let rot = 0;                                                   // the wheel's current turn, in degrees
-  async function spinNow(paid){
-    if (wheelBusy) return; wheelBusy = true;
-    const btn = $('#whSpin'); if (btn) btn.disabled = true;
-    let r;
-    try{ r = await Backend.spin(paid); }
-    catch(e){ wheelBusy = false; if (btn) btn.disabled = false; if (e.code === 'coins') return coinShop(); return toast(tServer(e.message)); }
-    if (r.player) setPlayer(r.player);
-    // land on one of the slices of the prize the server picked, somewhere inside it (never on a line)
-    const sl = Rules.wheelSlices(), choices = sl.map((x, i) => x.prize === r.prize ? i : -1).filter(i => i >= 0);
-    const i = choices[Math.floor(Math.random() * choices.length)];
-    const start = sl.slice(0, i).reduce((n, x) => n + x.pct * 3.6, 0), size = sl[i].pct * 3.6;
-    const target = start + size * (.2 + Math.random() * .6);
-    const turns = motionOK() ? 7 : 0, from = rot, to = from + turns * 360 + ((((-target - from) % 360) + 360) % 360);
-    const g = $('.wh-rot'), ptr = $('#whPtr'), stage = $('.wheel-stage');
-    const bounds = sl.map((_, k) => sl.slice(0, k + 1).reduce((n, x) => n + x.pct * 3.6, 0));
-    const sliceAt = deg => { const a = (((-deg) % 360) + 360) % 360; return bounds.findIndex(b => a < b); };
-    stage.classList.add('spinning');
-    const dur = motionOK() ? 6200 : 1, tStart = performance.now(); let last = sliceAt(from);
-    await new Promise(res => (function frame(now){
-      const k = Math.min(1, (now - tStart) / dur), e = 1 - Math.pow(1 - k, 4);
-      rot = from + (to - from) * e;
-      if (g) g.style.transform = `rotate(${rot}deg)`;
-      const cur = sliceAt(rot);
-      if (cur !== last){ last = cur; beep('tick'); if (ptr){ ptr.classList.remove('flap'); void ptr.offsetWidth; ptr.classList.add('flap'); } }
-      if (k < 1 && document.body.contains(stage)) requestAnimationFrame(frame); else res();
-    })(tStart));
-    rot = ((rot % 360) + 360) % 360; if (g) g.style.transform = `rotate(${rot}deg)`;
-    stage.classList.remove('spinning');
-    $$('.wh-sl').forEach(p => p.classList.toggle('win', +p.dataset.i === i));
-    wheelBusy = false;
-    wheelWin(r, load);
-  }
-};
-/* the prize: bigger prizes get a bigger celebration */
-function wheelWin(r, after){
-  const big = r.hours >= 10, jackpot = r.hours >= 24;
-  if (navigator.vibrate) try{ navigator.vibrate(jackpot ? [80, 60, 80, 60, 200] : big ? [60, 40, 120] : 40); }catch(e){}
-  beep(jackpot ? 'fanfare' : big ? 'win' : 'coin');
-  confetti(); if (big) fireworks(jackpot ? 9 : 4); if (jackpot) coinRain();
-  if (jackpot) document.documentElement.classList.add('jackpot-flash'), setTimeout(() => document.documentElement.classList.remove('jackpot-flash'), 1600);
-  sheet(`<div class="res-head win wheel-win${jackpot ? ' jackpot' : ''}">
-      ${jackpot ? `<div class="wn-kick">★ ${t('Jackpot!')} ★</div>` : big ? `<div class="wn-kick">${t('Big win!')}</div>` : ''}
-      <div class="trophy">${jackpot ? '👑' : big ? '🎉' : '⏰'}</div>
-      <div class="big wheel-plus">+<span id="whPlus">0</span>${t('h')}</div>
-      <p>${t('added to your day pass')}</p></div>
-    <div class="wheel-until">🎟️ <b>${esc(untilText(r.validUntil))}</b></div>
-    <div class="stack" style="margin-top:14px">
-      <button class="btn go" id="whPlay">♟️ ${t('Play')}</button>
-      <button class="btn" data-close>${wheelIcon('in-btn')} ${t('Back to the wheel')}</button></div>`, true);
-  countUp($('#whPlus'), r.hours * 10, 900, n => String(n / 10).replace(/\.0$/, ''));
-  $('#whPlay').onclick = () => { closeSheet(); go('home'); };
-  if (after) after();
-}
-function wheelRules(){
-  sheet(`<h2 class="row" style="gap:10px">${wheelIcon('in-h')} ${t('Odds and rules')}</h2>
-    <div class="odds">${Rules.WHEEL.PRIZES.map((x, i) => `<div class="odds-row"><span class="odds-sw" style="background:${WHEEL_COLORS[i]}"></span>
-      <b>+${esc(hoursLabel(x.hours))}</b><span class="tiny">${t(['Most spins', 'Often', 'Sometimes', 'Rare jackpot'][i])}</span></div>`).join('')}</div>
-    <ul class="rules" style="margin-top:12px">
-      <li>🎁 ${t('Each day pass gives one free spin, the same day.')}</li>
-      ${isJunior() ? '' : `<li>${coinSVG()} ${t('Extra spin: {n} token ({birr} birr). Up to {max} a day.', { n: Rules.WHEEL.SPIN_TOKENS, birr: Rules.WHEEL.SPIN_TOKENS * Rules.WHEEL.TOKEN_BIRR, max: Rules.WHEEL.PAID_PER_DAY })}</li>`}
-      <li>⏰ ${t('Every prize is extra day-pass time. Nothing is paid out in money.')}</li>
-      <li>⚖️ ${t('Same odds for every spin. Tokens cannot be cashed out or refunded.')}</li>
-    </ul>
-    <button class="link plain-link block-link" data-legal="terms">📄 ${t('Exact odds: Terms of Service, section 5')}</button>
-    <button class="btn go" data-close style="margin-top:14px">${t('OK')}</button>`);
-}
-/* the token shop (adults): the same coins as before, bought with telebirr */
-function coinShop(){
-  if (isJunior()) return toast(t('Junior accounts get the free daily spin only.'));
-  sheet(`<h2>${coinSVG()} ${t('Tokens')}</h2>
-    <p class="muted">${t('1 token = 1 extra spin. Paid with telebirr.')}</p>
-    <div class="coin-packs">${Rules.TOKEN_PACKS.map(k => `<button class="coin-pack" data-pack="${k.id}">
-        <span class="cp-coins">${coinSVG()}<b>${k.tokens}</b>${k.bonus ? `<em>+${k.bonus}</em>` : ''}</span>
-        <span class="cp-price">${birr(k.birr)}</span></button>`).join('')}</div>
-    <p class="tiny" style="margin-top:12px">${t('Tokens only buy wheel spins. They cannot be cashed out, refunded or given to anyone.')}</p>
-    <button class="btn flat" data-close style="margin-top:6px">${t('Cancel')}</button>`);
-  $$('[data-pack]').forEach(b => b.onclick = () => busy(b, async () => {
-    const inApp = Backend.mode === 'remote' && SuperApp.available();
-    const r = await Backend.buyCoins(b.dataset.pack, inApp ? 'superapp' : undefined);
-    if (r.rawRequest){ const res = await SuperApp.pay(r.rawRequest); if (res.cancelled) return toast(t('Payment canceled. No money was taken.')); return awaitPayment(r.paymentId); }
-    if (r.checkoutUrl){ location.href = r.checkoutUrl; return new Promise(() => {}); }
-    const k = Rules.TOKEN_PACKS.find(x => x.id === b.dataset.pack);
-    sheet(`<div class="tbr" style="margin-bottom:16px"><div class="logo">t</div>
-        <div style="flex:1"><b style="font-size:14px">${t('telebirr payment (demo)')}</b><div class="tiny">${esc(P.phone)}</div></div></div>
-      <h2>${t('Pay {n} birr', { n: k.birr })}</h2>
-      <p class="muted">${coinSVG()} ${k.tokens + k.bonus}</p>
-      <div class="field" style="margin-top:16px"><label for="pin">${t('telebirr PIN')}</label>
-        <input class="inp" id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="letter-spacing:.4em"></div>
-      <button class="btn go" id="confirm" disabled>${t('Confirm payment')}</button>
-      <button class="btn flat" style="margin-top:10px" data-close>${t('Cancel')}</button>`);
-    const pin = $('#pin'), c = $('#confirm');
-    pin.oninput = () => { pin.value = pin.value.replace(/\D/g, ''); c.disabled = pin.value.length < 4; };
-    c.onclick = () => busy(c, async () => {
-      const x = await Backend.completeSimulatedCoins(k.id);
-      if (x.player) setPlayer(x.player);
-      closeSheet(); beep('coin'); coinRain(); toast(`+${x.added} ${t('tokens')}`);
-      if (view.screen === 'wheel') go('wheel');
-    });
-  }, t('Opening telebirr…')));
-}
-/* gold coins falling (token purchases and the jackpot) */
+/* gold coins falling (the winners show) */
 function coinRain(){
   if (!motionOK()) return;
   const c = fxLayer(), x = c.getContext('2d');
@@ -11383,7 +11082,6 @@ const FAQ = [
   ['Why did my game earn no points?', 'In each game, only your first {perOpp} games against the same opponent each day, and your first {perDay} ranked games each day, count. This stops anyone farming points from a friend or by playing all day.'],
   ['I paid but my pass did not start.', 'Wait two minutes and open the Day pass page again: confirmations sometimes take a moment. If it still has not started, send us a message below with the time of the payment. No money is lost.'],
   ['How is a prize paid?', 'Straight to the telebirr wallet on your account\'s phone number, within 10 working days after the month ends. telebirr accounts are already verified with a Fayda ID, so there is nothing else to do.'],
-  ['How does the daily wheel work?', 'Each day pass gives one free spin the same day. Adults can buy more with tokens. Every prize is extra day-pass time: 2.5, 5, 10 or 24 hours. The exact odds are in the Terms of Service, section 5.'],
   ['Where can I see who won?', 'Open Prizes and tap the winners banner, or tap it on the home or welcome screen. The top 3 in chess and in checkers are announced to everyone when each month ends, and past months stay listed.'],
   ['What happens if I lose my connection during a match?', 'The app reconnects by itself. You have {n} seconds to come back, and your clock keeps running meanwhile. If you do not return in time, you lose the match. King Safari is not responsible for connection, device or power problems on your side, so play ranked only where your signal is strong.'],
   ['My opponent disconnected. What happens?', 'You see a countdown. If they come back within {n} seconds, the game goes on. If they do not, they forfeit and you win the game.'],
@@ -11702,9 +11400,8 @@ SCREENS.superappError = () => {
   /* ---------- the bar ---------- */
   const bar = document.createElement('div');
   bar.className = 'demo-bar';
-  /* the bar: three switches (account, connection, monthly prizes) and the tools menu, as icons with one short word */
-  const PRIZE_KEY = 'ks:demo:prizes';
-  CONFIG.switches.prizes = lsGet(PRIZE_KEY, true) !== false;
+  /* the bar: two switches (account, connection) and the tools menu, as icons with one short word */
+  CONFIG.switches.prizes = true;
   const DI = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${extra || ''}</svg>`;
   const DEMO_ICONS = {
     adult: DI('<circle cx="12" cy="7.5" r="4"/><path d="M4 21c.6-4.4 3.8-7 8-7s7.4 2.6 8 7"/>'),
@@ -11712,19 +11409,16 @@ SCREENS.superappError = () => {
     junior: '<span class="demo-mask" aria-hidden="true" style="-webkit-mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAPnklEQVR42u1dfbBVVRX/nXPve6CAQpgPQyuEYQYUdSgrJcHPNJ3RmZBJTW00lXQ0HWvkDy3HoixNFGkm9WklTqSVOY7fYxoWQpaglbwczXiYAqKAqBi+ez76Y6/VWy7XPvfjnPvefc97Zs7c+949e5+911p77fW9gfY1qFcwQH2mTWjTvtpX662AkG5NyXFGm5Ixjmpt2ggwgBgD+CGAk+l7SP2/BeAoANvo71QgKwHQDeAI+h7Q/SqAYwD0qTbD7ioXjMhRACYbv3/UQAC32d1osw+AsQA2D/cVEBbc3z+Jkvvos0IA/zQBPDSQ1qPaRAA6ABxgtGkjwHMxVa+hPjvEfhAAOMtgI/z3anquLMYTADibngnQvmpmQSMBrCNKjsVmmgI4gZ7pUG0+AmArPZOINhUAn1Vt2lcN+8nVBMSKAGoCYCOAKQKgoWjzM9WGkfYigC7Vpn1lsLMAwN4A3iYgJgqgvQBmqTYl4vcSWbLNc/Q7jHZ8l9VdEuNp6atUYF8p9bedvh9DGyrL+QmAcQDOJKreQFJODOA1Atjh9Fwo2nQB+CpJSxsAvEH9yztRd6rE3VKrIiNoQn/MJh4l+b4ieHii2MjzANYD2AFgFwDHGWOSbWKStF4G8J74Xx+Adwg5G2ml9VLfb3uILhmu+gVT7x7EPlICkKTWyKDirFuKtPXcGwEsp33pWNIt9L4VDmfxdi8AqwRPjwTlJeJ/UY1IsdpUjDvKQMgyAF8CMFqtinC4ImEkgMWKN+e5E8/te46RFKvf1wH4gZDM0Mp7RRGK3mEAfg1gUwbQLCBKKo8zno3UCsvqT66QHQBuATCtScJJSyCBN+FdAPxOKWr6jqsAO6GN9XUy2m0CsNPooxpyY7Wv7ACwiOxWGCpibD1i7pkEsNRDpdY+8CaAJwEsAXAegCMBTAcwgcTSUQB2AzAJwEkA7iDpKK2ypyRqL5LP/gfAGcNhNbCW20Wsx0edGlDriSWcJLTgeq4DADxeAxL071rS+g0hukir8YBT/pEE0NTgz/rvhwDMAzDG0C0sDVfeodCImX383ANk1shjzwqQf6+H82UwElqeJQUC+BeKSVYy9IC7AHzOQGCjEokUKR9RSODPuwEcSFTuIwhpl7poKEhJUgu+Vgw+9iz55SQZoQkmAyaCvck0osXVPsHeZgP4o2eMcvzXtvLmLIF/i6Agi6K2ATh/AJQgZkfXqffz5znqvRfQpm+tWP67uxWREIjJdlcxPSwHMFVRfDP3oQDATEX9DMyb6bkRAphTxWrQLInndFursSMG/vUe4PMSvkEAvDyAhsZdALxiEMPvlbJYFp83ChZkIeH6VpGOeACXeoDPg7/IYFUDae39i6BqJog1hkVYspaLjXnIOV462Ehgaj7W4PmJoJ7TahDj7gLwLAFlDX1fWoDJnNuuMhDwbA0s9Qw1F70nHDtYyhpTysfIJJB45OpTkO3TDYVjPjUUslIOJAQCOC8oi2wKYEWVwAQe82nGnsAI2Qxg4mBEb5Q8crbc5ObX4FDnfn5Jk3pPUOm7AD6ZY3JMJJOErUhS769qoF4e+/mGdMRzfmSgVwG/aL4xKP7+oxqjGXipL/CIiufn4LNlIV5afV9WY988hx9nzPfrA4UEpqq9SJ6XvJEp4tE6VHce8MFGWEoK537saEDkY428A87tmSoWmdI7awGa3BMeU3Nl1vsmseOmsyIerLazsMb4egMDYWA9p/YS7vsqeq6zRiQE9CwAfNcYZ0LvqgepTHgT4fzOsWFm+UWzVwEP+KAME8NpDbCMsuKzkbGZny4A4VtZgfLxnm5snlEO1sbPfsWzCiKCTdOQwJ3e4zFwPdQgv2aL5q4A/mVIVPx9gUGVZY9jfYGhSPH3F0k5CxqQrspVjHz3NAsBPMEZSpZOhPQyXVlDi9Qp+PtKMlmPM/oYR7+t9DhdipDdmQvsR3PWCI7QH0QWNoP6uz0SRXcBWiG/Y6HQOBOPlXITbYhL6X6M/udztLD2urAACi15win585aiVwFvQBzjryMTdsLF9+eVAAID0ZHaa+IqXi7reQbMrQUZ0RgeU2ju2tS9DS4mKrdExABhieJsRV08sTsLxLgc9DVK3k4yoiUi43cprxdty+e53qlgwbD5mpDcGkK4BuaeZKZNlEiXApiTg/dXQ8I84dJMBdAjwX+lFKKDstYD+HITbPgM1DkKFkwIfyKYNRSHK03GpwJ4AP3x+9qx3tNEXymPYzyAK+H8uLUGb/VSm/FNFAtZ7O3xBBtsIdidKvbGUq2TPpqskqnh0JZLbmGOzVc71qutxDFwkRJLyJDWS5PcQt9X0G8nKcd+Kcf7axFJF3q8aBJ2awim3vFIFnJFDdFmjO1D6qSwICMgtuTpx8feRpLoOY6+WwAK6nhPWOdq5j4O8awAKwrvCp8gUFYbX2Q4pysKIS+LiQcN7CsjiE+ONxASZiCimibs2/RCw/kynsYwogF+LdOyXlYArxiWgkgJBGX9sgtqkL/lXY/0UxJs5BwA98MFx24j20oPyfMn1AGEeliI7Ot4ALfTO9+gMayjMZ0n2FepAWmoWuAX6yMXyPYBnDN6p8FuYhFJfA2AubTzzyKjG+qY/FwAL9Wwgf4BwP4Fbp7cx/7oj5jLul+CSzavlQhAsJhFsJlLVL7OYE28SnYSzAPpEtSJddzwaiNard7JX642cJ8YyRSzHS7FqSit9WiROhVVEWN5nJfnfP8YkbAYG1EZzEEwTWl0culcrPaJUh1Ra5bjxtJSffFD75DtCTk8Ymy/eicj3qeSoT3Pr2Ml6KRBvr5hWE/ZgjDNsplHCkMdDYhpvOFNBvDfDNbmCylnAPw1RxoRSzVPG8Cv9n5mFe/mMLMEwpvm05ivAlz4t/YY9RF28lo3b82QkZ+DC3JaBpcl6UPCvBy2+3kZwH+N3n0bgLUZus6tBVhPpynhhsfwJOC8WJrvry4gGmEsSRlW1vy3FUC7ANynnmHWdH8DAGBqfUDZhbjv+5SpoAzgO+oZ5ttviOS+PPBYbewHm+GJaFiWQ8NlQM0RS5lTSWO4iGQpt3eISivrVQJeDJfUMaoOAMjKLa8aSX29or8OpVf8Vo2VWeecHKuAYbjMiqwIPbwtzmHf4XaTBQuTBTyWirjQSOQR7wDwoNrMQhLxJjSAgAnUVmfVP0jv6hASWUmNrUNFa0/OGSQWeApQBQEpImMF4EtkVzlMFFWq92UpXOTEVIHMlPp7Fq6IkwW0vQHsS0AJRLs1tCEGNdafS+FcnDPF3ylR47/hYkVh9LUbnF83Ee04sGtjg8WjQmEh/byAMeCiKfCM4k0JUchETwmy9lV/CbeJBNNE7YnPhIQZiNo8CVHPpfS9jHwOnVId+oOvTR5FrIj3BzmClxOC5a5qZYFhP8twYPMGdLxSwsKcJlwM43pJvny1LyrNWypjh3LjJzza2g64OJj21dh1umI9EsZPSCKe7QkHkRmMp9Cm2gXndO5sw/f/VyfBpItgdArBTCufUieZreX2xVUyXBh7W+BclNcNx7T+BnWeRQSTLYYfRRIyJ5Ev1uZo3mzuz/AJaL/AC2KD+jDuB4GA3QtVsv6lL+ABy3HEnY0QpmlfOIjcpPdvUvnLoVSIZIZh3vaFx9wlkgKDrOpZ3xIpm9ZS4k6/2cQ8qaJWVrNWaFnAyjI4Sta9XcAqU6OWZtdJcEkJvRmutpVNWgGlgsqqBU0susFzXpnhuu0lGO5bLzHIwY6mHbvHkws2o8DALJk7PIIki0aRwADaQzjdi0oKZ/49w5M71kMwG5OHAHTpgMs8waiLC6IwCeTDyWb0tHDIhA2YANgh8ze4AoJFFSvUkqMv/SkoAuksIe0LOxh1iwhGzWtB/Tj6s2/4XlpDrI+VTgRqK/u6HcAnCrBsclHCrUbptJ0Eq1LREdIAcK/HtXZlAf6DY4TjPFGR0HejP8wQQtUvqe8Q4Yx3q4hpJpi3AHyhAPv+lR7qv7eZ+QFHGe7LhChhzwatp0xR+8CZibUMHYkN7Vy4Slm+a3d6Zp2xMXK/r9C7ggZ93SHNdaun0u+RzcySCfD+rHP5eVMBq+AQ4Y3ylbl5hVjLxXA+33n0/Q5RE8JXdqYP/bWJ8lD/zR4YrGpmpmRJWPesZLqYrXs5HfknG4arWpIzfEkacpwnFzC+Q40aqPyO45ptngk9+bI84bVwsZKlnBHHJ6raPb54oiijrKWM73mT+swTyV2iua01cgKs6itNNT4dZERO80B+inw1/xlA04WZ3Ipoq1ZVNxVm3/1yauw8l5s8qz+CK4E2IGaZkipLZqXun50TCbJIx7kiCSI1WFLkCbTqgQu2DXKyhQ6VomXN95qBtAzzctwVrpRAamjHfULx6Sig6m4nXOLFUrg83z4D4H1wecZL6dnOAo5q4bEfQf1HhtTTA5d3PKAVtGSNh4pHHd8GF5WQ9wiSkgGUKaTqn0j3bPpfZ4HnI/CYZ9JcLDNMBcBnBssvwvz0IsORE4vIr08VgISgDs2yVAA1SuBvNsImea4XDnbVrKxifTzgrUI5KSKhLzCCrYo6skSaMo4QyYkW8LtboW6cpMyHM5DwHvpzZ1vVjSnHdJZwH1rAf7hKOhQGo3zZaPRHWvd5nDlLaMNqpVLAkupH0hjTDOCvoLm21CFzoYiIXlGldugzeP9JSoOFCG05nYX+CGZfzdAVIoyz5dywoXDgPFSlem4MZ0ufMAjnuYRGaPwNGXWuKyI0Z3Sr+8BDwU+7Pf7RWJ3pskCZmsMmIMPqczy9e4NnbJJ1dqvK7BgK4RoAcIlhL7eslRvgznOZXqV0fTUTcqDyiS32Ng3A99F/mITlz5VjvmSQis4WVsZ+lkoBijJK2ffBVaOarw7XybLN1+KDmExmiUeEdFPtTIO1cOHkQ/pwn7JI2Vyk0n/iKueE7YQrOfwTuJP0DobLOcgKieykZw6mNjcCeAouUTDNiHeKlWV3kXCol4fSSXpZp20DzuGyUChmiUjcCAQyfLrC23A+6G30vU8Afgxc3YjxnrzmWInNqQgX5xX0OFw9h1XG2DHUw/gkQOcC+LNBlXFGUaakgZP3Kp4UWb3anqIxDdvzxHwFM04k8a5iIMOq0pII9hXhgwl9sadN5BECHibLaTAUN9oiT3GdAeB7AP4Ov5tRe8FidUdVypjx/Q+Sgg5s4smyLbUHVEOE5vszaY+YA+d52yvnOzYRYpfDuVJXG/tBPFyOs82bzBbhg1mLU0h2nwpXTb0L7hj0Ueg3G1fgMlG2wmXA98I5bp6nz+2e3K0Ew+w84aKUuLBGAAWedFMfgvVhz2gjoHaEQImuaQ3PpsP54OZWM3u0r/ZV//U/zz+EiJQEHFYAAAAASUVORK5CYII=);mask-image:url(data:image/png;base64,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)"></span>',
     netOn: DI('<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.6a9 9 0 0 1 12.4 0"/><path d="M9.2 16.1a4 4 0 0 1 5.6 0"/><circle cx="12" cy="19.6" r="1.1" fill="currentColor"/>'),
     netOff: DI('<path d="M2.5 9a14 14 0 0 1 4.6-2.9M11 5.1A14 14 0 0 1 21.5 9"/><path d="M5.8 12.6a9 9 0 0 1 3.3-2M14.6 10.4a9 9 0 0 1 3.6 2.2"/><path d="M9.2 16.1a4 4 0 0 1 5.6 0"/><path d="M3 3l18 18"/>'),
-    trophy: DI('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.4 11M17 6h3v1.5a3.5 3.5 0 0 1-3.4 3.5"/><path d="M12 14v3.5M8 21h8M9.5 17.5h5"/>'),
-    trophyOff: DI('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M12 14v3.5M8 21h8M9.5 17.5h5"/><path d="M3 3l18 18"/>'),
     gear: DI('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')
   };
   const drawBar = () => {
-    const jr = !!(P && P.junior), online = LocalLive.simNet !== 'poor', prizes = CONFIG.switches.prizes !== false;
+    const jr = !!(P && P.junior), online = LocalLive.simNet !== 'poor';
     bar.innerHTML = `<span class="demo-chip">${t('DEMO')}</span>
       <div class="demo-seg" role="group" aria-label="${t('Account')}">
         <button class="demo-sw${P && !jr ? ' on' : ''}" id="dbAdult" aria-pressed="${!!(P && !jr)}" aria-label="${t('Adult')}" title="${t('Adult')}">${DEMO_ICONS.adult}<span>${t('Adult')}</span></button>
         <button class="demo-sw${jr ? ' on' : ''}" id="dbJunior" aria-pressed="${jr}" aria-label="${t('Junior')}" title="${t('Junior')}">${DEMO_ICONS.junior}<span>${t('Junior')}</span></button>
       </div>
       <button class="demo-sw tog${online ? ' on' : ' off'}" id="dbNet" aria-pressed="${online}" aria-label="${t('Connection')}" title="${t('Connection')}">${online ? DEMO_ICONS.netOn : DEMO_ICONS.netOff}<span>${online ? t('On') : t('Off')}</span></button>
-      <button class="demo-sw tog${prizes ? ' on' : ' off'}" id="dbPrize" aria-pressed="${prizes}" aria-label="${t('Monthly prizes')}" title="${t('Monthly prizes')}">${prizes ? DEMO_ICONS.trophy : DEMO_ICONS.trophyOff}<span>${prizes ? t('On') : t('Off')}</span></button>
       <span class="demo-fill"></span>
       <button class="demo-btn" id="demoTools" aria-label="${t('Demo tools')}" title="${t('Demo tools')}">${DEMO_ICONS.gear}</button>`;
     const q = id => bar.querySelector('#' + id);
@@ -11732,11 +11426,6 @@ SCREENS.superappError = () => {
     q('dbAdult').onclick = () => { if (P && !P.junior) return; beep('tap'); startGuest('adult'); };
     q('dbJunior').onclick = () => { if (P && P.junior) return; beep('tap'); startGuest('junior16'); };
     q('dbNet').onclick = () => { beep('tap'); setDemoOnline(LocalLive.simNet === 'poor'); };
-    q('dbPrize').onclick = () => {
-      beep('tap'); CONFIG.switches.prizes = !(CONFIG.switches.prizes !== false); lsSet(PRIZE_KEY, CONFIG.switches.prizes);
-      toast(CONFIG.switches.prizes ? t('Monthly prizes on') : t('Monthly prizes off'));
-      const sc = view.screen; go(sc === 'game' ? 'home' : sc, view.data);
-    };
   };
   /* the connection switch: off makes the pre-match check fail, and drops the connection of a match in progress
      until it is switched back on */
